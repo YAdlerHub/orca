@@ -1,4 +1,5 @@
 import { mkdtemp, rm } from 'node:fs/promises'
+import { createServer, type Server } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -71,14 +72,43 @@ describe('ring node commands', () => {
     expect(stdout).toContain('"id": "dev-box"')
     expect(stdout).toContain('"health": "unchecked"')
 
-    await run(['ring', 'nodes', 'probe', 'dev-box', '--json'])
-    expect(stdout).toContain('"id": "dev-box"')
-    expect(stdout).toContain('"health": "unchecked"')
-
     const stored = await loadRingNodes(join(directory, 'ring'))
     expect(stored.map((node) => [node.id, node.health])).toEqual([
       ['this-computer', 'healthy'],
       ['dev-box', 'unchecked']
     ])
+  })
+
+  it('marks a remote server down when its port refuses the connection', async () => {
+    const server: Server = createServer((socket) => {
+      socket.end()
+    })
+    await new Promise<void>((resolve) => {
+      server.listen(0, '127.0.0.1', () => resolve())
+    })
+    const address = server.address()
+    if (address === null || typeof address === 'string') {
+      throw new Error('expected a TCP port')
+    }
+    await new Promise<void>((resolve) => server.close(() => resolve()))
+
+    await run([
+      'ring',
+      'nodes',
+      'add',
+      '--label',
+      'Closed',
+      '--kind',
+      'remote-server',
+      '--endpoint',
+      `127.0.0.1:${address.port}`,
+      '--json'
+    ])
+    expect(stdout).toContain('"health": "unchecked"')
+
+    await run(['ring', 'nodes', 'probe', 'closed', '--json'])
+    expect(stdout).toContain('"health": "down"')
+    const stored = await loadRingNodes(join(directory, 'ring'))
+    expect(stored.find((node) => node.id === 'closed')?.health).toBe('down')
   })
 })

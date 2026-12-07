@@ -4,6 +4,7 @@ import type { CommandHandler } from '../dispatch/dispatch'
 import { getOptionalStringFlag, getRequiredStringFlag } from '../arguments/flags'
 import { writeStdoutLine } from '../output/stdout-line'
 import { RuntimeClientError } from '../runtime/connection/types'
+import { checkRingNodeReachable } from './ring-node-reachability'
 import {
   addRingNode,
   loadRingNodes,
@@ -66,10 +67,15 @@ export const RING_NODE_HANDLERS: Record<string, CommandHandler> = {
   },
   'ring nodes probe': async ({ client, flags, json }) => {
     try {
-      const node = await probeRingNode(
-        ringDirectory(client.userDataPath),
-        getRequiredStringFlag(flags, 'id')
-      )
+      const directory = ringDirectory(client.userDataPath)
+      const id = getRequiredStringFlag(flags, 'id')
+      const existing = (await loadRingNodes(directory)).find((node) => node.id === id)
+      if (!existing) {
+        throw new RingNodeStoreError('not_found', `No ring node with id ${id}`)
+      }
+      const reachable =
+        existing.kind === 'local' ? undefined : await checkRingNodeReachable(existing)
+      const node = await probeRingNode(directory, id, reachable)
       writeStdoutLine(json ? JSON.stringify({ node }, null, 2) : formatNode(node))
     } catch (error) {
       rethrow(error)
