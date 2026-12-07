@@ -278,5 +278,10 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     name: 'capabilities',
     keys: ['capabilities', 'capabilities refresh', 'capabilities query', 'capabilities declare'],
     load: async () => (await import('../ring/capability-commands.js')).CAPABILITY_HANDLERS
+  },
+  {
+    name: 'memory',
+    keys: ['memory add', 'memory search', 'memory brief', 'memory observe'],
+    load: async () => (await import('../ring/memory-commands.js')).MEMORY_HANDLERS
   }
 ]
