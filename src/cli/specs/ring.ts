@@ -37,8 +37,10 @@ export const RING_COMMAND_SPECS: CommandSpec[] = [
     allowedFlags: [...GLOBAL_FLAGS, 'id'],
     positionalArgs: ['id'],
     notes: [
-      'A local node is marked healthy.',
-      'A remote node is marked unchecked. This command does not open a connection, so it cannot mark a remote node healthy or down.'
+      'A local node is marked healthy without a network call.',
+      'An ssh node runs ssh in batch mode with a connect timeout and a remote true. Host-key checking stays on.',
+      'A remote-server node opens a TCP connection to the endpoint host and port. The default port is 6768.',
+      'A completed check is healthy or down. It is not left unchecked. A TCP success means the port accepted a connection, not that an Orca session authenticated.'
     ],
     examples: ['orca ring nodes probe this-computer']
   }
