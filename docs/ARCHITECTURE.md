@@ -149,11 +149,11 @@ These are consumers of the registry and the memory store. They are not separate 
 | --- | --- | --- |
 | Prompt cards | memory namespace or a sibling store of instructions the owner wrote | prompts.chat card shape only |
 | Route policy | capability query plus a default the owner wrote | OmniRoute, SmarterRouter, llm-gateway. No key-storing proxy |
-| Defensive scans | capabilities `tool:gitleaks` and `tool:semgrep`, workspace cwd only | shell out, do not vendor |
+| Scoped scans | `gitleaks` and `semgrep` inside an opened workspace; `nuclei`, `amass`, `prowler`, and a Wazuh-style check only against an allowlisted target after confirmation | shell out, do not vendor |
 | Workflow runs | handoffs and memory writes as steps, with a run log | XState state names, Kestra's YAML shape |
 | University study desk | `studies` namespace, course tags, the same brief injector | DocsGPT, AnythingLLM, Memos, SAG-Wiki |
 
-Security scanners that reach beyond the workspace (Nuclei, Amass, Prowler) stay off until a later design can refuse any target that is not in an allowlist the owner wrote. Autonomous pentest frameworks are not capabilities the platform launches.
+`nuclei`, `amass`, `prowler`, and a Wazuh-style check are optional capabilities the owner asked for. The platform shells out to the binary when it is on PATH. A run is refused unless the target is on an allowlist the owner registered and that invocation was confirmed. There is no default target and no scan of the public internet. Autonomous pentest frameworks that pick their own targets are not capabilities the platform launches.
 
 ## Rules for code in this fork
 

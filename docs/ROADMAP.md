@@ -2,7 +2,7 @@
 
 The ring is one system. Pull requests land in dependency order. Each one is usable on its own and is what the next one calls. Nothing below is a mock UI over fake data.
 
-Status: the planning pull request is the docs in `docs/research/`, `docs/ARCHITECTURE.md`, and this file. No spine code has landed yet.
+Status: this file is the plan. The node directory and the capability registry are separate pull requests. Remote nodes stay `unchecked` until the reachability pull request lands. GitHub Actions on this fork lists no workflows, so `pnpm check:changed` on the branch is the check that has actually run.
 
 ## Already in Orca
 
@@ -51,6 +51,20 @@ Commands:
 The registry is the umbrella over subscriptions, tools, scripts, and services. A service the probe cannot see is absent until the owner declares it. Discovery does not scrape accounts or run network scans.
 
 **Tests.** A PATH fixture that contains only `git` yields `tool:git` available and `tool:gitleaks` unavailable. Query for "git" returns the git capability and does not return an unrelated script. Declare rejects an empty command.
+
+## Next — Real reachability
+
+Spine 1 stores a remote node as `unchecked` because `orca ring nodes probe` does not contact it. The next code change makes that command do the check.
+
+- `local` stays `healthy` with no network call.
+- `ssh` runs `ssh` in batch mode with a connect timeout and a remote `true`. Exit 0 is `healthy`. Timeout, refusal, or a non-zero exit is `down`. Host-key checking stays on. The command does not prompt.
+- `remote-server` opens a TCP connection to the host and port in the endpoint (pairing port 6768 when the endpoint has no port) with a short timeout. A completed handshake is `healthy`. Timeout or refusal is `down`. This phase records that the port accepted a connection. It does not claim an authenticated Orca session.
+
+**Done when.** A probe of a closed port is `down`, a probe of a listener this test started is `healthy`, and skipping the check cannot mark a remote node `healthy`.
+
+**Tests.** Bind a real local TCP port, probe it, then probe a port nothing is listening on. No mocked socket.
+
+**Verify.** CLI transcript for both results.
 
 ## Spine 3 — Shared memory
 
@@ -111,18 +125,19 @@ Each of these is still one pull request, and each reads the registry or the memo
 | --- | --- | --- |
 | 7 | Prompt cards | Owner-written prompts with attribution. Do not import prompts.chat. A later Distilly-style "save this session as a skill" requires an explicit confirm. |
 | 8 | Route defaults | A policy file that picks a default capability when `query` returns several. Cost ledger records only numbers the caller supplies. No proxy, no stored API keys. |
-| 9 | Workspace scans | `gitleaks` and `semgrep` only if the registry says they are available, cwd inside the workspace. Missing tool: error, no fake findings. |
+| 9 | Scoped scans | `gitleaks` and `semgrep` only inside an opened workspace. `nuclei`, `amass`, `prowler`, and a Wazuh-style check only against a target on the owner's allowlist, and only after that run is confirmed. Shell out. Missing binary or an off-list target: error, no fake findings. |
 | 10 | Workflow runs | YAML whose steps are memory writes and handoffs. States: `pending`, `running`, `succeeded`, `failed`, `cancelled`. |
 | 11 | Study desk | Course list over the `studies` namespace in the desktop and on Android. Same store as spine 3. |
 
 ## Fork CI
 
-`.github/workflows/pr.yml` already runs lint, typecheck, and tests. Add a smaller workflow only if this fork's runners cannot run that file. Do not add a model-backed review job without a repository key. The required review is a written pass on the pull request.
+`.github/workflows/pr.yml` is the upstream check. On this fork the Actions API lists zero workflows and zero runs, and the app token cannot read Actions permissions. Until that is enabled, the gate that has actually run is `pnpm check:changed`. Do not add a model-backed review job without a repository key. The required review is a written pass on the pull request.
 
 ## Will not ship
 
 - A second control plane, daemon, or mobile app beside Orca.
 - Vendoring herdr, t3code, claude-mem, n8n, Dify, Flowise, Langflow, RAGFlow, Coolify, or a pentest framework.
+- Launching nuclei, amass, prowler, semgrep, gitleaks, or a Wazuh-style check at a target the owner did not register and confirm. These tools are optional capabilities, not autonomous agents.
 - Memory that claims an agent read context when the brief was not actually passed into the launch.
 - A capability marked available when the probe failed.
 - Phone SMS, payment access, or stealth browsers.
@@ -133,10 +148,11 @@ Each of these is still one pull request, and each reads the registry or the memo
 1. This plan.
 2. Spine 1 node directory.
 3. Spine 2 capability registry.
-4. Spine 3 shared memory, including the studies namespace.
-5. Spine 4 handoff.
-6. Spine 5 one status view.
-7. Spine 6 Android.
-8. The post-spine features, in the table above.
+4. Real reachability probe for remote nodes.
+5. Spine 3 shared memory, including the studies namespace.
+6. Spine 4 handoff.
+7. Spine 5 one status view.
+8. Spine 6 Android.
+9. The post-spine features, in the table above, including scoped scans.
 
 Review each pull request, fix it, then merge before the next spine branch is cut from `main`, so later work sits on the real store and registry.
