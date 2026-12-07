@@ -6,7 +6,7 @@ import { writeStdoutLine } from '../output/stdout-line'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { MemoryStoreError } from './memory-store'
 import { checkRingNodeReachable } from './ring-node-reachability'
-import { collectRingStatus, formatRingStatus } from './ring-status'
+import { askRing, collectRingStatus, formatRingStatus } from './ring-status'
 import {
   addRingNode,
   loadRingNodes,
@@ -79,6 +79,36 @@ export const RING_NODE_HANDLERS: Record<string, CommandHandler> = {
         existing.kind === 'local' ? undefined : await checkRingNodeReachable(existing)
       const node = await probeRingNode(directory, id, reachable)
       writeStdoutLine(json ? JSON.stringify({ node }, null, 2) : formatNode(node))
+    } catch (error) {
+      rethrow(error)
+    }
+  },
+  'ring ask': async ({ client, flags, json }) => {
+    try {
+      const answer = await askRing(
+        ringDirectory(client.userDataPath),
+        getRequiredStringFlag(flags, 'text')
+      )
+      if (json) {
+        writeStdoutLine(JSON.stringify(answer, null, 2))
+        return
+      }
+      const capabilities =
+        answer.capabilities.length === 0
+          ? 'None.'
+          : answer.capabilities
+              .map(
+                (entry) =>
+                  `${entry.id}  ${entry.available ? 'available' : 'unavailable'}  ${entry.title}`
+              )
+              .join('\n')
+      const memory =
+        answer.memory.length === 0
+          ? 'None.'
+          : answer.memory
+              .map((hit) => `${hit.id}  ${hit.namespace}  ${hit.title}\n${hit.snippet}`)
+              .join('\n')
+      writeStdoutLine(`Capabilities\n${capabilities}\n\nMemory\n${memory}`)
     } catch (error) {
       rethrow(error)
     }

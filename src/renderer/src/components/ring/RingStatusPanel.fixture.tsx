@@ -66,3 +66,17 @@ export const populated = defineFixture({
   width: 720,
   render: () => <RingStatusPanel report={seeded} />
 })
+
+export const asked = defineFixture({
+  width: 720,
+  render: () => <RingStatusPanel report={seeded} />,
+  interact: (frame) => {
+    const input = frame.querySelector('input')
+    if (!(input instanceof HTMLInputElement)) {
+      throw new Error('missing ask box')
+    }
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
+    setter?.call(input, 'halting')
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  }
+})
