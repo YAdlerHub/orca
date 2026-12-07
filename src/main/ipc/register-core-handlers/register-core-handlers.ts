@@ -16,6 +16,7 @@ import { registerLazyLinearHandlers } from '../linear/lazy-linear-handlers'
 import { registerLazyJiraHandlers } from '../jira/lazy-jira-handlers'
 import { registerLazyCrashReportingHandlers } from '../crash-reporting/lazy-crash-reporting-handlers'
 import { registerStatsHandlers } from '../stats'
+import { registerAgentMemoryHandlers } from '../agent-memory/agent-memory-handlers'
 import { registerRingStatusHandlers } from '../ring/ring-status-handlers'
 import { registerLazyRateLimitHandlers } from '../lazy-rate-limits-handlers'
 import { registerRuntimeHandlers } from '../runtime'
@@ -124,6 +125,7 @@ export async function registerCoreHandlers(
     }
     registerStatsHandlers(stats)
     registerRingStatusHandlers()
+    registerAgentMemoryHandlers()
     registerNotificationHandlers(store, runtime)
     registerSettingsHandlers(store, agentAwakeService)
     registerLazySkillsHandlers(store, runtime)

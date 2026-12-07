@@ -1,3 +1,4 @@
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -7,25 +8,56 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { recordCommandObservation } from './memory-observe'
 import {
   addMemoryEntry,
+  attachMemoryProfile,
   briefMemory,
   loadMemory,
   MemoryStoreError,
-  searchMemory
+  searchMemory,
+  searchStoredMemory
 } from './memory-store'
 
 const clock = (): string => '2026-12-07T16:00:00.000Z'
+let root: string | undefined
 let directory: string | undefined
 
 afterEach(async () => {
-  if (directory) {
-    await rm(directory, { recursive: true, force: true })
+  if (root) {
+    await rm(root, { recursive: true, force: true })
+    root = undefined
     directory = undefined
   }
 })
 
+async function freshRing(): Promise<string> {
+  root = await mkdtemp(join(tmpdir(), 'orca-memory-'))
+  attachMemoryProfile(root)
+  directory = join(root, 'ring')
+  mkdirSync(directory)
+  return directory
+}
+
 describe('shared memory', () => {
   it('returns a course note for its own words and keeps a session note out of that namespace', async () => {
-    directory = await mkdtemp(join(tmpdir(), 'orca-memory-'))
+    directory = await freshRing()
+    writeFileSync(
+      join(directory, 'memory.json'),
+      JSON.stringify({
+        entries: [
+          {
+            id: 'imported-note',
+            namespace: 'ops',
+            title: 'Imported',
+            body: 'Came from the json file',
+            tags: [],
+            createdAt: clock(),
+            nodeId: null,
+            agent: null,
+            sessionId: null,
+            exitCode: null
+          }
+        ]
+      })
+    )
     const sentence = 'The halting problem is undecidable for Turing machines.'
     const note = await addMemoryEntry(
       directory,
@@ -53,10 +85,17 @@ describe('shared memory', () => {
     expect(hits.map((hit) => hit.id)).toEqual([note.id])
     expect(hits[0]?.snippet).toContain('halting problem is undecidable')
     expect(briefMemory(await loadMemory(directory), 'no such topic xyzzy')).toBe('')
+    const stored = await loadMemory(directory)
+    expect(stored.map((item) => item.id)).toContain('imported-note')
+    expect(existsSync(join(directory, 'memory.json'))).toBe(false)
+    const indexed = await searchStoredMemory(directory, 'halting problem', {
+      namespace: 'studies'
+    })
+    expect(indexed.map((hit) => hit.id)).toEqual([note.id])
   })
 
   it('rejects a path id and records only the exit code of a real process', async () => {
-    directory = await mkdtemp(join(tmpdir(), 'orca-memory-'))
+    directory = await freshRing()
     await expect(
       addMemoryEntry(
         directory,

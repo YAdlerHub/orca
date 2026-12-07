@@ -19,4 +19,6 @@ it('never restores a paired web client onto a desktop-only page', () => {
   expect(sanitizeHydratedActiveView('plugins', false)).toBe('plugins')
   expect(sanitizeHydratedActiveView('ring', true)).toBe('terminal')
   expect(sanitizeHydratedActiveView('ring', false)).toBe('ring')
+  expect(sanitizeHydratedActiveView('memory', true)).toBe('terminal')
+  expect(sanitizeHydratedActiveView('memory', false)).toBe('memory')
 })

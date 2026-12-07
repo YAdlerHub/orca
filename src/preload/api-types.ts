@@ -20,6 +20,7 @@ import type {
   OpenCodeUsageApi,
   RateLimitsApi
 } from './api/agent-usage/agent-usage-api'
+import type { AgentMemoryNote, AgentMemorySave } from '../shared/ring/agent-memory-note'
 import type { RingAskResult, RingStatusReport } from '../shared/ring/ring-status-report'
 import type { AiVaultApi } from './api/ai-vault/ai-vault-api'
 import type { AppApi, E2EApi, PlatformApi } from './api/app-api'
@@ -176,6 +177,12 @@ export type PreloadApi = {
   ring: {
     status: () => Promise<RingStatusReport>
     ask: (text: string) => Promise<RingAskResult>
+  }
+  agentMemory: {
+    list: () => Promise<AgentMemoryNote[]>
+    search: (text: string) => Promise<AgentMemoryNote[]>
+    save: (input: AgentMemorySave) => Promise<AgentMemoryNote>
+    delete: (id: string) => Promise<void>
   }
   memory: MemoryApi
   claudeUsage: ClaudeUsageApi

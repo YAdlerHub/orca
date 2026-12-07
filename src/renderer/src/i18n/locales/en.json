@@ -33272,6 +33272,24 @@
       "cancel": "Cancel"
     }
   },
+  "memory": {
+    "page": {
+      "title": "Memory",
+      "search": "Search notes",
+      "empty": "No notes yet.",
+      "save": "Save note",
+      "delete": "Delete",
+      "titleField": "Title",
+      "bodyField": "Note",
+      "namespace": "Kind",
+      "studies": "Studies",
+      "sessions": "Sessions",
+      "ops": "Ops",
+      "close": "Close",
+      "desktopOnly": "Memory is only available in the desktop app.",
+      "unreadable": "Could not read memory."
+    }
+  },
   "ring": {
     "status": {
       "title": "Ring",

@@ -44,6 +44,7 @@ import {
 import type { StructuredAgentSessionExpiredStartup } from '../startup/structured-agent-session-startup-tracking'
 import { recordStructuredAgentSessionOpenFailure } from '../startup/structured-agent-session-start-failure-row'
 import { structuredAgentSessionFailureWordsContext } from '../operations/structured-agent-session-send-preparation'
+import { noteAgentSessionExit } from '../../../persistence/agent-memory/agent-memory-session'
 
 export function createStructuredAgentSessionConversationLifetime(
   host: StructuredAgentSessionConversationLifetimeHost
@@ -61,6 +62,9 @@ export function createStructuredAgentSessionConversationLifetime(
     // Retain first-hand exit proof until durable lease release succeeds.
     if (await releaseLeaseOfEndedStructuredAgentSessionChild(host.context(), sessionId)) {
       return false
+    }
+    if (!atRest) {
+      noteAgentSessionExit(sessionId, null)
     }
     return closeStructuredAgentSessionConversationUnderSerialize(
       {

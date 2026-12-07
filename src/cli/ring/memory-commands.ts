@@ -10,7 +10,7 @@ import {
   briefMemory,
   loadMemory,
   MemoryStoreError,
-  searchMemory,
+  searchStoredMemory,
   type MemoryHit,
   type MemoryNamespace
 } from './memory-store'
@@ -59,8 +59,8 @@ export const MEMORY_HANDLERS: Record<string, CommandHandler> = {
   'memory search': async ({ client, flags, json }) => {
     try {
       const namespaceFlag = getOptionalStringFlag(flags, 'namespace')
-      const hits = searchMemory(
-        await loadMemory(ringDirectory(client.userDataPath)),
+      const hits = await searchStoredMemory(
+        ringDirectory(client.userDataPath),
         getRequiredStringFlag(flags, 'text'),
         {
           namespace: namespaceFlag ? parseNamespace(namespaceFlag) : undefined,
