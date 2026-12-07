@@ -121,13 +121,13 @@ No second app. No Flutter rewrite. The signed release APK remains `.github/workf
 
 Each of these is still one pull request, and each reads the registry or the memory store.
 
-| Order | Feature | Notes |
-| --- | --- | --- |
-| 7 | Prompt cards | Owner-written prompts with attribution. Do not import prompts.chat. A later Distilly-style "save this session as a skill" requires an explicit confirm. |
-| 8 | Route defaults | A policy file that picks a default capability when `query` returns several. Cost ledger records only numbers the caller supplies. No proxy, no stored API keys. |
-| 9 | Scoped scans | `gitleaks` and `semgrep` only inside an opened workspace. `nuclei`, `amass`, `prowler`, and a Wazuh-style check only against a target on the owner's allowlist, and only after that run is confirmed. Shell out. Missing binary or an off-list target: error, no fake findings. |
-| 10 | Workflow runs | YAML whose steps are memory writes and handoffs. States: `pending`, `running`, `succeeded`, `failed`, `cancelled`. |
-| 11 | Study desk | Course list over the `studies` namespace in the desktop and on Android. Same store as spine 3. |
+| Order | Feature        | Notes                                                                                                                                                                                                                                                                           |
+| ----- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 7     | Prompt cards   | Owner-written prompts with attribution. Do not import prompts.chat. A later Distilly-style "save this session as a skill" requires an explicit confirm.                                                                                                                         |
+| 8     | Route defaults | A policy file that picks a default capability when `query` returns several. Cost ledger records only numbers the caller supplies. No proxy, no stored API keys.                                                                                                                 |
+| 9     | Scoped scans   | `gitleaks` and `semgrep` only inside an opened workspace. `nuclei`, `amass`, `prowler`, and a Wazuh-style check only against a target on the owner's allowlist, and only after that run is confirmed. Shell out. Missing binary or an off-list target: error, no fake findings. |
+| 10    | Workflow runs  | YAML whose steps are memory writes and handoffs. States: `pending`, `running`, `succeeded`, `failed`, `cancelled`.                                                                                                                                                              |
+| 11    | Study desk     | Course list over the `studies` namespace in the desktop and on Android. Same store as spine 3.                                                                                                                                                                                  |
 
 ## Fork CI
 

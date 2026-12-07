@@ -7,7 +7,7 @@ The catalog quotes short factual descriptions returned by the GitHub API and nam
 When a later pull request adapts permissive code, add a row here before merge:
 
 | Date | Upstream | License | What was adapted | Where it lives in Orca |
-| --- | --- | --- | --- | --- |
-| | | | | |
+| ---- | -------- | ------- | ---------------- | ---------------------- |
+|      |          |         |                  |                        |
 
 Ideas that are reimplemented without copying code do not need a row. Name the inspiration in the pull request description instead.

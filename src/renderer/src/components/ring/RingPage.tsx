@@ -84,7 +84,7 @@ export default function RingPage(): JSX.Element {
           {t('ring.status.close', 'Close')}
         </button>
       </div>
-      <div className="min-h-0 flex-1 overflow-auto">
+      <div className="scrollbar-sleek min-h-0 flex-1 overflow-auto">
         {error ? <p className="text-destructive px-4 py-3 text-sm">{error}</p> : null}
         {shown ? (
           <RingStatusPanel report={shown} query={query} onQueryChange={setQuery} />

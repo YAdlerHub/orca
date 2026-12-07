@@ -30,22 +30,22 @@ The home control plane is an Orca desktop or `orca serve` the owner already runs
 
 These stay. The ring is built on them.
 
-| Layer | Today | Role in the ring |
-| --- | --- | --- |
-| Desktop host | `src/main` | Control plane UI and the node that runs local sessions |
-| CLI | `src/cli` specs and handlers | The API agents and scripts use |
-| Worktrees, terminals, PTY host | daemon, worktree commands | Parallel sessions. Herdr-style continuity: a session keeps running when the UI leaves |
-| Remote Orca Server and SSH | `orca serve`, Settings → Remote Orca Servers, SSH hosts | Multi-machine. t3code-style "log in from anywhere" is a client of this runtime |
-| Orchestration | workers, gates, messages, `--dispatch-capability` | The handoff mechanism between agents. Generalize the packet; do not add a second orchestrator |
-| Agent launch | Claude Code, Codex, Gemini CLI, Hermes, DeepSeek Harness, any other CLI | Capabilities of type `agent` |
-| Accounts and usage | per-agent account commands | Subscriptions the registry exposes. No new billing integration |
-| Bots | `SOUL.md`, `MEMORY.md` | A bot's persona. Shared memory is broader than one bot's files |
-| Automations | schedules, PR events, webhooks | Triggers that create handoffs. Not a second workflow engine |
-| Skills and plugins | `SKILL.md`, plugin host | Capabilities of type `skill` and `plugin` |
-| Browser, speech, computer use | existing commands | Capabilities the registry lists |
-| Android and iOS app | `mobile/` | The remote control client. Extend it after the spine exists |
-| Host metrics | `src/main/memory` | RAM and CPU only. Not the AI memory store |
-| Session search | `src/main/ai-vault` | Resume and search past transcripts. The new memory store can cite a vault session; it does not replace the vault |
+| Layer                          | Today                                                                   | Role in the ring                                                                                                 |
+| ------------------------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Desktop host                   | `src/main`                                                              | Control plane UI and the node that runs local sessions                                                           |
+| CLI                            | `src/cli` specs and handlers                                            | The API agents and scripts use                                                                                   |
+| Worktrees, terminals, PTY host | daemon, worktree commands                                               | Parallel sessions. Herdr-style continuity: a session keeps running when the UI leaves                            |
+| Remote Orca Server and SSH     | `orca serve`, Settings → Remote Orca Servers, SSH hosts                 | Multi-machine. t3code-style "log in from anywhere" is a client of this runtime                                   |
+| Orchestration                  | workers, gates, messages, `--dispatch-capability`                       | The handoff mechanism between agents. Generalize the packet; do not add a second orchestrator                    |
+| Agent launch                   | Claude Code, Codex, Gemini CLI, Hermes, DeepSeek Harness, any other CLI | Capabilities of type `agent`                                                                                     |
+| Accounts and usage             | per-agent account commands                                              | Subscriptions the registry exposes. No new billing integration                                                   |
+| Bots                           | `SOUL.md`, `MEMORY.md`                                                  | A bot's persona. Shared memory is broader than one bot's files                                                   |
+| Automations                    | schedules, PR events, webhooks                                          | Triggers that create handoffs. Not a second workflow engine                                                      |
+| Skills and plugins             | `SKILL.md`, plugin host                                                 | Capabilities of type `skill` and `plugin`                                                                        |
+| Browser, speech, computer use  | existing commands                                                       | Capabilities the registry lists                                                                                  |
+| Android and iOS app            | `mobile/`                                                               | The remote control client. Extend it after the spine exists                                                      |
+| Host metrics                   | `src/main/memory`                                                       | RAM and CPU only. Not the AI memory store                                                                        |
+| Session search                 | `src/main/ai-vault`                                                     | Resume and search past transcripts. The new memory store can cite a vault session; it does not replace the vault |
 
 `src/main/memory` must not be overloaded into the AI memory store. The shared memory is a new module with its own name so host metrics and agent memory cannot be confused.
 
@@ -145,13 +145,13 @@ Phone-Senses is not a model for this app. The companion does not read SMS, payme
 
 These are consumers of the registry and the memory store. They are not separate products.
 
-| Layer | Uses | Inspiration, not a dependency |
-| --- | --- | --- |
-| Prompt cards | memory namespace or a sibling store of instructions the owner wrote | prompts.chat card shape only |
-| Route policy | capability query plus a default the owner wrote | OmniRoute, SmarterRouter, llm-gateway. No key-storing proxy |
-| Scoped scans | `gitleaks` and `semgrep` inside an opened workspace; `nuclei`, `amass`, `prowler`, and a Wazuh-style check only against an allowlisted target after confirmation | shell out, do not vendor |
-| Workflow runs | handoffs and memory writes as steps, with a run log | XState state names, Kestra's YAML shape |
-| University study desk | `studies` namespace, course tags, the same brief injector | DocsGPT, AnythingLLM, Memos, SAG-Wiki |
+| Layer                 | Uses                                                                                                                                                             | Inspiration, not a dependency                               |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Prompt cards          | memory namespace or a sibling store of instructions the owner wrote                                                                                              | prompts.chat card shape only                                |
+| Route policy          | capability query plus a default the owner wrote                                                                                                                  | OmniRoute, SmarterRouter, llm-gateway. No key-storing proxy |
+| Scoped scans          | `gitleaks` and `semgrep` inside an opened workspace; `nuclei`, `amass`, `prowler`, and a Wazuh-style check only against an allowlisted target after confirmation | shell out, do not vendor                                    |
+| Workflow runs         | handoffs and memory writes as steps, with a run log                                                                                                              | XState state names, Kestra's YAML shape                     |
+| University study desk | `studies` namespace, course tags, the same brief injector                                                                                                        | DocsGPT, AnythingLLM, Memos, SAG-Wiki                       |
 
 `nuclei`, `amass`, `prowler`, and a Wazuh-style check are optional capabilities the owner asked for. The platform shells out to the binary when it is on PATH. A run is refused unless the target is on an allowlist the owner registered and that invocation was confirmed. There is no default target and no scan of the public internet. Autonomous pentest frameworks that pick their own targets are not capabilities the platform launches.
 

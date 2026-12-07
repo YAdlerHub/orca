@@ -67,7 +67,7 @@ Approaches:
 
 ### OrchestratorInc/agent-orchestrator
 
-- **What:** Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, Windows, Linux) + iPhone & Android apps.  Supports Claude Code, Codex & 35+ coding agents.
+- **What:** Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, Windows, Linux) + iPhone & Android apps. Supports Claude Code, Codex & 35+ coding agents.
 - **License:** Apache-2.0. Stars: 15549.
 - **Worth taking:** Desktop plus phone, many coding agents, task to PR. Same product shape as Orca. Keep our orchestration. Note their CI-failure loop as something Orca's check comments already feed to agents.
 - **Integration:** Already in Orca.
@@ -328,7 +328,7 @@ Approaches:
 
 ### thedotmack/claude-mem
 
-- **What:** Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More
+- **What:** Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More
 - **License:** Apache-2.0. Stars: 122101.
 - **Worth taking:** Apache-2.0 pattern for always-on memory: every session writes observations and the next session, of any agent, receives a relevant brief. The control plane owns that store across machines. Do not copy claude-mem's hooks or its cloud sync.
 - **Integration:** Extend Orca.
@@ -1054,7 +1054,7 @@ Approaches:
 
 ### refinedev/refine
 
-- **What:** A React Framework for building  internal tools, admin panels, dashboards & B2B apps with unmatched flexibility.
+- **What:** A React Framework for building internal tools, admin panels, dashboards & B2B apps with unmatched flexibility.
 - **License:** MIT. Stars: 36117.
 - **Worth taking:** MIT React framework for internal tools. If we ever add an admin surface, Refine is a candidate dependency. Not phase 1.
 - **Integration:** Idea only.

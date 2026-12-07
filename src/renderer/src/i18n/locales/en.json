@@ -33287,7 +33287,9 @@
       "handoffs": "Handoffs",
       "noHandoffs": "No handoffs.",
       "ask": "Ask",
-      "askPlaceholder": "Capabilities and notes"
+      "askPlaceholder": "Capabilities and notes",
+      "close": "Close",
+      "loading": "Reading the ring…"
     }
   }
 }

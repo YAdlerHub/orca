@@ -38,6 +38,13 @@
     "../src/cli/bot-orchestration-eval/bot-orchestration-eval-workers.ts",
     "../src/cli/bot-orchestration-eval/bot-orchestration-eval-worker-control.ts",
     "../src/cli/orchestration/workers/worker-view-results.ts",
+    // The desktop ring page reads the same store the CLI writes.
+    "../src/cli/ring/capability-probe.ts",
+    "../src/cli/ring/capability-registry.ts",
+    "../src/cli/ring/handoff-store.ts",
+    "../src/cli/ring/memory-store.ts",
+    "../src/cli/ring/ring-node-store.ts",
+    "../src/cli/ring/ring-status.ts",
     "../src/renderer/src/store/slices/worktrees/create/worktree-create-payload.ts",
     "../src/renderer/src/runtime/repo-hooks/orca-hook-trust.ts",
     "../src/renderer/src/runtime/agent-status/renderer-status-sender.ts",
