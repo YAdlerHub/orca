@@ -29,4 +29,10 @@ describe('retired daily release channel', () => {
     expect(getVersionChannel('1.4.178-hourly.202611281200')).toBe('hourly')
     expect(getVersionChannel('v1.4.178-adhoc.20261128120000')).toBe('adhoc')
   })
+
+  it('sends stable and release-candidate updates to this fork', () => {
+    expect(MAIN_RELEASE_REPO).toBe('YAdlerHub/orca')
+    expect(getReleaseRepoForChannel('stable')).toBe('YAdlerHub/orca')
+    expect(getReleaseRepoForChannel('rc')).toBe('YAdlerHub/orca')
+  })
 })

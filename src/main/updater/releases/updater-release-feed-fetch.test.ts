@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const { netFetchMock } = vi.hoisted(() => ({ netFetchMock: vi.fn() }))
 vi.mock('electron', () => ({ net: { fetch: netFetchMock } }))
 
+import { MAIN_RELEASE_REPO } from '../../../shared/updater/release-channel'
 import { fetchReleaseFeedTags } from './updater-release-feed-fetch'
 
-const ENTRY =
-  '<entry><updated>2026-12-01T10:00:00Z</updated><link href="https://github.com/stablyai/orca/releases/tag/v1.4.300"/></entry>'
+const ENTRY = `<entry><updated>2026-12-01T10:00:00Z</updated><link href="https://github.com/${MAIN_RELEASE_REPO}/releases/tag/v1.4.300"/></entry>`
 const encoder = new TextEncoder()
 
 const FEED = ['<feed>', ENTRY, '</feed>']
@@ -108,6 +108,18 @@ describe('fetchReleaseFeedTags', () => {
     await vi.advanceTimersByTimeAsync(1_000)
     await expect(result).resolves.toEqual(PARSED)
     expect(netFetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('ignores an upstream stablyai release entry', async () => {
+    const upstream =
+      '<entry><updated>2026-12-01T10:00:00Z</updated><link href="https://github.com/stablyai/orca/releases/tag/v9.9.9"/></entry>'
+    netFetchMock.mockImplementation(feedResponse(['<feed>', upstream, '</feed>'], 100, 100))
+    const result = fetchReleaseFeedTags()
+    await vi.advanceTimersByTimeAsync(1_000)
+    await expect(result).resolves.toEqual([])
+    expect(netFetchMock.mock.calls[0]?.[0]).toBe(
+      `https://github.com/${MAIN_RELEASE_REPO}/releases.atom`
+    )
   })
 
   it('does not retry a client error and releases its body', async () => {
