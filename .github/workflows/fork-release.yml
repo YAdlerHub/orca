@@ -1,0 +1,295 @@
+name: Fork release
+
+# Unsigned installers for YAdlerHub/orca. No SignPath, Apple notarization, Play keystore, or R2.
+# Push a tag v* (for example v0.1.0-ring), or run this workflow by hand against an existing ref.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version without a leading v
+        required: true
+        default: 0.1.0-ring
+        type: string
+      ref:
+        description: Branch, tag, or commit to build
+        required: false
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  linux:
+    if: github.repository == 'YAdlerHub/orca'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.sha }}
+          fetch-depth: 1
+
+      - name: Resolve package version
+        shell: bash
+        run: bash .github/scripts/fork-release-version.sh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+
+      - uses: ./.github/actions/install-node-dependencies
+        with:
+          native-runtime: electron
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            mobile/pnpm-lock.yaml
+
+      - uses: ./.github/actions/prepare-wayland-clipboard
+
+      - uses: ./.github/actions/install-mobile-dependencies
+
+      - name: Install Linux package tools
+        run: sudo apt-get update && sudo apt-get install -y cpio rpm
+
+      - name: Build desktop inputs
+        shell: bash
+        run: bash .github/scripts/fork-release-desktop-build.sh
+
+      - name: Package AppImage and deb
+        shell: bash
+        env:
+          ORCA_BACKGROUND_LAUNCH: '1'
+          ORCA_FORK_RELEASE: '1'
+          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          set -euo pipefail
+          if ! command -v cargo >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --linux dir --x64 --publish never
+          node config/scripts/desktop-distribution/linux/package-linux-formats.mjs
+          mkdir -p release-assets
+          cp dist/*.AppImage dist/*.deb release-assets/
+          yml="$(find dist/linux-package-formats/AppImage -name 'latest*.yml' -print -quit)"
+          if [ -z "$yml" ]; then
+            echo "Missing Linux update manifest"
+            find dist -name 'latest*.yml' -o -name '*.AppImage' -o -name '*.deb' | head
+            exit 1
+          fi
+          cp "$yml" release-assets/latest-linux.yml
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-installers
+          path: release-assets/*
+          if-no-files-found: error
+
+  macos:
+    if: github.repository == 'YAdlerHub/orca'
+    runs-on: macos-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.sha }}
+          fetch-depth: 1
+
+      - name: Resolve package version
+        shell: bash
+        run: bash .github/scripts/fork-release-version.sh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+
+      - uses: ./.github/actions/install-node-dependencies
+        with:
+          native-runtime: electron
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            mobile/pnpm-lock.yaml
+
+      - uses: ./.github/actions/install-mobile-dependencies
+
+      - name: Build desktop inputs
+        shell: bash
+        run: bash .github/scripts/fork-release-desktop-build.sh
+
+      - name: Package dmg
+        shell: bash
+        env:
+          ORCA_BACKGROUND_LAUNCH: '1'
+          ORCA_FORK_RELEASE: '1'
+          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          set -euo pipefail
+          if ! command -v cargo >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg --publish never
+          mkdir -p release-assets
+          cp dist/*.dmg release-assets/
+          yml="$(find dist -maxdepth 2 -name 'latest-mac.yml' -print -quit)"
+          if [ -z "$yml" ]; then
+            echo "Missing macOS update manifest"
+            find dist -name 'latest*.yml' -o -name '*.dmg' | head
+            exit 1
+          fi
+          cp "$yml" release-assets/latest-mac.yml
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-installers
+          path: release-assets/*
+          if-no-files-found: error
+
+  windows:
+    if: github.repository == 'YAdlerHub/orca'
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.sha }}
+          fetch-depth: 1
+
+      - name: Resolve package version
+        shell: bash
+        run: bash .github/scripts/fork-release-version.sh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+
+      - uses: ./.github/actions/install-node-dependencies
+        with:
+          native-runtime: electron
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            mobile/pnpm-lock.yaml
+
+      - uses: ./.github/actions/install-mobile-dependencies
+
+      - uses: ./.github/actions/prepare-windows-package-rust
+
+      - name: Build desktop inputs
+        shell: bash
+        run: bash .github/scripts/fork-release-desktop-build.sh
+
+      - name: Package setup exe
+        shell: bash
+        env:
+          ORCA_BACKGROUND_LAUNCH: '1'
+          ORCA_FORK_RELEASE: '1'
+          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          set -euo pipefail
+          node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --win --x64 --publish never
+          mkdir -p release-assets
+          cp dist/*.exe release-assets/
+          yml="$(find dist -maxdepth 2 -name 'latest.yml' -print -quit)"
+          if [ -z "$yml" ]; then
+            echo "Missing Windows update manifest"
+            find dist -name 'latest*.yml' -o -name '*.exe' | head
+            exit 1
+          fi
+          cp "$yml" release-assets/latest.yml
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installers
+          path: release-assets/*
+          if-no-files-found: error
+
+  android:
+    if: github.repository == 'YAdlerHub/orca'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.sha }}
+          fetch-depth: 1
+
+      - uses: ./.github/actions/install-node-dependencies
+        with:
+          native-runtime: none
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            mobile/pnpm-lock.yaml
+
+      - uses: ./.github/actions/install-mobile-dependencies
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build sideload APK
+        working-directory: mobile
+        env:
+          EXPO_NO_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          pnpm exec expo prebuild --platform android --no-install
+          chmod +x android/gradlew
+          (cd android && ./gradlew assembleDebug --no-daemon)
+          mkdir -p ../release-assets
+          cp android/app/build/outputs/apk/debug/app-debug.apk ../release-assets/orca-android.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: release-assets/orca-android.apk
+          if-no-files-found: error
+
+  publish:
+    if: github.repository == 'YAdlerHub/orca'
+    needs: [linux, macos, windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            tag="v${INPUT_VERSION}"
+          else
+            tag="$GITHUB_REF_NAME"
+          fi
+          mapfile -t files < <(find release-assets -type f | sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No release files were downloaded"
+            exit 1
+          fi
+          printf 'Publishing %s\n' "${files[@]}"
+          notes='Unsigned Orca fork build for YAdlerHub/orca. Includes the Windows setup exe, macOS dmg, Linux AppImage and deb, and an Android APK signed with the debug key so a phone can install it. App updates read YAdlerHub/orca releases, not stablyai/orca.'
+          if gh release view "$tag" --repo YAdlerHub/orca >/dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --repo YAdlerHub/orca --clobber
+          else
+            gh release create "$tag" "${files[@]}" --repo YAdlerHub/orca --title "$tag" --target "$TARGET_SHA" --notes "$notes"
+          fi
+          gh release view "$tag" --repo YAdlerHub/orca --json url,assets --jq '{url: .url, assets: [.assets[].name]}'
