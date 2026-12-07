@@ -107,6 +107,11 @@ docs/**
 !docs/agents-md-refs/
 !docs/agents-md-refs/**
 !docs/mobile-terminal-shortcut-bar.md
+# Workplace control-plane plan is durable product documentation.
+!docs/ARCHITECTURE.md
+!docs/ROADMAP.md
+!docs/research/
+!docs/research/**
 
 .stably/*
 !.stably/docs/
