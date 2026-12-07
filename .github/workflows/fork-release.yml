@@ -124,6 +124,10 @@ jobs:
         shell: bash
         run: bash .github/scripts/fork-release-desktop-build.sh
 
+      - name: Build macOS helper apps
+        shell: bash
+        run: node config/scripts/native-build/composition/build-native-for-platform.mjs
+
       - name: Package dmg
         shell: bash
         env:
