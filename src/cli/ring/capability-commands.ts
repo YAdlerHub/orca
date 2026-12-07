@@ -61,7 +61,14 @@ function writeCapabilities(capabilities: readonly Capability[], json: boolean): 
 
 async function localNodeId(directory: string): Promise<string> {
   const nodes = await loadRingNodes(directory)
-  return nodes.find((node) => node.kind === 'local')?.id ?? 'local'
+  const local = nodes.find((node) => node.kind === 'local')
+  if (!local) {
+    throw new RuntimeClientError(
+      'invalid_argument',
+      'Add this computer with `orca ring nodes add --kind local` before declaring a capability'
+    )
+  }
+  return local.id
 }
 
 function parseDeclaredKind(value: string): DeclareCapability['kind'] {

@@ -145,7 +145,7 @@ export async function declareCapability(
   directory: string,
   input: DeclareCapability,
   probe: CapabilityProbe,
-  nodeId = 'local'
+  nodeId: string
 ): Promise<Capability> {
   const title = input.title.trim()
   if (!title) {
@@ -185,7 +185,10 @@ export async function refreshCapabilities(
   probe: CapabilityProbe
 ): Promise<Capability[]> {
   const nodes = await loadRingNodes(directory)
-  const localNodeId = nodes.find((node) => node.kind === 'local')?.id ?? 'local'
+  const localNodeId = nodes.find((node) => node.kind === 'local')?.id
+  if (!localNodeId) {
+    fail('Add this computer with `orca ring nodes add --kind local` before refreshing capabilities')
+  }
   const probed: Capability[] = []
   for (const spec of PROBED_CAPABILITIES) {
     probed.push({

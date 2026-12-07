@@ -59,12 +59,14 @@ describe('capability registry', () => {
       await declareCapability(
         root,
         { id: 'nightly', kind: 'script', title: 'Nightly backup', command: 'backup-photos' },
-        probe(bin)
+        probe(bin),
+        'this-computer'
       )
       await declareCapability(
         root,
         { id: 'github-copilot', kind: 'subscription', title: 'GitHub Copilot' },
-        probe(bin)
+        probe(bin),
+        'this-computer'
       )
       const stored = await loadCapabilities(root)
       expect(stored.find((entry) => entry.id === 'script:nightly')).toMatchObject({
@@ -89,15 +91,18 @@ describe('capability registry', () => {
     }
   })
 
-  it('rejects a script with an empty command', async () => {
+  it('rejects a script with an empty command and a refresh with no local node', async () => {
     const root = await freshDirectory()
     await expect(
       declareCapability(
         root,
         { id: 'backup', kind: 'script', title: 'Backup', command: '   ' },
-        probe('')
+        probe(''),
+        'this-computer'
       )
     ).rejects.toBeInstanceOf(RingNodeStoreError)
+    expect(await loadCapabilities(root)).toEqual([])
+    await expect(refreshCapabilities(root, probe(''))).rejects.toBeInstanceOf(RingNodeStoreError)
     expect(await loadCapabilities(root)).toEqual([])
   })
 })

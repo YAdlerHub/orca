@@ -22,7 +22,7 @@ export const CAPABILITY_COMMAND_SPECS: CommandSpec[] = [
       'Looks up claude, codex, gemini, git, gh, docker, gitleaks, semgrep, node, and pnpm on PATH.',
       'A missing executable is stored as unavailable.',
       'Each ring node becomes a machine capability. Only a healthy node is available.',
-      'The probe runs on the computer where you run this command and is stored on the local node. Other machines are machine rows only; their tools are not scanned.',
+      'The probe runs on the computer where you run this command and is stored on the local node. Add that node first. Other machines are machine rows only; their tools are not scanned.',
       'Declared scripts, integrations, and subscriptions are kept.',
       'Refresh does not read subscription sign-in. Declare a subscription yourself, or leave it off the list.',
       'The directory file is not locked. Run one refresh or declare at a time.'
