@@ -18,6 +18,17 @@ on:
         required: false
         default: main
         type: string
+      platforms:
+        description: Installers to build. Use macos when only the dmg needs another attempt.
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - linux
+          - macos
+          - windows
+          - android
 
 permissions:
   contents: read
@@ -28,7 +39,7 @@ concurrency:
 
 jobs:
   linux:
-    if: github.repository == 'YAdlerHub/orca'
+    if: github.repository == 'YAdlerHub/orca' && (github.event_name != 'workflow_dispatch' || inputs.platforms == 'all' || inputs.platforms == 'linux')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -95,8 +106,9 @@ jobs:
           if-no-files-found: error
 
   macos:
-    if: github.repository == 'YAdlerHub/orca'
-    runs-on: macos-latest
+    # macos-latest is Apple Silicon. Those hosted runners were not acquired for v0.1.0-ring.
+    if: github.repository == 'YAdlerHub/orca' && (github.event_name != 'workflow_dispatch' || inputs.platforms == 'all' || inputs.platforms == 'macos')
+    runs-on: macos-14
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v6
@@ -160,7 +172,7 @@ jobs:
           if-no-files-found: error
 
   windows:
-    if: github.repository == 'YAdlerHub/orca'
+    if: github.repository == 'YAdlerHub/orca' && (github.event_name != 'workflow_dispatch' || inputs.platforms == 'all' || inputs.platforms == 'windows')
     runs-on: windows-latest
     timeout-minutes: 180
     steps:
@@ -219,7 +231,7 @@ jobs:
           if-no-files-found: error
 
   android:
-    if: github.repository == 'YAdlerHub/orca'
+    if: github.repository == 'YAdlerHub/orca' && (github.event_name != 'workflow_dispatch' || inputs.platforms == 'all' || inputs.platforms == 'android')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -261,7 +273,11 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.repository == 'YAdlerHub/orca' && success()
+    if: |
+      github.repository == 'YAdlerHub/orca' &&
+      always() &&
+      !cancelled() &&
+      (needs.linux.result == 'success' || needs.macos.result == 'success' || needs.windows.result == 'success' || needs.android.result == 'success')
     needs: [linux, macos, windows, android]
     runs-on: ubuntu-latest
     permissions:
