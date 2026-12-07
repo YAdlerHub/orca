@@ -27,10 +27,21 @@ function Empty({ label }: { label: string }): JSX.Element {
   return <p className="text-muted-foreground px-3 py-2 text-xs">{label}</p>
 }
 
-export function RingStatusPanel({ report }: { report: RingStatusReport }): JSX.Element {
+export function RingStatusPanel({
+  report,
+  query,
+  onQueryChange
+}: {
+  report: RingStatusReport
+  query?: string
+  onQueryChange?: (query: string) => void
+}): JSX.Element {
   const t = useTranslate()
-  const [query, setQuery] = useState('')
-  const shown = filterRingStatus(report, query)
+  const [localQuery, setLocalQuery] = useState('')
+  const controlled = onQueryChange !== undefined
+  const value = controlled ? (query ?? '') : localQuery
+  // A page that owns the query already applied the store search. The fixture filters locally.
+  const shown = controlled ? report : filterRingStatus(report, value)
   return (
     <div
       className="bg-background text-foreground flex flex-col gap-4 p-4"
@@ -42,8 +53,15 @@ export function RingStatusPanel({ report }: { report: RingStatusReport }): JSX.E
           {t('ring.status.ask', 'Ask')}
         </span>
         <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          value={value}
+          onChange={(event) => {
+            const next = event.target.value
+            if (onQueryChange) {
+              onQueryChange(next)
+            } else {
+              setLocalQuery(next)
+            }
+          }}
           placeholder={t('ring.status.askPlaceholder', 'Capabilities and notes')}
           aria-label={t('ring.status.ask', 'Ask')}
           className="border-border bg-background rounded-md border px-2 py-1 text-sm"

@@ -103,6 +103,7 @@ import { e2eApi } from './api/diagnostics/e2e-bridge'
 import { mobileApi } from './api/mobile/mobile-bridge'
 import { agentStatusApi } from './api/agent-status/agent-status-bridge'
 import { speechApi } from './api/speech/speech-bridge'
+import { ringApi } from './api/ring/ring-bridge'
 
 installBrowserFindListener()
 
@@ -221,7 +222,8 @@ const api = {
   e2e: e2eApi,
   mobile: mobileApi,
   agentStatus: agentStatusApi,
-  speech: speechApi
+  speech: speechApi,
+  ring: ringApi
 } satisfies PreloadApi
 
 exposeLayoutOwner(process.argv)

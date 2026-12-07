@@ -14,7 +14,9 @@ it('keeps Plugins off the rail for new profiles and for profiles saved before th
   expect(shownWith({ showPluginsButton: undefined })).not.toContain('plugins')
 })
 
-it('never restores a paired web client onto the desktop-only Plugins page', () => {
+it('never restores a paired web client onto a desktop-only page', () => {
   expect(sanitizeHydratedActiveView('plugins', true)).toBe('terminal')
   expect(sanitizeHydratedActiveView('plugins', false)).toBe('plugins')
+  expect(sanitizeHydratedActiveView('ring', true)).toBe('terminal')
+  expect(sanitizeHydratedActiveView('ring', false)).toBe('ring')
 })
