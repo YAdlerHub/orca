@@ -33272,5 +33272,20 @@
       "alwaysAllow": "Always allow {{host}}",
       "cancel": "Cancel"
     }
+  },
+  "ring": {
+    "status": {
+      "title": "Ring",
+      "nodes": "Nodes",
+      "noNodes": "No nodes.",
+      "capabilities": "Capabilities",
+      "noCapabilities": "No capabilities.",
+      "sessions": "Session notes",
+      "noSessions": "No session notes.",
+      "memory": "Memory",
+      "noMemory": "No notes.",
+      "handoffs": "Handoffs",
+      "noHandoffs": "No handoffs."
+    }
   }
 }

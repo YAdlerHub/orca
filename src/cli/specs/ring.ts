@@ -43,5 +43,16 @@ export const RING_COMMAND_SPECS: CommandSpec[] = [
       'A completed check is healthy or down. It is not left unchecked. A TCP success means the port accepted a connection, not that an Orca session authenticated.'
     ],
     examples: ['orca ring nodes probe this-computer']
+  },
+  {
+    path: ['ring', 'status'],
+    summary: 'Show nodes, capabilities, session notes, memory, and handoffs in one report',
+    usage: 'orca ring status [--json]',
+    allowedFlags: [...GLOBAL_FLAGS],
+    notes: [
+      'Reads the profile ring directory. It does not contact other machines and does not invent sessions.',
+      'Sessions are memory notes in the sessions namespace. Live terminal sessions are not listed here.'
+    ],
+    examples: ['orca ring status', 'orca ring status --json']
   }
 ]

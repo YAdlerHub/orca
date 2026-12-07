@@ -4,7 +4,9 @@ import type { CommandHandler } from '../dispatch/dispatch'
 import { getOptionalStringFlag, getRequiredStringFlag } from '../arguments/flags'
 import { writeStdoutLine } from '../output/stdout-line'
 import { RuntimeClientError } from '../runtime/connection/types'
+import { MemoryStoreError } from './memory-store'
 import { checkRingNodeReachable } from './ring-node-reachability'
+import { collectRingStatus, formatRingStatus } from './ring-status'
 import {
   addRingNode,
   loadRingNodes,
@@ -19,7 +21,7 @@ function ringDirectory(userDataPath: string): string {
 }
 
 function rethrow(error: unknown): never {
-  if (error instanceof RingNodeStoreError) {
+  if (error instanceof RingNodeStoreError || error instanceof MemoryStoreError) {
     throw new RuntimeClientError(error.code, error.message)
   }
   throw error
@@ -77,6 +79,14 @@ export const RING_NODE_HANDLERS: Record<string, CommandHandler> = {
         existing.kind === 'local' ? undefined : await checkRingNodeReachable(existing)
       const node = await probeRingNode(directory, id, reachable)
       writeStdoutLine(json ? JSON.stringify({ node }, null, 2) : formatNode(node))
+    } catch (error) {
+      rethrow(error)
+    }
+  },
+  'ring status': async ({ client, json }) => {
+    try {
+      const report = await collectRingStatus(ringDirectory(client.userDataPath))
+      writeStdoutLine(json ? JSON.stringify(report, null, 2) : formatRingStatus(report))
     } catch (error) {
       rethrow(error)
     }
