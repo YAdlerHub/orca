@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../../../../shared/brand/product-brand'
 import type { ChangelogData } from '../../../../../shared/updater/update-status-types'
 import { Button } from '../../ui/button'
 import { NoticeCloseButton } from '../../ui/notice-close-button'
@@ -138,7 +139,8 @@ export function UpdateAvailableSimpleContent({
         {t('auto.components.UpdateCard.9abc59f814', 'Update Available')}
       </h3>
       <p className="text-sm text-muted-foreground">
-        {t('auto.components.UpdateCard.05ad78a6d1', 'Orca v{{value0}} is ready.', {
+        {t('auto.components.UpdateCard.05ad78a6d1', '{{appName}} v{{value0}} is ready.', {
+          appName: PRODUCT_BRAND.productName,
           value0: version
         })}
       </p>

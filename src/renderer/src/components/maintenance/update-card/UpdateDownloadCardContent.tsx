@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../../../../shared/brand/product-brand'
 import { Minus } from 'lucide-react'
 import type { ChangelogData } from '../../../../../shared/updater/update-status-types'
 import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
@@ -82,7 +83,8 @@ export function UpdateDownloadingContent({
       <p className="text-sm text-muted-foreground">
         {release
           ? release.description
-          : t('auto.components.UpdateCard.93794ea932', 'Orca v{{value0}} is downloading.', {
+          : t('auto.components.UpdateCard.93794ea932', '{{appName}} v{{value0}} is downloading.', {
+              appName: PRODUCT_BRAND.productName,
               value0: version
             })}
       </p>
@@ -147,19 +149,19 @@ export function UpdateReadyToInstallContent({
         {requiredByOrca
           ? t(
               'updates.emergencyRequired.summary',
-              'Orca {{version}} is required. Restart to update.',
-              { version }
+              '{{appName}} {{version}} is required. Restart to update.',
+              { appName: PRODUCT_BRAND.productName, version }
             )
           : requiredByTeam
             ? t(
                 'updates.teamRequired.summary',
-                'Your team requires Orca {{version}}. Restart to update.',
-                { version }
+                'Your team requires {{appName}} {{version}}. Restart to update.',
+                { appName: PRODUCT_BRAND.productName, version }
               )
             : t(
                 'auto.components.UpdateCard.6714206e5a',
-                "Orca v{{value0}} is downloaded. Restart when you're ready.",
-                { value0: version }
+                "{{appName}} v{{value0}} is downloaded. Restart when you're ready.",
+                { appName: PRODUCT_BRAND.productName, value0: version }
               )}
       </p>
       {automaticInstallHeld && (

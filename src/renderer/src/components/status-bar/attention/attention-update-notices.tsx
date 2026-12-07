@@ -1,5 +1,6 @@
 import type React from 'react'
 import { AlertCircle, CheckCircle2, Clock3, Download, Loader2, RefreshCw } from 'lucide-react'
+import { PRODUCT_BRAND } from '../../../../../shared/brand/product-brand'
 import type { Translate } from '@/i18n/use-translate'
 import type { AppState } from '@/store/types'
 import { getUpdateInstallBlockGuidance } from '../../maintenance/update-card/update-install-block-guidance'
@@ -36,7 +37,8 @@ export function appUpdateNotice(
   if (status.state === 'error' && status.messageCode === 'releaseNotReady') {
     return null
   }
-  const name = t('statusBar.attention.orca', 'Orca')
+  const appName = PRODUCT_BRAND.productName
+  const name = t('statusBar.attention.orca', '{{appName}}', { appName })
   if (status.state === 'downloading') {
     const pct = Math.max(0, Math.min(100, Math.round(status.percent)))
     return {
@@ -46,8 +48,8 @@ export function appUpdateNotice(
       status: `${pct}%`,
       tooltip: t(
         'auto.components.status.bar.UpdateStatusSegment.248ee5d8ef',
-        'Orca v{{value0}} downloading… {{value1}}%',
-        { value0: status.version, value1: pct }
+        '{{appName}} v{{value0}} downloading… {{value1}}%',
+        { appName, value0: status.version, value1: pct }
       ),
       attention: false,
       count: 1
@@ -76,7 +78,8 @@ export function appUpdateNotice(
       status: t('updates.installBlock.preparingLabel', 'Preparing update'),
       tooltip: t(
         'updates.installBlock.preparingSummary',
-        'Checking running Orca instances before restarting.'
+        'Checking running {{appName}} instances before restarting.',
+        { appName }
       ),
       attention: false,
       count: 1
@@ -96,8 +99,8 @@ export function appUpdateNotice(
       status: t('auto.components.status.bar.UpdateStatusSegment.57a29c3b0e', 'Update ready'),
       tooltip: t(
         'auto.components.status.bar.UpdateStatusSegment.9d13213a56',
-        'Orca v{{value0}} ready to install',
-        { value0: readyVersion }
+        '{{appName}} v{{value0}} ready to install',
+        { appName, value0: readyVersion }
       ),
       attention: false,
       count: 1
@@ -127,6 +130,7 @@ export function serverUpdatesNotice(
   if (!running && failed === 0 && updated === 0) {
     return null
   }
+  const appName = PRODUCT_BRAND.productName
   const name = t('statusBar.attention.servers', 'Servers')
   if (running) {
     const cohort = entries.filter((entry) =>
@@ -149,7 +153,8 @@ export function serverUpdatesNotice(
       ),
       tooltip: t(
         'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatingTooltip',
-        'Remote Orca Server updates are in progress'
+        'Remote {{appName}} Server updates are in progress',
+        { appName }
       ),
       attention: false,
       count: 1
@@ -167,7 +172,8 @@ export function serverUpdatesNotice(
       ),
       tooltip: t(
         'auto.components.status.bar.RemoteServerUpdateStatusSegment.failedTooltip',
-        'Open Remote Orca Server updates to review and retry'
+        'Open Remote {{appName}} Server updates to review and retry',
+        { appName }
       ),
       attention: true,
       count: 1
@@ -184,7 +190,8 @@ export function serverUpdatesNotice(
     ),
     tooltip: t(
       'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatedTooltip',
-      'Remote Orca Server updates completed'
+      'Remote {{appName}} Server updates completed',
+      { appName }
     ),
     attention: false,
     count: 1

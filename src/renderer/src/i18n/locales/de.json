@@ -4821,8 +4821,8 @@
       },
       "UpdateCard": {
         "68b235d264": "Zum Aktualisieren neu starten",
-        "6714206e5a": "Orca v{{value0}} wurde heruntergeladen. Bei Gelegenheit neu starten.",
-        "93794ea932": "Orca v{{value0}} wird heruntergeladen.",
+        "6714206e5a": "{{appName}} v{{value0}} wurde heruntergeladen. Bei Gelegenheit neu starten.",
+        "93794ea932": "{{appName}} v{{value0}} wird heruntergeladen.",
         "8acbdd3961": "In die Statusleiste minimieren",
         "17412483da": "Bereit zur Installation",
         "47126bcf57": "Manuell herunterladen",
@@ -4832,7 +4832,7 @@
         "f58b5c57a6": "Neu:",
         "ec8fe71cfc": "Aktualisieren",
         "44324ef542": "Versionshinweise",
-        "05ad78a6d1": "Orca v{{value0}} ist bereit.",
+        "05ad78a6d1": "{{appName}} v{{value0}} ist bereit.",
         "318d3b4bc7": "Aktualisierung ausblenden",
         "9abc59f814": "Aktualisierung verfügbar",
         "aad383aecc": "Versionshinweise",
@@ -6159,9 +6159,9 @@
             "bbcd9b7b85": "Arbeitsbereich einklappen",
             "c4a8968bdd": "Arbeitsbereich ausklappen",
             "b10695d6ce": "Sitzung zwangsweise beenden",
-            "288a4dd177": "Orca",
-            "53dd5560ae": "Orca einklappen",
-            "e419d27083": "Orca ausklappen",
+            "288a4dd177": "{{appName}}",
+            "53dd5560ae": "{{appName}} einklappen",
+            "e419d27083": "{{appName}} ausklappen",
             "41ae4fa725": "Wird zwangsweise beendet…",
             "138b99bd80": "diese Sitzung",
             "888dad8c55": "Wird geladen…",
@@ -6279,9 +6279,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "Update fehlgeschlagen — für Details klicken",
             "8533c12c3c": "Aktualisierung fehlgeschlagen",
-            "248ee5d8ef": "Orca v{{value0}} wird heruntergeladen… {{value1}}%",
+            "248ee5d8ef": "{{appName}} v{{value0}} wird heruntergeladen… {{value1}}%",
             "57a29c3b0e": "Update bereit",
-            "9d13213a56": "Orca v{{value0}} ist zur Installation bereit"
+            "9d13213a56": "{{appName}} v{{value0}} ist zur Installation bereit"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "Aktualisiert",
@@ -6521,9 +6521,9 @@
           },
           "RemoteServerUpdateStatusSegment": {
             "updating": "{{value0}}/{{value1}} werden aktualisiert",
-            "updatingTooltip": "Updates für entfernte Orca-Server werden ausgeführt",
-            "failedTooltip": "Updates für entfernte Orca-Server öffnen, um sie zu prüfen und erneut zu versuchen",
-            "updatedTooltip": "Updates für entfernte Orca-Server abgeschlossen",
+            "updatingTooltip": "Updates für entfernte {{appName}}-Server werden ausgeführt",
+            "failedTooltip": "Updates für entfernte {{appName}}-Server öffnen, um sie zu prüfen und erneut zu versuchen",
+            "updatedTooltip": "Updates für entfernte {{appName}}-Server abgeschlossen",
             "failedCount_one": "{{count}} Serveraktualisierung fehlgeschlagen",
             "failedCount_other": "{{count}} Serveraktualisierungen fehlgeschlagen",
             "updatedCount_one": "{{count}} Server aktualisiert",
@@ -6576,16 +6576,16 @@
             "access_revoked": "Zugriff widerrufen",
             "access_revoked_summary": "Dieser Server hat den Zugriff für diesen Computer widerrufen",
             "access_revoked_explanation": "Mit einem neuen Kopplungslink vom Server erneut koppeln, um die Verbindung wiederherzustellen.",
-            "managed_access_revoked_explanation": "Orca konnte die Kopplung über SSH nicht wiederherstellen. Verbinden, um es erneut zu versuchen.",
+            "managed_access_revoked_explanation": "{{appName}} konnte die Kopplung über SSH nicht wiederherstellen. Verbinden, um es erneut zu versuchen.",
             "connect_access_revoked_explanation": "Verbinden, um es erneut zu versuchen.",
             "update_required": "Update erforderlich",
-            "update_required_summary": "Orca-Versionen sind nicht kompatibel",
-            "update_required_explanation": "Orca auf diesem Computer oder auf dem Server aktualisieren und anschließend erneut verbinden.",
+            "update_required_summary": "{{appName}}-Versionen sind nicht kompatibel",
+            "update_required_explanation": "{{appName}} auf diesem Computer oder auf dem Server aktualisieren und anschließend erneut verbinden.",
             "repair": "Erneut koppeln…",
             "open_settings": "Einstellungen öffnen…",
             "server_replaced": "Anderer Server",
-            "server_replaced_summary": "Auf diesem Host läuft jetzt ein anderer Orca-Server als der, mit dem dieser Computer gekoppelt wurde",
-            "server_replaced_explanation": "Orca verbindet sich als ein anderer SSH-Benutzer mit dem Host oder dessen Server wurde neu installiert. Öffne unter Einstellungen › Entfernte Orca-Server das Menü ⋯ dieses Servers und wähle „Vergessen…“. Verbinde dann den SSH-Host, um ihn mit seinem aktuellen Server zu koppeln."
+            "server_replaced_summary": "Auf diesem Host läuft jetzt ein anderer {{appName}}-Server als der, mit dem dieser Computer gekoppelt wurde",
+            "server_replaced_explanation": "{{appName}} verbindet sich als ein anderer SSH-Benutzer mit dem Host oder dessen Server wurde neu installiert. Öffne unter Einstellungen › Entfernte {{appName}}-Server das Menü ⋯ dieses Servers und wähle „Vergessen…“. Verbinde dann den SSH-Host, um ihn mit seinem aktuellen Server zu koppeln."
           },
           "NativeChatResumeStatusSegment": {
             "resumingProgressLabel": "Agenten werden fortgesetzt: {{value0}}/{{value1}}",
@@ -17232,7 +17232,7 @@
           "f9cbf4bb53": "Gerätezugriff widerrufen",
           "34f878d04f": "Zugriff für {{value0}} widerrufen",
           "94829abdb1": "Gekoppelt",
-          "266c18c105": "Orca Mobile öffnen, um die Arbeit fortzusetzen, oder ein weiteres Gerät koppeln.",
+          "266c18c105": "{{appName}} Mobile öffnen, um die Arbeit fortzusetzen, oder ein weiteres Gerät koppeln.",
           "5410d55d79": "Orca Mobile",
           "10d27b4cba": "Loslegen",
           "da1d5e5ed0": "Verfügbar für",
@@ -17258,7 +17258,7 @@
           "androidHelp": {
             "guide": "Installationsanleitung"
           },
-          "openAppAndScan": "Orca Mobile öffnen, auf <strong>Desktop koppeln</strong> tippen und den Code scannen."
+          "openAppAndScan": "{{appName}} Mobile öffnen, auf <strong>Desktop koppeln</strong> tippen und den Code scannen."
         },
         "MobilePage": {
           "e17393c6a3": "Smartphone-Vorschau",
@@ -21181,12 +21181,12 @@
     },
     "startup": {
       "webHostUnreachable": {
-        "title": "Orca-Host konnte nicht erreicht werden",
-        "description": "Es ist nichts verloren gegangen. Orca wird neu geladen, sobald der Host antwortet, und speichert bis dahin keine Änderungen.",
+        "title": "{{appName}}-Host konnte nicht erreicht werden",
+        "description": "Es ist nichts verloren gegangen. {{appName}} wird neu geladen, sobald der Host antwortet, und speichert bis dahin keine Änderungen.",
         "retry": "Jetzt erneut versuchen"
       },
       "webPairingRefused": {
-        "title": "Orca hat diesen Browser abgewiesen",
+        "title": "{{appName}} hat diesen Browser abgewiesen",
         "retry": "Erneut versuchen"
       }
     }
@@ -25403,21 +25403,21 @@
     "reload": "Neu laden",
     "copyCommands": "Befehle kopieren",
     "quit": "Beenden",
-    "stalledDetail": "Orca hat das Fenster nach einem Absturz neu geladen, aber der Ladevorgang wurde nie abgeschlossen.",
-    "crashLoopDetail": "Orca hat {{recoveryCount}} Mal in Folge erfolglos versucht, die App wiederherzustellen.",
+    "stalledDetail": "{{appName}} hat das Fenster nach einem Absturz neu geladen, aber der Ladevorgang wurde nie abgeschlossen.",
+    "crashLoopDetail": "{{appName}} hat {{recoveryCount}} Mal in Folge erfolglos versucht, die App wiederherzustellen.",
     "driverFallback": "Wenn das nicht hilft, liegt die Ursache meist beim Grafiktreiber.",
-    "genericDetail": "Die Ursache ist häufig ein Problem mit dem Grafiktreiber oder der Installation. Neu laden, um es erneut zu versuchen, oder Orca beenden und neu starten.",
+    "genericDetail": "Die Ursache ist häufig ein Problem mit dem Grafiktreiber oder der Installation. Neu laden, um es erneut zu versuchen, oder {{appName}} beenden und neu starten.",
     "title": "{{appName}} kann weiterhin nicht geladen werden",
     "stalledMessage": "Das App-Fenster reagierte beim Neuladen nach einem Absturz nicht mehr.",
     "crashLoopMessage": "Das App-Fenster ist wiederholt abgestürzt und wird nicht mehr automatisch neu geladen.",
     "lowCommitMessage": "Windows hat keinen freien Arbeitsspeicher mehr.",
     "lowCommitDetail": "Windows hat nur noch {{availableMB}} MB Arbeitsspeicher für Apps verfügbar. Daher ging dem Fenster nach dem Neuladen erneut der Arbeitsspeicher aus.",
-    "lowCommitAdvice": "Durch Schließen ungenutzter Apps oder Orca-Arbeitsbereiche Arbeitsspeicher freigeben oder die Windows-Auslagerungsdatei vergrößern. Anschließend auf „Neu laden“ klicken.",
+    "lowCommitAdvice": "Durch Schließen ungenutzter Apps oder {{appName}}-Arbeitsbereiche Arbeitsspeicher freigeben oder die Windows-Auslagerungsdatei vergrößern. Anschließend auf „Neu laden“ klicken.",
     "tryAgain": "Erneut versuchen",
-    "launchFailedMessage": "Orca konnte den Prozess zur Darstellung seines Fensters nicht starten.",
-    "launchFailedDetail": "Orca hat es {{recoveryCount}} Mal erfolglos erneut versucht.",
+    "launchFailedMessage": "{{appName}} konnte den Prozess zur Darstellung seines Fensters nicht starten.",
+    "launchFailedDetail": "{{appName}} hat es {{recoveryCount}} Mal erfolglos erneut versucht.",
     "processLimitDetail": "Das System hat die Erstellung eines neuen Prozesses verweigert, weil das Prozesslimit des Benutzerkontos erreicht wurde. Dies wird häufig durch außer Kontrolle geratene Terminals, Entwicklungsserver oder Agenten verursacht. Einige davon schließen und dann auf „Erneut versuchen“ klicken.",
-    "launchFailedGenericDetail": "Das System hat den Start verweigert. Arbeitsspeicher freigeben oder andere Apps schließen und dann auf „Erneut versuchen“ klicken. Falls das Problem weiterhin auftritt, Orca neu installieren."
+    "launchFailedGenericDetail": "Das System hat den Start verweigert. Arbeitsspeicher freigeben oder andere Apps schließen und dann auf „Erneut versuchen“ klicken. Falls das Problem weiterhin auftritt, {{appName}} neu installieren."
   },
   "notifications": {
     "agentStatus": {
@@ -25525,7 +25525,7 @@
       "description": "Alles durchsuchen, was Agenten auf diesem Computer und auf gekoppelten Orca-Servern gesagt und getan haben.",
       "searchDescription": "Die Sitzungssuche für diesen Computer und gekoppelte Server aktivieren oder Suchdaten löschen.",
       "indexComputers": "Innerhalb von Sitzungen suchen",
-      "serverVersion": "Orca v{{version}}",
+      "serverVersion": "{{appName}} v{{version}}",
       "rowSwitchLabel": "Sitzungen auf {{host}} durchsuchen",
       "serverOffline": "Offline",
       "serverTooOld": "Eine neuere Version von Orca ist erforderlich.",
@@ -26482,7 +26482,7 @@
       "instanceLabel": "Andere Orca-Instanz",
       "processId": "PID {{pid}}",
       "preparingTitle": "Update wird vorbereitet",
-      "preparingSummary": "Laufende Orca-Instanzen werden vor dem Neustart überprüft.",
+      "preparingSummary": "Laufende {{appName}}-Instanzen werden vor dem Neustart überprüft.",
       "later": "Später",
       "retainedDownload": "Orca bleibt geöffnet. Ein erneuter Download ist nicht erforderlich.",
       "retryInstallation": "Installation erneut versuchen",
@@ -26547,10 +26547,10 @@
     },
     "emergencyRequired": {
       "title": "Orca {{version}} ist erforderlich",
-      "summary": "Orca {{version}} ist erforderlich. Zum Aktualisieren neu starten."
+      "summary": "{{appName}} {{version}} ist erforderlich. Zum Aktualisieren neu starten."
     },
     "teamRequired": {
-      "summary": "Das Team verlangt Orca {{version}}. Zum Aktualisieren neu starten.",
+      "summary": "Das Team verlangt {{appName}} {{version}}. Zum Aktualisieren neu starten.",
       "title": "Das Team verlangt Orca {{version}}",
       "restartNow": "Jetzt neu starten",
       "countdown": "Orca speichert die Sitzungen und startet nach dem Countdown neu. Aktive Agenten können den Neustart verzögern.",
@@ -26946,11 +26946,11 @@
     "refresh": "Aktualisieren",
     "killFailed": "Das Terminal konnte nicht beendet werden. Die zuletzt beobachteten Sitzungen bleiben erhalten.",
     "owner": {
-      "orca": "Orca",
+      "orca": "{{appName}}",
       "browser": "Browser",
       "agents": "Agenten",
       "otherTerminals": "Andere Terminals",
-      "privateBytes": "Von Orca, dem Browser, Agenten und Terminals belegt",
+      "privateBytes": "Von {{appName}}, dem Browser, Agenten und Terminals belegt",
       "teammates": "Teammitglieder"
     },
     "chatRow": {

@@ -160,7 +160,7 @@ export const ZH_VALUE_OVERRIDES = {
   'Orca logo': 'Orca 标志',
   'Enjoying Orca?': '喜欢 Orca 吗？',
   'Get to know Orca': '了解 Orca',
-  'Expand Orca': '展开 Orca',
+  'Expand {{appName}}': '展开 {{appName}}',
   'Support Orca': '支持 Orca',
   'Restarting Orca…': '正在重启 Orca…',
   'Show Orca Mobile Button': '显示 Orca Mobile 按钮',

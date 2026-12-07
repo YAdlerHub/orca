@@ -975,21 +975,21 @@
     "reload": "Recarregar",
     "copyCommands": "Copiar Comandos",
     "quit": "Sair",
-    "stalledDetail": "O Orca recarregou a janela após uma falha, mas o carregamento nunca foi concluído.",
-    "crashLoopDetail": "O Orca tentou se recuperar {{recoveryCount}} vezes consecutivas sem sucesso.",
+    "stalledDetail": "O {{appName}} recarregou a janela após uma falha, mas o carregamento nunca foi concluído.",
+    "crashLoopDetail": "O {{appName}} tentou se recuperar {{recoveryCount}} vezes consecutivas sem sucesso.",
     "driverFallback": "Se isso não ajudar, a causa geralmente é um driver de vídeo.",
-    "genericDetail": "Isso costuma ser um problema de driver de vídeo ou de instalação. Recarregue para tentar novamente, ou saia e reinicie o Orca.",
+    "genericDetail": "Isso costuma ser um problema de driver de vídeo ou de instalação. Recarregue para tentar novamente, ou saia e reinicie o {{appName}}.",
     "title": "O {{appName}} continua falhando ao carregar",
     "stalledMessage": "A janela do aplicativo parou de responder ao recarregar após uma falha.",
     "crashLoopMessage": "A janela do aplicativo travou repetidamente e parou de recarregar automaticamente.",
     "lowCommitMessage": "O Windows está sem memória.",
     "lowCommitDetail": "O Windows tem apenas {{availableMB}} MB de memória disponível para aplicativos, então a janela ficou sem memória novamente após recarregar.",
-    "lowCommitAdvice": "Libere memória fechando aplicativos ou espaços de trabalho do Orca que não estiver usando, ou aumente o arquivo de paginação do Windows. Depois, clique em Recarregar.",
+    "lowCommitAdvice": "Libere memória fechando aplicativos ou espaços de trabalho do {{appName}} que não estiver usando, ou aumente o arquivo de paginação do Windows. Depois, clique em Recarregar.",
     "tryAgain": "Tentar novamente",
-    "launchFailedMessage": "O Orca não conseguiu iniciar o processo que desenha sua janela.",
-    "launchFailedDetail": "O Orca tentou novamente {{recoveryCount}} vezes, sem sucesso.",
+    "launchFailedMessage": "O {{appName}} não conseguiu iniciar o processo que desenha sua janela.",
+    "launchFailedDetail": "O {{appName}} tentou novamente {{recoveryCount}} vezes, sem sucesso.",
     "processLimitDetail": "O sistema recusou a criação de um novo processo porque sua conta de usuário atingiu o limite de processos. Isso costuma ser causado por terminais, servidores de desenvolvimento ou agentes fora de controle. Feche alguns deles e clique em Tentar novamente.",
-    "launchFailedGenericDetail": "O sistema recusou a inicialização. Libere memória ou feche outros aplicativos e clique em Tentar novamente. Se o problema persistir, reinstale o Orca."
+    "launchFailedGenericDetail": "O sistema recusou a inicialização. Libere memória ou feche outros aplicativos e clique em Tentar novamente. Se o problema persistir, reinstale o {{appName}}."
   },
   "runtimeRpc": {
     "startupFailure": {
@@ -1129,7 +1129,7 @@
       "description": "Pesquise tudo o que seus agentes disseram e fizeram, neste computador e em qualquer servidor Orca pareado.",
       "searchDescription": "Ative a busca de sessões para este computador e servidores pareados, ou limpe os dados de busca.",
       "indexComputers": "Pesquisar dentro das sessões",
-      "serverVersion": "Orca v{{version}}",
+      "serverVersion": "{{appName}} v{{version}}",
       "rowSwitchLabel": "Pesquisar sessões em {{host}}",
       "serverOffline": "Off-line",
       "serverTooOld": "Precisa de uma versão mais recente do Orca.",
@@ -4892,9 +4892,9 @@
             "bbcd9b7b85": "Recolher espaço de trabalho",
             "c4a8968bdd": "Expandir espaço de trabalho",
             "b10695d6ce": "Encerrar sessão",
-            "288a4dd177": "Orca",
-            "53dd5560ae": "Recolher Orca",
-            "e419d27083": "Expandir Orca",
+            "288a4dd177": "{{appName}}",
+            "53dd5560ae": "Recolher {{appName}}",
+            "e419d27083": "Expandir {{appName}}",
             "41ae4fa725": "Encerrando…",
             "138b99bd80": "esta sessão",
             "888dad8c55": "Carregando…",
@@ -5020,9 +5020,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "Falha na atualização — clique para ver os detalhes",
             "8533c12c3c": "Falha na atualização",
-            "248ee5d8ef": "Orca v{{value0}} baixando… {{value1}}%",
+            "248ee5d8ef": "{{appName}} v{{value0}} baixando… {{value1}}%",
             "57a29c3b0e": "Atualização pronta",
-            "9d13213a56": "Orca v{{value0}} pronto para instalar"
+            "9d13213a56": "{{appName}} v{{value0}} pronto para instalar"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "Atualizado",
@@ -5256,9 +5256,9 @@
           },
           "RemoteServerUpdateStatusSegment": {
             "updating": "Atualizando {{value0}}/{{value1}}",
-            "updatingTooltip": "As atualizações do Servidor Orca Remoto estão em andamento",
-            "failedTooltip": "Abra as atualizações do Servidor Orca Remoto para revisar e tentar novamente",
-            "updatedTooltip": "Atualizações do Servidor Orca Remoto concluídas",
+            "updatingTooltip": "As atualizações do Servidor {{appName}} Remoto estão em andamento",
+            "failedTooltip": "Abra as atualizações do Servidor {{appName}} Remoto para revisar e tentar novamente",
+            "updatedTooltip": "Atualizações do Servidor {{appName}} Remoto concluídas",
             "failedCount_one": "{{count}} atualização de servidor falhou",
             "failedCount_other": "{{count}} atualizações de servidores falharam",
             "failedCount_many": "{{count}} atualizações de servidores falharam",
@@ -5314,16 +5314,16 @@
             "access_revoked": "Acesso revogado",
             "access_revoked_summary": "Este servidor revogou o acesso deste computador",
             "access_revoked_explanation": "Pareie novamente com um novo link de pareamento do servidor para reconectar.",
-            "managed_access_revoked_explanation": "O Orca não conseguiu parear com ele novamente via SSH. Conecte para tentar novamente.",
+            "managed_access_revoked_explanation": "O {{appName}} não conseguiu parear com ele novamente via SSH. Conecte para tentar novamente.",
             "connect_access_revoked_explanation": "Conecte para tentar novamente.",
             "update_required": "Atualização necessária",
-            "update_required_summary": "As versões do Orca não são compatíveis",
-            "update_required_explanation": "Atualize o Orca neste computador ou no servidor e conecte novamente.",
+            "update_required_summary": "As versões do {{appName}} não são compatíveis",
+            "update_required_explanation": "Atualize o {{appName}} neste computador ou no servidor e conecte novamente.",
             "repair": "Parear novamente…",
             "open_settings": "Abrir configurações…",
             "server_replaced": "Servidor diferente",
-            "server_replaced_summary": "Este host agora executa um servidor Orca diferente daquele pareado com este computador",
-            "server_replaced_explanation": "O Orca se conecta ao host como outro usuário SSH ou o servidor foi reinstalado. Em Configurações › Servidores Orca Remotos, abra o menu ⋯ deste servidor e escolha Esquecer…; depois conecte o host SSH para parear com o servidor atual."
+            "server_replaced_summary": "Este host agora executa um servidor {{appName}} diferente daquele pareado com este computador",
+            "server_replaced_explanation": "O {{appName}} se conecta ao host como outro usuário SSH ou o servidor foi reinstalado. Em Configurações › Servidores {{appName}} Remotos, abra o menu ⋯ deste servidor e escolha Esquecer…; depois conecte o host SSH para parear com o servidor atual."
           },
           "provider": {
             "extra": {
@@ -18914,7 +18914,7 @@
           "f9cbf4bb53": "Revogar dispositivo",
           "34f878d04f": "Revogar {{value0}}",
           "94829abdb1": "Pareado",
-          "266c18c105": "Abra o Orca Mobile para continuar de onde você parou, ou pareie outro dispositivo.",
+          "266c18c105": "Abra o {{appName}} Mobile para continuar de onde você parou, ou pareie outro dispositivo.",
           "5410d55d79": "Orca Mobile",
           "10d27b4cba": "Começar",
           "da1d5e5ed0": "Disponível em",
@@ -18940,7 +18940,7 @@
           "androidHelp": {
             "guide": "Guia de instalação"
           },
-          "openAppAndScan": "Abra o Orca Mobile, toque em <strong>Parear Desktop</strong> e escaneie o código."
+          "openAppAndScan": "Abra o {{appName}} Mobile, toque em <strong>Parear Desktop</strong> e escaneie o código."
         },
         "WindowsFirewallNotice": {
           "repair-success": "O Firewall do Windows agora permite o Orca Mobile em redes privadas",
@@ -20570,8 +20570,8 @@
       },
       "UpdateCard": {
         "68b235d264": "Reiniciar para Atualizar",
-        "6714206e5a": "O Orca v{{value0}} foi baixado. Reinicie quando estiver pronto.",
-        "93794ea932": "O Orca v{{value0}} está sendo baixado.",
+        "6714206e5a": "O {{appName}} v{{value0}} foi baixado. Reinicie quando estiver pronto.",
+        "93794ea932": "O {{appName}} v{{value0}} está sendo baixado.",
         "8acbdd3961": "Minimizar para a barra de status",
         "17412483da": "Pronto para Instalar",
         "47126bcf57": "Baixar Manualmente",
@@ -20581,7 +20581,7 @@
         "f58b5c57a6": "Novo:",
         "ec8fe71cfc": "Atualizar",
         "44324ef542": "Notas da versão",
-        "05ad78a6d1": "O Orca v{{value0}} está pronto.",
+        "05ad78a6d1": "O {{appName}} v{{value0}} está pronto.",
         "318d3b4bc7": "Descartar atualização",
         "9abc59f814": "Atualização Disponível",
         "aad383aecc": "Notas da versão",
@@ -22256,12 +22256,12 @@
     },
     "startup": {
       "webHostUnreachable": {
-        "title": "Não foi possível conectar ao seu host do Orca",
-        "description": "Nada foi perdido. O Orca será recarregado quando o host responder e não salvará alterações até lá.",
+        "title": "Não foi possível conectar ao seu host do {{appName}}",
+        "description": "Nada foi perdido. O {{appName}} será recarregado quando o host responder e não salvará alterações até lá.",
         "retry": "Tentar agora"
       },
       "webPairingRefused": {
-        "title": "O Orca recusou este navegador",
+        "title": "O {{appName}} recusou este navegador",
         "retry": "Tentar novamente"
       }
     }
@@ -26932,7 +26932,7 @@
       "instanceLabel": "Outra instância do Orca",
       "processId": "PID {{pid}}",
       "preparingTitle": "Preparando sua atualização",
-      "preparingSummary": "Verificando as instâncias do Orca em execução antes de reiniciar.",
+      "preparingSummary": "Verificando as instâncias do {{appName}} em execução antes de reiniciar.",
       "later": "Mais tarde",
       "retainedDownload": "O Orca permanece aberto. Não é preciso baixar novamente.",
       "retryInstallation": "Tentar instalar novamente",
@@ -26999,10 +26999,10 @@
     },
     "emergencyRequired": {
       "title": "O Orca {{version}} é obrigatório",
-      "summary": "O Orca {{version}} é obrigatório. Reinicie para atualizar."
+      "summary": "O {{appName}} {{version}} é obrigatório. Reinicie para atualizar."
     },
     "teamRequired": {
-      "summary": "Sua equipe exige o Orca {{version}}. Reinicie para atualizar.",
+      "summary": "Sua equipe exige o {{appName}} {{version}}. Reinicie para atualizar.",
       "title": "Sua equipe exige o Orca {{version}}",
       "restartNow": "Reiniciar agora",
       "countdown": "O Orca salvará suas sessões e reiniciará após a contagem regressiva. Agentes ativos podem atrasar a reinicialização.",
@@ -27227,11 +27227,11 @@
     "refresh": "Atualizar",
     "killFailed": "Não foi possível encerrar o terminal. As últimas sessões observadas são mantidas.",
     "owner": {
-      "orca": "Orca",
+      "orca": "{{appName}}",
       "browser": "Navegador",
       "agents": "Agentes",
       "otherTerminals": "Outros terminais",
-      "privateBytes": "Memória alocada pelo Orca, navegador, agentes e terminais",
+      "privateBytes": "Memória alocada pelo {{appName}}, navegador, agentes e terminais",
       "teammates": "Colegas"
     },
     "chatRow": {

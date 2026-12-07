@@ -4015,8 +4015,8 @@
       },
       "UpdateCard": {
         "68b235d264": "再起動してアップデートする",
-        "6714206e5a": "Orca v{{value0}} がダウンロードされました。準備ができたら再起動してください。",
-        "93794ea932": "Orca v{{value0}} をダウンロードしています。",
+        "6714206e5a": "{{appName}} v{{value0}} がダウンロードされました。準備ができたら再起動してください。",
+        "93794ea932": "{{appName}} v{{value0}} をダウンロードしています。",
         "8acbdd3961": "ステータスバーに最小化する",
         "17412483da": "インストール可能",
         "47126bcf57": "手動でダウンロードする",
@@ -4026,7 +4026,7 @@
         "f58b5c57a6": "新規：",
         "ec8fe71cfc": "更新",
         "44324ef542": "リリースノート",
-        "05ad78a6d1": "Orca v{{value0}} の準備ができています。",
+        "05ad78a6d1": "{{appName}} v{{value0}} の準備ができています。",
         "318d3b4bc7": "更新を閉じる",
         "9abc59f814": "利用可能なアップデート",
         "aad383aecc": "リリースノート",
@@ -5337,9 +5337,9 @@
             "bbcd9b7b85": "ワークスペースを折りたたむ",
             "c4a8968bdd": "ワークスペースを展開する",
             "b10695d6ce": "セッションを強制終了する",
-            "288a4dd177": "Orca",
-            "53dd5560ae": "Orca を折りたたむ",
-            "e419d27083": "Orca を展開する",
+            "288a4dd177": "{{appName}}",
+            "53dd5560ae": "{{appName}} を折りたたむ",
+            "e419d27083": "{{appName}} を展開する",
             "41ae4fa725": "終了中…",
             "138b99bd80": "このセッション",
             "888dad8c55": "読み込み中…",
@@ -5460,9 +5460,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "更新に失敗しました — クリックして詳細を表示します",
             "8533c12c3c": "更新に失敗しました",
-            "248ee5d8ef": "Orca v{{value0}} ダウンロード中… {{value1}}%",
+            "248ee5d8ef": "{{appName}} v{{value0}} ダウンロード中… {{value1}}%",
             "57a29c3b0e": "アップデートの準備ができました",
-            "9d13213a56": "Orca v{{value0}} をインストールする準備ができました"
+            "9d13213a56": "{{appName}} v{{value0}} をインストールする準備ができました"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "更新済み",
@@ -5696,9 +5696,9 @@
           },
           "RemoteServerUpdateStatusSegment": {
             "updating": "{{value0}}/{{value1}}を更新中",
-            "updatingTooltip": "リモート Orca サーバーの更新が進行中",
-            "failedTooltip": "リモート Orca サーバーの更新を開いて確認し、再試行してください",
-            "updatedTooltip": "リモート Orca サーバーの更新が完了しました",
+            "updatingTooltip": "リモート {{appName}} サーバーの更新が進行中",
+            "failedTooltip": "リモート {{appName}} サーバーの更新を開いて確認し、再試行してください",
+            "updatedTooltip": "リモート {{appName}} サーバーの更新が完了しました",
             "failedCount_other": "{{count}} 台のサーバーを更新できませんでした",
             "updatedCount_other": "{{count}} 台のサーバーを更新しました"
           },
@@ -5744,16 +5744,16 @@
             "access_revoked": "Access revoked",
             "access_revoked_summary": "このサーバーはこのコンピュータへのアクセスを取り消しました",
             "access_revoked_explanation": "サーバーで発行した新規ペアリングリンクで再度ペアリングし、接続し直してください。",
-            "managed_access_revoked_explanation": "Orca は SSH 経由で再ペアリングできませんでした。接続してもう一度お試しください。",
+            "managed_access_revoked_explanation": "{{appName}} は SSH 経由で再ペアリングできませんでした。接続してもう一度お試しください。",
             "connect_access_revoked_explanation": "接続してもう一度お試しください。",
             "update_required": "Update required",
-            "update_required_summary": "Orca のバージョンに互換性がありません",
-            "update_required_explanation": "このコンピュータまたはサーバーの Orca を更新してから、再度接続してください。",
+            "update_required_summary": "{{appName}} のバージョンに互換性がありません",
+            "update_required_explanation": "このコンピュータまたはサーバーの {{appName}} を更新してから、再度接続してください。",
             "repair": "Re-pair…",
             "open_settings": "設定を開く…",
             "server_replaced": "別のサーバー",
-            "server_replaced_summary": "このホストでは、このコンピューターとペアリングしたものとは別の Orca サーバーが実行されています",
-            "server_replaced_explanation": "Orca が別の SSH ユーザーとしてホストに接続しているか、サーバーが再インストールされました。「設定」›「リモート Orca サーバー」でこのサーバーの ⋯ メニューから「登録を解除…」を選び、SSH ホストに接続して現在のサーバーとペアリングしてください。"
+            "server_replaced_summary": "このホストでは、このコンピューターとペアリングしたものとは別の {{appName}} サーバーが実行されています",
+            "server_replaced_explanation": "{{appName}} が別の SSH ユーザーとしてホストに接続しているか、サーバーが再インストールされました。「設定」›「リモート {{appName}} サーバー」でこのサーバーの ⋯ メニューから「登録を解除…」を選び、SSH ホストに接続して現在のサーバーとペアリングしてください。"
           },
           "NativeChatResumeStatusSegment": {
             "resumingProgressLabel": "Agent を再開中 {{value0}}/{{value1}}",
@@ -16288,7 +16288,7 @@
           "f9cbf4bb53": "デバイスを取り消します",
           "34f878d04f": "{{value0}}を取り消す",
           "94829abdb1": "ペアリング済み",
-          "266c18c105": "Orca Mobile を開いて中断したところから再開するか、別のデバイスをペアリングします。",
+          "266c18c105": "{{appName}} Mobile を開いて中断したところから再開するか、別のデバイスをペアリングします。",
           "5410d55d79": "Orca モバイル",
           "10d27b4cba": "始めましょう",
           "da1d5e5ed0": "で利用可能",
@@ -16314,7 +16314,7 @@
           "androidHelp": {
             "guide": "インストールガイド"
           },
-          "openAppAndScan": "Orca Mobile を開き、<strong>デスクトップのペアリング</strong>をタップしてコードをスキャンしてください。"
+          "openAppAndScan": "{{appName}} Mobile を開き、<strong>デスクトップのペアリング</strong>をタップしてコードをスキャンしてください。"
         },
         "MobilePage": {
           "e17393c6a3": "スマートフォンプレビュー",
@@ -20197,12 +20197,12 @@
     },
     "startup": {
       "webHostUnreachable": {
-        "title": "Orca ホストに接続できませんでした",
-        "description": "失われたものはありません。ホストが応答すると Orca は再読み込みされます。それまで変更は保存されません。",
+        "title": "{{appName}} ホストに接続できませんでした",
+        "description": "失われたものはありません。ホストが応答すると {{appName}} は再読み込みされます。それまで変更は保存されません。",
         "retry": "今すぐ再試行"
       },
       "webPairingRefused": {
-        "title": "Orca がこのブラウザを拒否しました",
+        "title": "{{appName}} がこのブラウザを拒否しました",
         "retry": "再試行"
       }
     }
@@ -25028,21 +25028,21 @@
     "reload": "リロード",
     "copyCommands": "コピーコマンド",
     "quit": "やめる",
-    "stalledDetail": "Orca はクラッシュ後にウィンドウをリロードしましたが、ロードは完了しませんでした。",
-    "crashLoopDetail": "Orca は {{recoveryCount}} 回連続で回復を試みましたが、成功しませんでした。",
+    "stalledDetail": "{{appName}} はクラッシュ後にウィンドウをリロードしましたが、ロードは完了しませんでした。",
+    "crashLoopDetail": "{{appName}} は {{recoveryCount}} 回連続で回復を試みましたが、成功しませんでした。",
     "driverFallback": "それでも問題が解決しない場合は、通常、原因はグラフィックスドライバーにあります。",
-    "genericDetail": "これは多くの場合、グラフィックスドライバーまたはインストールの問題です。リロードして再試行するか、Orca を終了して再起動してください。",
+    "genericDetail": "これは多くの場合、グラフィックスドライバーまたはインストールの問題です。リロードして再試行するか、{{appName}} を終了して再起動してください。",
     "title": "{{appName}} がロードに失敗し続ける",
     "stalledMessage": "クラッシュ後のリロード中にアプリウィンドウが応答を停止しました。",
     "crashLoopMessage": "アプリウィンドウが繰り返しクラッシュし、自動的にリロードされなくなりました。",
     "tryAgain": "再試行",
-    "launchFailedMessage": "Orca はウィンドウを描画するプロセスを起動できませんでした。",
-    "launchFailedDetail": "Orca は {{recoveryCount}} 回再試行しましたが、成功しませんでした。",
+    "launchFailedMessage": "{{appName}} はウィンドウを描画するプロセスを起動できませんでした。",
+    "launchFailedDetail": "{{appName}} は {{recoveryCount}} 回再試行しましたが、成功しませんでした。",
     "processLimitDetail": "ユーザーアカウントのプロセス数が上限に達したため、システムが新しいプロセスの作成を拒否しました。暴走したターミナル、開発サーバー、Agent が原因であることがよくあります。いくつか終了してから「再試行」をクリックしてください。",
-    "launchFailedGenericDetail": "システムが起動を拒否しました。メモリを空けるか他のアプリを終了してから「再試行」をクリックしてください。繰り返し発生する場合は Orca を再インストールしてください。",
+    "launchFailedGenericDetail": "システムが起動を拒否しました。メモリを空けるか他のアプリを終了してから「再試行」をクリックしてください。繰り返し発生する場合は {{appName}} を再インストールしてください。",
     "lowCommitMessage": "Windows のメモリが不足しています。",
     "lowCommitDetail": "Windows にはアプリ用に {{availableMB}} MB のメモリしか残っていないため、再ロード後にウィンドウが再びメモリ不足になりました。",
-    "lowCommitAdvice": "未使用のアプリまたは Orca ワークスペースを閉じてメモリを解放するか、Windows ページファイルサイズを増やして、[再読み込み] をクリックします。"
+    "lowCommitAdvice": "未使用のアプリまたは {{appName}} ワークスペースを閉じてメモリを解放するか、Windows ページファイルサイズを増やして、[再読み込み] をクリックします。"
   },
   "sessionSearch": {
     "panel": {
@@ -25112,7 +25112,7 @@
       "searchDescription": "このコンピュータとペアリングされたサーバーのセッション検索をオンにするか、検索データをクリアします。",
       "indexComputers": "セッション内を検索",
       "computersConsent": "各コンピュータは、Agent の会話を検索するための独自のインデックスを保持します。ペアリングされた認証済みクライアントは、検索結果を受け取ることができます。",
-      "serverVersion": "Orca v{{version}}",
+      "serverVersion": "{{appName}} v{{version}}",
       "rowSwitchLabel": "{{host}} のセッションを検索",
       "serverOffline": "オフライン",
       "serverTooOld": "Orca の新規バージョンが必要です。",
@@ -26209,7 +26209,7 @@
       "instanceLabel": "別の Orca インスタンス",
       "processId": "PID {{pid}}",
       "preparingTitle": "更新を準備しています",
-      "preparingSummary": "再起動する前に、実行中の Orca インスタンスを確認しています。",
+      "preparingSummary": "再起動する前に、実行中の {{appName}} インスタンスを確認しています。",
       "later": "後で",
       "retainedDownload": "Orca は開いたままです。再度ダウンロードする必要はありません。",
       "retryInstallation": "インストールを再試行",
@@ -26272,10 +26272,10 @@
     },
     "emergencyRequired": {
       "title": "Orca {{version}} が必要です",
-      "summary": "Orca {{version}} が必要です。再起動してアップデートしてください。"
+      "summary": "{{appName}} {{version}} が必要です。再起動してアップデートしてください。"
     },
     "teamRequired": {
-      "summary": "チームは Orca {{version}} を必須としています。再起動してアップデートしてください。",
+      "summary": "チームは {{appName}} {{version}} を必須としています。再起動してアップデートしてください。",
       "title": "チームは Orca {{version}} を必須としています",
       "restartNow": "今すぐ再起動",
       "countdown": "カウントダウン後、Orca はセッションを保存して再起動します。実行中の Agent がある場合、再起動が遅れることがあります。",
@@ -26346,11 +26346,11 @@
     "refresh": "更新",
     "killFailed": "ターミナルを終了できませんでした。最後に観測されたセッションを保持しています。",
     "owner": {
-      "orca": "Orca",
+      "orca": "{{appName}}",
       "browser": "ブラウザ",
       "agents": "Agent",
       "otherTerminals": "その他のターミナル",
-      "privateBytes": "Orca、ブラウザ、Agent、ターミナルによるコミット済みメモリ",
+      "privateBytes": "{{appName}}、ブラウザ、Agent、ターミナルによるコミット済みメモリ",
       "teammates": "チームメイト"
     },
     "chatRow": {

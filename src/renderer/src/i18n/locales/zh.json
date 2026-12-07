@@ -4001,8 +4001,8 @@
       },
       "UpdateCard": {
         "68b235d264": "重启即可更新",
-        "6714206e5a": "Orca v{{value0}} 已下载，准备好后请重新启动",
-        "93794ea932": "Orca v{{value0}} 正在下载",
+        "6714206e5a": "{{appName}} v{{value0}} 已下载，准备好后请重新启动",
+        "93794ea932": "{{appName}} v{{value0}} 正在下载",
         "8acbdd3961": "最小化到状态栏",
         "17412483da": "准备安装",
         "47126bcf57": "手动下载",
@@ -4012,7 +4012,7 @@
         "f58b5c57a6": "新的：",
         "ec8fe71cfc": "更新",
         "44324ef542": "发行说明",
-        "05ad78a6d1": "Orca v{{value0}} 已准备就绪",
+        "05ad78a6d1": "{{appName}} v{{value0}} 已准备就绪",
         "318d3b4bc7": "关闭更新",
         "9abc59f814": "可用更新",
         "aad383aecc": "发行说明",
@@ -5323,9 +5323,9 @@
             "bbcd9b7b85": "折叠工作区",
             "c4a8968bdd": "扩大工作区",
             "b10695d6ce": "终止会话",
-            "288a4dd177": "Orca",
-            "53dd5560ae": "折叠 Orca",
-            "e419d27083": "展开 Orca",
+            "288a4dd177": "{{appName}}",
+            "53dd5560ae": "折叠 {{appName}}",
+            "e419d27083": "展开 {{appName}}",
             "41ae4fa725": "正在结束…",
             "138b99bd80": "本次会话",
             "888dad8c55": "加载中…",
@@ -5444,9 +5444,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "更新失败 — 点击查看详情",
             "8533c12c3c": "更新失败",
-            "248ee5d8ef": "Orca v{{value0}} 正在下载... {{value1}}%",
+            "248ee5d8ef": "{{appName}} v{{value0}} 正在下载... {{value1}}%",
             "57a29c3b0e": "更新准备就绪",
-            "9d13213a56": "Orca v{{value0}} 已准备好安装"
+            "9d13213a56": "{{appName}} v{{value0}} 已准备好安装"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "已更新",
@@ -5685,9 +5685,9 @@
           },
           "RemoteServerUpdateStatusSegment": {
             "updating": "正在更新 {{value0}}/{{value1}}",
-            "updatingTooltip": "远程 Orca 服务器更新正在进行中",
-            "failedTooltip": "打开远程 Orca 服务器更新以查看并重试",
-            "updatedTooltip": "远程 Orca 服务器更新已完成",
+            "updatingTooltip": "远程 {{appName}} 服务器更新正在进行中",
+            "failedTooltip": "打开远程 {{appName}} 服务器更新以查看并重试",
+            "updatedTooltip": "远程 {{appName}} 服务器更新已完成",
             "failedCount_other": "{{count}} 个服务器更新失败",
             "updatedCount_other": "已更新 {{count}} 个服务器"
           },
@@ -5733,16 +5733,16 @@
             "access_revoked": "Access revoked",
             "access_revoked_summary": "该服务器已撤销此计算机的访问权限",
             "access_revoked_explanation": "使用服务器新生成的配对链接重新配对，以恢复连接",
-            "managed_access_revoked_explanation": "Orca 无法通过 SSH 重新与其配对，请连接以重试",
+            "managed_access_revoked_explanation": "{{appName}} 无法通过 SSH 重新与其配对，请连接以重试",
             "connect_access_revoked_explanation": "请连接以重试",
             "update_required": "Update required",
-            "update_required_summary": "Orca 版本不兼容",
-            "update_required_explanation": "更新此计算机或服务器上的 Orca，然后重新连接",
+            "update_required_summary": "{{appName}} 版本不兼容",
+            "update_required_explanation": "更新此计算机或服务器上的 {{appName}}，然后重新连接",
             "repair": "Re-pair…",
             "open_settings": "打开设置…",
             "server_replaced": "不同的服务器",
-            "server_replaced_summary": "此主机现在运行的 Orca 服务器与此计算机配对的服务器不同",
-            "server_replaced_explanation": "Orca 正以其他 SSH 用户连接主机，或者其服务器已重新安装。请在“设置”›“远程 Orca 服务器”中打开此服务器的 ⋯ 菜单并选择“遗忘…”，然后连接 SSH 主机以配对当前服务器"
+            "server_replaced_summary": "此主机现在运行的 {{appName}} 服务器与此计算机配对的服务器不同",
+            "server_replaced_explanation": "{{appName}} 正以其他 SSH 用户连接主机，或者其服务器已重新安装。请在“设置”›“远程 {{appName}} 服务器”中打开此服务器的 ⋯ 菜单并选择“遗忘…”，然后连接 SSH 主机以配对当前服务器"
           },
           "NativeChatResumeStatusSegment": {
             "resumingProgressLabel": "正在恢复智能体 {{value0}}/{{value1}}",
@@ -16359,7 +16359,7 @@
           "f9cbf4bb53": "撤销设备",
           "34f878d04f": "撤销 {{value0}}",
           "94829abdb1": "配对",
-          "266c18c105": "打开 Orca 手机端 从上次中断的地方继续，或配对其他设备",
+          "266c18c105": "打开 {{appName}} 手机端 从上次中断的地方继续，或配对其他设备",
           "5410d55d79": "Orca 手机端",
           "10d27b4cba": "开始使用",
           "da1d5e5ed0": "可用于",
@@ -16385,7 +16385,7 @@
           "androidHelp": {
             "guide": "安装指南"
           },
-          "openAppAndScan": "打开 Orca Mobile，点按 <strong>配对桌面</strong>，然后扫描二维码"
+          "openAppAndScan": "打开 {{appName}} Mobile，点按 <strong>配对桌面</strong>，然后扫描二维码"
         },
         "MobilePage": {
           "e17393c6a3": "手机预览",
@@ -20270,12 +20270,12 @@
     },
     "startup": {
       "webHostUnreachable": {
-        "title": "无法连接到你的 Orca 主机",
-        "description": "没有任何内容丢失，主机响应后 Orca 会重新加载，在此之前不会保存更改",
+        "title": "无法连接到你的 {{appName}} 主机",
+        "description": "没有任何内容丢失，主机响应后 {{appName}} 会重新加载，在此之前不会保存更改",
         "retry": "立即重试"
       },
       "webPairingRefused": {
-        "title": "Orca 拒绝了此浏览器",
+        "title": "{{appName}} 拒绝了此浏览器",
         "retry": "重试"
       }
     }
@@ -25135,21 +25135,21 @@
     "reload": "重新加载",
     "copyCommands": "复制命令",
     "quit": "退出",
-    "stalledDetail": "Orca 在崩溃后重新加载了窗口，但始终未能完成加载",
-    "crashLoopDetail": "Orca 连续尝试恢复 {{recoveryCount}} 次，但均未成功",
+    "stalledDetail": "{{appName}} 在崩溃后重新加载了窗口，但始终未能完成加载",
+    "crashLoopDetail": "{{appName}} 连续尝试恢复 {{recoveryCount}} 次，但均未成功",
     "driverFallback": "如果仍无效，通常是显卡驱动导致的",
-    "genericDetail": "这通常是显卡驱动或安装问题，请重新加载再试，或退出并重新启动 Orca",
+    "genericDetail": "这通常是显卡驱动或安装问题，请重新加载再试，或退出并重新启动 {{appName}}",
     "title": "{{appName}} 持续加载失败",
     "stalledMessage": "应用窗口在崩溃后的重新加载过程中停止响应",
     "crashLoopMessage": "应用窗口反复崩溃，已停止自动重新加载",
     "tryAgain": "重试",
-    "launchFailedMessage": "Orca 无法启动绘制其窗口的进程",
-    "launchFailedDetail": "Orca 重试了 {{recoveryCount}} 次，但未成功",
+    "launchFailedMessage": "{{appName}} 无法启动绘制其窗口的进程",
+    "launchFailedDetail": "{{appName}} 重试了 {{recoveryCount}} 次，但未成功",
     "processLimitDetail": "由于你的用户帐户已达到进程数上限，系统拒绝创建新进程，这通常由失控的终端、开发服务器或代理导致，请关闭其中一些，然后点击“重试”",
-    "launchFailedGenericDetail": "系统拒绝启动它，请释放内存或关闭其他应用，然后点击“重试”，如果问题持续出现，请重新安装 Orca",
+    "launchFailedGenericDetail": "系统拒绝启动它，请释放内存或关闭其他应用，然后点击“重试”，如果问题持续出现，请重新安装 {{appName}}",
     "lowCommitMessage": "Windows 内存不足",
     "lowCommitDetail": "Windows 只剩下 {{availableMB}} MB 内存供应用程序使用，因此窗口在重新加载后再次耗尽内存",
-    "lowCommitAdvice": "通过关闭未使用的应用程序或 Orca 工作区来释放内存，或增加 Windows 页面文件大小，然后单击“重新加载”"
+    "lowCommitAdvice": "通过关闭未使用的应用程序或 {{appName}} 工作区来释放内存，或增加 Windows 页面文件大小，然后单击“重新加载”"
   },
   "sessionSearch": {
     "panel": {
@@ -25218,7 +25218,7 @@
       "description": "搜索你的代理在此计算机和任何已配对 Orca 服务器上说过的话和执行过的操作",
       "searchDescription": "为此计算机和已配对服务器开启会话搜索，或清除搜索数据",
       "indexComputers": "搜索会话内容",
-      "serverVersion": "Orca v{{version}}",
+      "serverVersion": "{{appName}} v{{version}}",
       "rowSwitchLabel": "在 {{host}} 上搜索会话",
       "serverOffline": "离线",
       "serverTooOld": "需要更新版本的 Orca",
@@ -26297,7 +26297,7 @@
       "instanceLabel": "其他 Orca 实例",
       "processId": "PID {{pid}}",
       "preparingTitle": "正在准备你的更新",
-      "preparingSummary": "重启前检查正在运行的 Orca 实例",
+      "preparingSummary": "重启前检查正在运行的 {{appName}} 实例",
       "later": "稍后",
       "retainedDownload": "Orca 保持打开，无需重新下载",
       "retryInstallation": "重试安装",
@@ -26360,10 +26360,10 @@
     },
     "emergencyRequired": {
       "title": "需要 Orca {{version}}",
-      "summary": "需要 Orca {{version}}，请重启以更新"
+      "summary": "需要 {{appName}} {{version}}，请重启以更新"
     },
     "teamRequired": {
-      "summary": "你的团队要求使用 Orca {{version}}，请重启以更新",
+      "summary": "你的团队要求使用 {{appName}} {{version}}，请重启以更新",
       "title": "你的团队要求使用 Orca {{version}}",
       "restartNow": "立即重启",
       "countdown": "倒计时结束后，Orca 会保存你的会话并重启，运行中的智能体可能会延迟重启",
@@ -26434,11 +26434,11 @@
     "refresh": "刷新",
     "killFailed": "无法结束终端。将保留上次观察到的会话",
     "owner": {
-      "orca": "Orca",
+      "orca": "{{appName}}",
       "browser": "浏览器",
       "agents": "智能体",
       "otherTerminals": "其他终端",
-      "privateBytes": "Orca、浏览器、智能体和终端已提交的内存",
+      "privateBytes": "{{appName}}、浏览器、智能体和终端已提交的内存",
       "teammates": "队友"
     },
     "chatRow": {

@@ -5364,8 +5364,8 @@
       },
       "UpdateCard": {
         "68b235d264": "Restart to Update",
-        "6714206e5a": "Orca v{{value0}} is downloaded. Restart when you're ready.",
-        "93794ea932": "Orca v{{value0}} is downloading.",
+        "6714206e5a": "{{appName}} v{{value0}} is downloaded. Restart when you're ready.",
+        "93794ea932": "{{appName}} v{{value0}} is downloading.",
         "8acbdd3961": "Minimize to status bar",
         "17412483da": "Ready to Install",
         "47126bcf57": "Download Manually",
@@ -5375,7 +5375,7 @@
         "f58b5c57a6": "New:",
         "ec8fe71cfc": "Update",
         "44324ef542": "Release notes",
-        "05ad78a6d1": "Orca v{{value0}} is ready.",
+        "05ad78a6d1": "{{appName}} v{{value0}} is ready.",
         "318d3b4bc7": "Dismiss update",
         "9abc59f814": "Update Available",
         "aad383aecc": "Release notes",
@@ -6704,9 +6704,9 @@
             "bbcd9b7b85": "Collapse workspace",
             "c4a8968bdd": "Expand workspace",
             "b10695d6ce": "Kill session",
-            "288a4dd177": "Orca",
-            "53dd5560ae": "Collapse Orca",
-            "e419d27083": "Expand Orca",
+            "288a4dd177": "{{appName}}",
+            "53dd5560ae": "Collapse {{appName}}",
+            "e419d27083": "Expand {{appName}}",
             "41ae4fa725": "Killing…",
             "138b99bd80": "this session",
             "888dad8c55": "Loading…",
@@ -6861,9 +6861,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "Update failed — click to see details",
             "8533c12c3c": "Update failed",
-            "248ee5d8ef": "Orca v{{value0}} downloading… {{value1}}%",
+            "248ee5d8ef": "{{appName}} v{{value0}} downloading… {{value1}}%",
             "57a29c3b0e": "Update ready",
-            "9d13213a56": "Orca v{{value0}} ready to install"
+            "9d13213a56": "{{appName}} v{{value0}} ready to install"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "Updated",
@@ -7110,9 +7110,9 @@
           },
           "RemoteServerUpdateStatusSegment": {
             "updating": "Updating {{value0}}/{{value1}}",
-            "updatingTooltip": "Remote Orca Server updates are in progress",
-            "failedTooltip": "Open Remote Orca Server updates to review and retry",
-            "updatedTooltip": "Remote Orca Server updates completed",
+            "updatingTooltip": "Remote {{appName}} Server updates are in progress",
+            "failedTooltip": "Open Remote {{appName}} Server updates to review and retry",
+            "updatedTooltip": "Remote {{appName}} Server updates completed",
             "failedCount_one": "{{count}} server update failed",
             "failedCount_other": "{{count}} server updates failed",
             "updatedCount_one": "{{count}} server updated",
@@ -7165,16 +7165,16 @@
             "access_revoked": "Access revoked",
             "access_revoked_summary": "This server revoked access for this computer",
             "access_revoked_explanation": "Re-pair with a new pairing link from the server to reconnect.",
-            "managed_access_revoked_explanation": "Orca couldn't pair with it again over SSH. Connect to try again.",
+            "managed_access_revoked_explanation": "{{appName}} couldn't pair with it again over SSH. Connect to try again.",
             "connect_access_revoked_explanation": "Connect to try again.",
             "update_required": "Update required",
-            "update_required_summary": "Orca versions are not compatible",
-            "update_required_explanation": "Update Orca on this computer or on the server, then connect again.",
+            "update_required_summary": "{{appName}} versions are not compatible",
+            "update_required_explanation": "Update {{appName}} on this computer or on the server, then connect again.",
             "repair": "Re-pair…",
             "open_settings": "Open settings…",
             "server_replaced": "Different server",
-            "server_replaced_summary": "This host now runs a different Orca server than the one this computer paired with",
-            "server_replaced_explanation": "Orca connects to the host as a different SSH user, or its server was reinstalled. In Settings › Remote Orca Servers, open the ⋯ menu on this server and choose Forget…, then connect the SSH host to pair with its current server."
+            "server_replaced_summary": "This host now runs a different {{appName}} server than the one this computer paired with",
+            "server_replaced_explanation": "{{appName}} connects to the host as a different SSH user, or its server was reinstalled. In Settings › Remote {{appName}} Servers, open the ⋯ menu on this server and choose Forget…, then connect the SSH host to pair with its current server."
           },
           "NativeChatResumeStatusSegment": {
             "resumingProgressLabel": "Resuming agents {{value0}}/{{value1}}",
@@ -18032,7 +18032,7 @@
           "f9cbf4bb53": "Revoke device",
           "34f878d04f": "Revoke {{value0}}",
           "94829abdb1": "Paired",
-          "266c18c105": "Open Orca Mobile to pick up where you left off, or pair another device.",
+          "266c18c105": "Open {{appName}} on your phone to pick up where you left off, or pair another device.",
           "5410d55d79": "Orca Mobile",
           "10d27b4cba": "Get started",
           "da1d5e5ed0": "Available on",
@@ -18058,7 +18058,7 @@
           "androidHelp": {
             "guide": "Install guide"
           },
-          "openAppAndScan": "Open Orca Mobile, tap <strong>Pair Desktop</strong>, and scan the code."
+          "openAppAndScan": "Open {{appName}} on your phone, tap <strong>Pair Desktop</strong>, and scan the code."
         },
         "MobilePage": {
           "e17393c6a3": "Phone preview",
@@ -22044,12 +22044,12 @@
     },
     "startup": {
       "webHostUnreachable": {
-        "title": "Couldn't reach your Orca host",
-        "description": "Nothing was lost. Orca will reload when the host answers, and won't save changes until then.",
+        "title": "Couldn't reach your {{appName}} host",
+        "description": "Nothing was lost. {{appName}} will reload when the host answers, and won't save changes until then.",
         "retry": "Retry now"
       },
       "webPairingRefused": {
-        "title": "Orca refused this browser",
+        "title": "{{appName}} refused this browser",
         "retry": "Try again"
       }
     }
@@ -26490,21 +26490,21 @@
     "reload": "Reload",
     "copyCommands": "Copy Commands",
     "quit": "Quit",
-    "stalledDetail": "Orca reloaded the window after a crash, but it never finished loading.",
-    "crashLoopDetail": "Orca tried to recover {{recoveryCount}} times in a row without success.",
+    "stalledDetail": "{{appName}} reloaded the window after a crash, but it never finished loading.",
+    "crashLoopDetail": "{{appName}} tried to recover {{recoveryCount}} times in a row without success.",
     "driverFallback": "If that does not help, the cause is usually a graphics driver.",
-    "genericDetail": "This is often a graphics-driver or installation problem. Reload to try again, or quit and relaunch Orca.",
+    "genericDetail": "This is often a graphics-driver or installation problem. Reload to try again, or quit and relaunch {{appName}}.",
     "title": "{{appName}} keeps failing to load",
     "stalledMessage": "The app window stopped responding while reloading after a crash.",
     "crashLoopMessage": "The app window crashed repeatedly and stopped reloading automatically.",
     "lowCommitMessage": "Windows is out of memory.",
     "lowCommitDetail": "Windows has only {{availableMB}} MB of memory left for apps, so the window ran out of memory again after reloading.",
-    "lowCommitAdvice": "Free memory by closing unused apps or Orca workspaces, or increase the Windows page file size, then click Reload.",
+    "lowCommitAdvice": "Free memory by closing unused apps or {{appName}} workspaces, or increase the Windows page file size, then click Reload.",
     "tryAgain": "Try Again",
-    "launchFailedMessage": "Orca couldn't start the process that draws its window.",
-    "launchFailedDetail": "Orca retried {{recoveryCount}} times without success.",
+    "launchFailedMessage": "{{appName}} couldn't start the process that draws its window.",
+    "launchFailedDetail": "{{appName}} retried {{recoveryCount}} times without success.",
     "processLimitDetail": "The system refused to create a new process because your user account reached its process limit. This is often caused by runaway terminals, dev servers, or agents. Close some of them, then click Try Again.",
-    "launchFailedGenericDetail": "The system refused to start it. Free up memory or close other apps, then click Try Again. If this keeps happening, reinstall Orca."
+    "launchFailedGenericDetail": "The system refused to start it. Free up memory or close other apps, then click Try Again. If this keeps happening, reinstall {{appName}}."
   },
   "notifications": {
     "agentStatus": {
@@ -26613,7 +26613,7 @@
       "searchDescription": "Turn on session search for this computer and paired servers, or clear search data.",
       "indexComputers": "Search inside sessions",
       "computersConsent": "Each computer keeps its own searchable index of agent conversations. Authenticated paired clients can receive search results.",
-      "serverVersion": "Orca v{{version}}",
+      "serverVersion": "{{appName}} v{{version}}",
       "rowSwitchLabel": "Search sessions on {{host}}",
       "serverOffline": "Offline",
       "serverTooOld": "Needs a newer version of Orca.",
@@ -27613,7 +27613,7 @@
       "instanceLabel": "Other Orca instance",
       "processId": "PID {{pid}}",
       "preparingTitle": "Preparing your update",
-      "preparingSummary": "Checking running Orca instances before restarting.",
+      "preparingSummary": "Checking running {{appName}} instances before restarting.",
       "later": "Later",
       "retainedDownload": "Orca stays open. No need to download again.",
       "retryInstallation": "Retry installation",
@@ -27678,10 +27678,10 @@
     },
     "emergencyRequired": {
       "title": "Orca {{version}} is required",
-      "summary": "Orca {{version}} is required. Restart to update."
+      "summary": "{{appName}} {{version}} is required. Restart to update."
     },
     "teamRequired": {
-      "summary": "Your team requires Orca {{version}}. Restart to update.",
+      "summary": "Your team requires {{appName}} {{version}}. Restart to update.",
       "title": "Your team requires Orca {{version}}",
       "restartNow": "Restart now",
       "countdown": "Orca will save your sessions and restart after the countdown. Active agents may delay the restart.",
@@ -28104,11 +28104,11 @@
     "refresh": "Refresh",
     "killFailed": "The terminal could not be ended. Last-observed sessions are retained.",
     "owner": {
-      "orca": "Orca",
+      "orca": "{{appName}}",
       "browser": "Browser",
       "agents": "Agents",
       "otherTerminals": "Other terminals",
-      "privateBytes": "Committed by Orca, browser, agents and terminals",
+      "privateBytes": "Committed by {{appName}}, browser, agents and terminals",
       "teammates": "Teammates"
     },
     "chatRow": {
@@ -33216,7 +33216,7 @@
       "resumeAll": "Resume all",
       "retry": "Retry",
       "open": "Open",
-      "orca": "Orca",
+      "orca": "{{appName}}",
       "servers": "Servers",
       "skills": "Skills",
       "wslHosts": "WSL hosts",

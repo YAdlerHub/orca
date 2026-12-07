@@ -1,5 +1,6 @@
 import { access, readdir, readFile } from 'node:fs/promises'
 import { basename, dirname, join, posix, win32 } from 'node:path'
+import { PRODUCT_BRAND } from '../../shared/brand/product-brand'
 import type { OrcaUninstallInstallKind } from '../../shared/uninstall/orca-uninstall-types'
 
 export type OrcaInstallIdentity = {
@@ -71,10 +72,13 @@ async function otherMacBuild(
 }
 
 function windowsInstallDirs(env: NodeJS.ProcessEnv): string[] {
+  const names = [PRODUCT_BRAND.productName, 'Orca']
+  const localAppData = env.LOCALAPPDATA
+  const programFiles = env.ProgramFiles
   return [
-    env.LOCALAPPDATA ? win32.join(env.LOCALAPPDATA, 'Programs', 'Orca') : null,
-    env.ProgramFiles ? win32.join(env.ProgramFiles, 'Orca') : null
-  ].filter((dir): dir is string => dir !== null)
+    ...(localAppData ? names.map((name) => win32.join(localAppData, 'Programs', name)) : []),
+    ...(programFiles ? names.map((name) => win32.join(programFiles, name)) : [])
+  ]
 }
 
 // Mirrors config/nsis/orca-other-install-check.nsh: the other registration is the other install dir.
@@ -87,7 +91,7 @@ async function otherWindowsBuild(
       dir.toLowerCase() !== own?.toLowerCase() &&
       (await input.exists(win32.join(dir, 'Orca.exe')))
     ) {
-      return `Orca in ${dir}`
+      return `${basename(dir)} in ${dir}`
     }
   }
   return null

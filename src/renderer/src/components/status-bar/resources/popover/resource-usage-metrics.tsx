@@ -1,5 +1,6 @@
 import React from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
+import { PRODUCT_BRAND } from '../../../../../../shared/brand/product-brand'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type {
@@ -140,6 +141,7 @@ export function AppSection({
   onToggle: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const appName = PRODUCT_BRAND.productName
   return (
     <>
       <div className={cn(RESOURCE_ROW_CLS, 'cursor-pointer')} onClick={onToggle}>
@@ -153,11 +155,13 @@ export function AppSection({
                 isCollapsed
                   ? t(
                       'auto.components.status.bar.ResourceUsageStatusSegment.e419d27083',
-                      'Expand Orca'
+                      'Expand {{appName}}',
+                      { appName }
                     )
                   : t(
                       'auto.components.status.bar.ResourceUsageStatusSegment.53dd5560ae',
-                      'Collapse Orca'
+                      'Collapse {{appName}}',
+                      { appName }
                     )
               }
               aria-expanded={!isCollapsed}
@@ -171,7 +175,9 @@ export function AppSection({
           }
         >
           <span className="min-w-0 flex-1 truncate font-medium">
-            {t('auto.components.status.bar.ResourceUsageStatusSegment.288a4dd177', 'Orca')}
+            {t('auto.components.status.bar.ResourceUsageStatusSegment.288a4dd177', '{{appName}}', {
+              appName
+            })}
           </span>
         </ResourceRowLead>
         <MetricPair cpu={app.cpu} memory={app.memory} />

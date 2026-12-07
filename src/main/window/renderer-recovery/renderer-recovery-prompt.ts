@@ -85,7 +85,8 @@ function describeLowCommit(availableMB: number): PromptContent {
   )
   const advice = translateMain(
     'rendererRecovery.lowCommitAdvice',
-    'Free memory by closing unused apps or Orca workspaces, or increase the Windows page file size, then click Reload.'
+    'Free memory by closing unused apps or {{appName}} workspaces, or increase the Windows page file size, then click Reload.',
+    { appName: PRODUCT_BRAND.productName }
   )
   return {
     message: translateMain('rendererRecovery.lowCommitMessage', 'Windows is out of memory.'),
@@ -100,12 +101,13 @@ function describeLaunchFailure(
 ): PromptContent {
   const message = translateMain(
     'rendererRecovery.launchFailedMessage',
-    "Orca couldn't start the process that draws its window."
+    "{{appName}} couldn't start the process that draws its window.",
+    { appName: PRODUCT_BRAND.productName }
   )
   const retried = translateMain(
     'rendererRecovery.launchFailedDetail',
-    'Orca retried {{recoveryCount}} times without success.',
-    { recoveryCount: attempts }
+    '{{appName}} retried {{recoveryCount}} times without success.',
+    { appName: PRODUCT_BRAND.productName, recoveryCount: attempts }
   )
   const cause =
     probe === 'EAGAIN'
@@ -116,7 +118,8 @@ function describeLaunchFailure(
       : (diagnosis?.detail ??
         translateMain(
           'rendererRecovery.launchFailedGenericDetail',
-          'The system refused to start it. Free up memory or close other apps, then click Try Again. If this keeps happening, reinstall Orca.'
+          'The system refused to start it. Free up memory or close other apps, then click Try Again. If this keeps happening, reinstall {{appName}}.',
+          { appName: PRODUCT_BRAND.productName }
         ))
   return { message, detail: `${retried}\n\n${cause}` }
 }
@@ -129,12 +132,13 @@ function describeRendererCrash(
   const recoveryDetail = stalled
     ? translateMain(
         'rendererRecovery.stalledDetail',
-        'Orca reloaded the window after a crash, but it never finished loading.'
+        '{{appName}} reloaded the window after a crash, but it never finished loading.',
+        { appName: PRODUCT_BRAND.productName }
       )
     : translateMain(
         'rendererRecovery.crashLoopDetail',
-        'Orca tried to recover {{recoveryCount}} times in a row without success.',
-        { recoveryCount }
+        '{{appName}} tried to recover {{recoveryCount}} times in a row without success.',
+        { appName: PRODUCT_BRAND.productName, recoveryCount }
       )
   const causeDetail = diagnosis
     ? `${diagnosis.detail}\n\n${translateMain(
@@ -143,7 +147,8 @@ function describeRendererCrash(
       )}`
     : translateMain(
         'rendererRecovery.genericDetail',
-        'This is often a graphics-driver or installation problem. Reload to try again, or quit and relaunch Orca.'
+        'This is often a graphics-driver or installation problem. Reload to try again, or quit and relaunch {{appName}}.',
+        { appName: PRODUCT_BRAND.productName }
       )
   return {
     message: stalled

@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../../../shared/brand/product-brand'
 import { useEffect, useRef, useState } from 'react'
 import { Trans } from 'react-i18next'
 import { ChevronDown, CircleAlert, Copy, RefreshCw } from 'lucide-react'
@@ -197,7 +198,8 @@ export function MobileHeroPairingStep({
             i18n={i18n}
             defaults={t(
               'auto.components.mobile.MobileHero.openAppAndScan',
-              'Open Orca Mobile, tap <strong>Pair Desktop</strong>, and scan the code.'
+              'Open {{appName}} on your phone, tap <strong>Pair Desktop</strong>, and scan the code.',
+              { appName: PRODUCT_BRAND.productName }
             )}
             components={{ strong: <strong /> }}
           />

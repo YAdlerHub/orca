@@ -60,7 +60,7 @@ export const JA_PHRASE_FIXES = [
   { pattern: /殺害/g, replacement: '終了中', whenEnIncludes: 'Killing' },
   { pattern: /殺す/g, replacement: '強制終了', whenEnIncludes: 'Kill' },
   { pattern: /皆殺し/g, replacement: 'すべて終了', whenEnIncludes: 'kill all' },
-  { pattern: /崩壊させる/g, replacement: '折りたたむ', whenEnIncludes: 'Collapse Orca' },
+  { pattern: /崩壊させる/g, replacement: '折りたたむ', whenEnIncludes: 'Collapse {{appName}}' },
   { pattern: /崩壊/g, replacement: '折りたたむ', whenEnIncludes: 'Collapse' },
   { pattern: /一般的な/g, replacement: '一般', whenEnIncludes: 'General' },
   { pattern: /高度な/g, replacement: '詳細設定', whenEnIncludes: 'Advanced' },

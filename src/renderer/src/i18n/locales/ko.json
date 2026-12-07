@@ -4035,8 +4035,8 @@
       },
       "UpdateCard": {
         "68b235d264": "업데이트하려면 다시 시작하세요.",
-        "6714206e5a": "Orca v{{value0}}이(가) 다운로드되었습니다. 준비가 되면 다시 시작하세요.",
-        "93794ea932": "Orca v{{value0}}을(를) 다운로드 중입니다.",
+        "6714206e5a": "{{appName}} v{{value0}}이(가) 다운로드되었습니다. 준비가 되면 다시 시작하세요.",
+        "93794ea932": "{{appName}} v{{value0}}을(를) 다운로드 중입니다.",
         "8acbdd3961": "상태 표시줄로 최소화",
         "17412483da": "설치 준비 완료",
         "47126bcf57": "수동으로 다운로드",
@@ -4046,7 +4046,7 @@
         "f58b5c57a6": "새 소식:",
         "ec8fe71cfc": "업데이트",
         "44324ef542": "릴리스 노트",
-        "05ad78a6d1": "Orca v{{value0}}이(가) 준비되었습니다.",
+        "05ad78a6d1": "{{appName}} v{{value0}}이(가) 준비되었습니다.",
         "318d3b4bc7": "업데이트 닫기",
         "9abc59f814": "업데이트 가능",
         "aad383aecc": "릴리스 노트",
@@ -5371,9 +5371,9 @@
             "bbcd9b7b85": "워크스페이스 축소",
             "c4a8968bdd": "워크스페이스 확장",
             "b10695d6ce": "세션 강제 종료",
-            "288a4dd177": "Orca",
-            "53dd5560ae": "Orca 축소",
-            "e419d27083": "Orca 확장",
+            "288a4dd177": "{{appName}}",
+            "53dd5560ae": "{{appName}} 축소",
+            "e419d27083": "{{appName}} 확장",
             "41ae4fa725": "강제 종료 중…",
             "138b99bd80": "이번 세션",
             "888dad8c55": "로드 중…",
@@ -5497,9 +5497,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "업데이트 실패 - 세부 정보를 보려면 클릭하세요.",
             "8533c12c3c": "업데이트 실패",
-            "248ee5d8ef": "Orca v{{value0}} 다운로드 중… {{value1}}%",
+            "248ee5d8ef": "{{appName}} v{{value0}} 다운로드 중… {{value1}}%",
             "57a29c3b0e": "업데이트 준비됨",
-            "9d13213a56": "Orca v{{value0}} 설치 준비 완료"
+            "9d13213a56": "{{appName}} v{{value0}} 설치 준비 완료"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "업데이트됨",
@@ -5737,9 +5737,9 @@
           },
           "RemoteServerUpdateStatusSegment": {
             "updating": "{{value0}}/{{value1}} 업데이트 중",
-            "updatingTooltip": "원격 Orca 서버 업데이트 진행 중",
-            "failedTooltip": "원격 Orca 서버 업데이트를 열어 확인하고 다시 시도하세요",
-            "updatedTooltip": "원격 Orca 서버 업데이트 완료",
+            "updatingTooltip": "원격 {{appName}} 서버 업데이트 진행 중",
+            "failedTooltip": "원격 {{appName}} 서버 업데이트를 열어 확인하고 다시 시도하세요",
+            "updatedTooltip": "원격 {{appName}} 서버 업데이트 완료",
             "failedCount_one": "서버 {{count}}개 업데이트 실패",
             "failedCount_other": "서버 {{count}}개 업데이트 실패",
             "updatedCount_one": "서버 {{count}}개 업데이트됨",
@@ -5788,16 +5788,16 @@
             "access_revoked": "액세스 권한 해제됨",
             "access_revoked_summary": "이 서버가 이 컴퓨터의 액세스 권한을 해제했습니다.",
             "access_revoked_explanation": "다시 연결하려면 서버에서 받은 새 페어링 링크로 다시 페어링하세요.",
-            "managed_access_revoked_explanation": "Orca가 SSH로 다시 페어링하지 못했습니다. 연결하여 다시 시도하세요.",
+            "managed_access_revoked_explanation": "{{appName}}가 SSH로 다시 페어링하지 못했습니다. 연결하여 다시 시도하세요.",
             "connect_access_revoked_explanation": "연결하여 다시 시도하세요.",
             "update_required": "업데이트 필요",
-            "update_required_summary": "Orca 버전이 호환되지 않습니다",
-            "update_required_explanation": "이 컴퓨터나 서버의 Orca를 업데이트한 후 다시 연결하세요.",
+            "update_required_summary": "{{appName}} 버전이 호환되지 않습니다",
+            "update_required_explanation": "이 컴퓨터나 서버의 {{appName}}를 업데이트한 후 다시 연결하세요.",
             "repair": "다시 페어링…",
             "open_settings": "설정 열기…",
             "server_replaced": "다른 서버",
-            "server_replaced_summary": "이 호스트에서 이 컴퓨터와 페어링한 서버와 다른 Orca 서버가 실행 중입니다",
-            "server_replaced_explanation": "Orca가 다른 SSH 사용자로 호스트에 연결하거나 서버가 다시 설치되었습니다. 설정 › 원격 Orca 서버에서 이 서버의 ⋯ 메뉴를 열고 삭제…를 선택한 다음 SSH 호스트에 연결하여 현재 서버와 페어링하세요."
+            "server_replaced_summary": "이 호스트에서 이 컴퓨터와 페어링한 서버와 다른 {{appName}} 서버가 실행 중입니다",
+            "server_replaced_explanation": "{{appName}}가 다른 SSH 사용자로 호스트에 연결하거나 서버가 다시 설치되었습니다. 설정 › 원격 {{appName}} 서버에서 이 서버의 ⋯ 메뉴를 열고 삭제…를 선택한 다음 SSH 호스트에 연결하여 현재 서버와 페어링하세요."
           },
           "NativeChatResumeStatusSegment": {
             "resumingProgressLabel": "에이전트 재개 중 {{value0}}/{{value1}}",
@@ -16444,7 +16444,7 @@
           "f9cbf4bb53": "기기 연결 권한 해제",
           "34f878d04f": "{{value0}} 연결 권한 해제",
           "94829abdb1": "페어링됨",
-          "266c18c105": "Orca Mobile을 열어 중단한 부분부터 다시 시작하거나 다른 기기를 페어링하세요.",
+          "266c18c105": "{{appName}} Mobile을 열어 중단한 부분부터 다시 시작하거나 다른 기기를 페어링하세요.",
           "5410d55d79": "Orca 모바일",
           "10d27b4cba": "시작하기",
           "da1d5e5ed0": "지원 플랫폼",
@@ -16470,7 +16470,7 @@
           "androidHelp": {
             "guide": "설치 가이드"
           },
-          "openAppAndScan": "Orca Mobile을 열고 <strong>데스크톱 페어링</strong>을 탭한 다음 코드를 스캔하세요."
+          "openAppAndScan": "{{appName}} Mobile을 열고 <strong>데스크톱 페어링</strong>을 탭한 다음 코드를 스캔하세요."
         },
         "MobilePage": {
           "e17393c6a3": "휴대폰 미리보기",
@@ -20408,12 +20408,12 @@
     },
     "startup": {
       "webHostUnreachable": {
-        "title": "Orca 호스트에 연결할 수 없습니다",
-        "description": "손실된 내용은 없습니다. 호스트가 응답하면 Orca가 다시 로드되며, 그때까지 변경사항은 저장되지 않습니다.",
+        "title": "{{appName}} 호스트에 연결할 수 없습니다",
+        "description": "손실된 내용은 없습니다. 호스트가 응답하면 {{appName}}가 다시 로드되며, 그때까지 변경사항은 저장되지 않습니다.",
         "retry": "지금 다시 시도"
       },
       "webPairingRefused": {
-        "title": "Orca가 이 브라우저를 거부했습니다",
+        "title": "{{appName}}가 이 브라우저를 거부했습니다",
         "retry": "다시 시도"
       }
     }
@@ -25351,21 +25351,21 @@
     "reload": "새로고침",
     "copyCommands": "명령 복사",
     "quit": "종료",
-    "stalledDetail": "Orca는 충돌 후 창을 다시 로드했지만 로드가 완료되지 않았습니다.",
-    "crashLoopDetail": "Orca는 {{recoveryCount}}회 연속 복구를 시도했지만 성공하지 못했습니다.",
+    "stalledDetail": "{{appName}}는 충돌 후 창을 다시 로드했지만 로드가 완료되지 않았습니다.",
+    "crashLoopDetail": "{{appName}}는 {{recoveryCount}}회 연속 복구를 시도했지만 성공하지 못했습니다.",
     "driverFallback": "그래도 도움이 되지 않으면 일반적으로 원인은 그래픽 드라이버입니다.",
-    "genericDetail": "이는 종종 그래픽 드라이버 또는 설치 문제입니다. 새로고침하여 다시 시도하거나 Orca를 종료하고 다시 시작하세요.",
+    "genericDetail": "이는 종종 그래픽 드라이버 또는 설치 문제입니다. 새로고침하여 다시 시도하거나 {{appName}}를 종료하고 다시 시작하세요.",
     "title": "{{appName}}가 계속 로드되지 않습니다.",
     "stalledMessage": "충돌 후 다시 로드하는 동안 앱 창이 응답을 멈췄습니다.",
     "crashLoopMessage": "앱 창이 반복적으로 충돌하고 자동으로 다시 로드되지 않았습니다.",
     "tryAgain": "다시 시도",
-    "launchFailedMessage": "Orca가 창을 그리는 프로세스를 시작하지 못했습니다.",
-    "launchFailedDetail": "Orca가 {{recoveryCount}}번 다시 시도했지만 성공하지 못했습니다.",
+    "launchFailedMessage": "{{appName}}가 창을 그리는 프로세스를 시작하지 못했습니다.",
+    "launchFailedDetail": "{{appName}}가 {{recoveryCount}}번 다시 시도했지만 성공하지 못했습니다.",
     "processLimitDetail": "사용자 계정이 프로세스 수 한도에 도달하여 시스템이 새 프로세스 생성을 거부했습니다. 폭주한 터미널, 개발 서버 또는 에이전트가 원인인 경우가 많습니다. 일부를 종료한 다음 다시 시도를 클릭하세요.",
-    "launchFailedGenericDetail": "시스템이 시작을 거부했습니다. 메모리를 확보하거나 다른 앱을 종료한 다음 다시 시도를 클릭하세요. 계속 발생하면 Orca를 다시 설치하세요.",
+    "launchFailedGenericDetail": "시스템이 시작을 거부했습니다. 메모리를 확보하거나 다른 앱을 종료한 다음 다시 시도를 클릭하세요. 계속 발생하면 {{appName}}를 다시 설치하세요.",
     "lowCommitMessage": "Windows의 메모리가 부족합니다.",
     "lowCommitDetail": "Windows에는 앱용 메모리가 {{availableMB}} MB밖에 남아 있지 않으므로 다시 로드한 후 다시 메모리가 부족합니다.",
-    "lowCommitAdvice": "사용하지 않는 앱이나 ORCA 워크스페이스를 닫거나 Windows 페이지 파일 크기를 늘려 메모리를 확보한 다음 다시 로드 를 클릭합니다."
+    "lowCommitAdvice": "사용하지 않는 앱이나 {{appName}} 워크스페이스를 닫거나 Windows 페이지 파일 크기를 늘려 메모리를 확보한 다음 다시 로드 를 클릭합니다."
   },
   "sessionSearch": {
     "panel": {
@@ -25438,7 +25438,7 @@
       "searchDescription": "이 컴퓨터와 페어링된 서버에 대한 세션 검색을 켜거나 검색 데이터를 지웁니다.",
       "indexComputers": "세션 내부 검색",
       "computersConsent": "각 컴퓨터는 에이전트 대화의 검색 인덱스를 자체적으로 보관합니다. 인증된 페어링 클라이언트는 검색 결과를 받을 수 있습니다.",
-      "serverVersion": "Orca v{{version}}",
+      "serverVersion": "{{appName}} v{{version}}",
       "rowSwitchLabel": "{{host}}의 세션 검색",
       "serverOffline": "오프라인",
       "serverTooOld": "최신 버전의 Orca가 필요합니다.",
@@ -26548,7 +26548,7 @@
       "instanceLabel": "다른 Orca 인스턴스",
       "processId": "PID {{pid}}",
       "preparingTitle": "업데이트 준비 중",
-      "preparingSummary": "다시 시작하기 전에 실행 중인 Orca 인스턴스를 확인하는 중입니다.",
+      "preparingSummary": "다시 시작하기 전에 실행 중인 {{appName}} 인스턴스를 확인하는 중입니다.",
       "later": "나중에",
       "retainedDownload": "Orca는 계속 열려 있습니다. 다시 다운로드할 필요가 없습니다.",
       "retryInstallation": "설치 다시 시도",
@@ -26613,10 +26613,10 @@
     },
     "emergencyRequired": {
       "title": "Orca {{version}}이(가) 필요합니다",
-      "summary": "Orca {{version}}이(가) 필요합니다. 다시 시작하여 업데이트하세요."
+      "summary": "{{appName}} {{version}}이(가) 필요합니다. 다시 시작하여 업데이트하세요."
     },
     "teamRequired": {
-      "summary": "팀에서 Orca {{version}}을(를) 요구합니다. 다시 시작하여 업데이트하세요.",
+      "summary": "팀에서 {{appName}} {{version}}을(를) 요구합니다. 다시 시작하여 업데이트하세요.",
       "title": "팀에서 Orca {{version}}을(를) 요구합니다",
       "restartNow": "지금 다시 시작",
       "countdown": "카운트다운이 끝나면 Orca가 세션을 저장하고 다시 시작합니다. 실행 중인 에이전트가 있으면 다시 시작이 늦어질 수 있습니다.",
@@ -26687,11 +26687,11 @@
     "refresh": "새로고침",
     "killFailed": "터미널을 종료할 수 없습니다. 마지막으로 관찰된 세션이 유지됩니다.",
     "owner": {
-      "orca": "Orca",
+      "orca": "{{appName}}",
       "browser": "브라우저",
       "agents": "에이전트",
       "otherTerminals": "기타 터미널",
-      "privateBytes": "Orca, 브라우저, 에이전트, 터미널이 확보한 메모리",
+      "privateBytes": "{{appName}}, 브라우저, 에이전트, 터미널이 확보한 메모리",
       "teammates": "팀원"
     },
     "chatRow": {

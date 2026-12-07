@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { cp, mkdtemp, rm } from 'node:fs/promises'
 import { execFile } from 'node:child_process'
 import { tmpdir } from 'node:os'
@@ -13,7 +14,12 @@ function readAppDirArg(argv) {
     return explicit.slice('--app-dir='.length)
   }
   if (process.platform === 'darwin') {
-    return 'dist/mac-arm64/Orca.app'
+    const brand = readFileSync(
+      new URL('../../../../src/shared/brand/product-brand.ts', import.meta.url),
+      'utf8'
+    )
+    const name = brand.match(/productName: '([^']*)'/)?.[1] ?? 'Orca'
+    return `dist/mac-arm64/${name}.app`
   }
   if (process.platform === 'win32') {
     return 'dist/win-unpacked'
