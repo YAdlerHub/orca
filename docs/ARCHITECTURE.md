@@ -73,7 +73,7 @@ On launch, the control plane selects a short brief (token overlap against the ta
 
 The agent-specific filename is chosen per capability (`CLAUDE.md` section, Codex or Gemini instructions file, or a neutral `ORCA_MEMORY.md` referenced from the prompt). The store is the same either way.
 
-On exit, an existing agent hook in `src/main/agent-hooks` appends an observation: what was asked, what changed, what is unfinished. The observation is text Orca already has (the prompt and the exit summary), not a second model call that invents a recap. A later phase can compress with the owner's own agent. Phase 1 of memory stores the raw observation so a reboot cannot lose it.
+On exit, an existing agent hook in `src/main/agent-hooks` appends an observation: what was asked, what changed, what is unfinished. The observation is text Orca already has (the prompt and the exit summary), not a second model call that invents a recap. The first cut is start and exit. If that hook module already emits a mid-session event, the same writer appends an observation there too. If it does not, mid-session writes wait until a real hook exists. They are not simulated. A later phase can compress with the owner's own agent. The first cut stores the raw observation so a reboot cannot lose it.
 
 Search returns the entry id, namespace, and a snippet. Callers that need the full body ask for the id. Empty memory returns an empty list.
 
@@ -119,6 +119,8 @@ Any registered agent CLI can be a sender or a receiver. Orchestration workers re
 ## What herdr and t3code contribute
 
 Both overlap Orca. The work is to close the gaps, not to vendor them.
+
+This is from their READMEs and product descriptions, not from a diff of their source. The acceptance tests below are the behavior this fork will hold Orca to. They are not a port.
 
 Herdr (Apache-2.0): sessions and terminals stay up, multiplexed, while the person moves between them. Orca's PTY host and remote server already aim at this. The ring's acceptance test is: start two agent sessions on a node, detach the client, reattach from another client, and both sessions are still there with their scrollback. If that fails, fix Orca's existing host. Do not embed herdr.
 

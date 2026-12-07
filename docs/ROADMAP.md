@@ -26,9 +26,9 @@ Commands:
 - `orca ring nodes add` records one.
 - `orca ring nodes probe <id>` updates last-seen. A local node is healthy. A remote node is healthy only after a real reachability check against that host succeeds. If the check is not wired yet, the status is `unchecked`, never healthy.
 
-**Done when.** Two records can exist, a probe distinguishes up from down, and the file survives a process restart. Agents can run `orca ring nodes --json`.
+**Done when.** Two records can exist, the file survives a process restart, and a probe never reports a remote node healthy without a successful check. Agents can run `orca ring nodes --json`.
 
-**Tests.** Add, list, and probe call the real store in a temporary profile. A missing remote endpoint is reported down, not up.
+**Tests.** Add, list, and probe call the real store in a temporary profile. A local node is healthy. A remote node with no check is `unchecked`. A check that fails is `down`. Neither remote case is healthy.
 
 **Verify.** Run the CLI and attach the transcript.
 
