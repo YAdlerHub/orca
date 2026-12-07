@@ -268,5 +268,10 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     name: 'ports',
     keys: ['ports'],
     load: async () => (await import('../workspace-ports/ports.js')).PORTS_HANDLERS
+  },
+  {
+    name: 'ring',
+    keys: ['ring nodes', 'ring nodes add', 'ring nodes probe'],
+    load: async () => (await import('../ring/ring-nodes.js')).RING_NODE_HANDLERS
   }
 ]
