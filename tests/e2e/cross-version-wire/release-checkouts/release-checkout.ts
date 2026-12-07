@@ -93,6 +93,24 @@ function resolveCommit(ref: string): string {
   try {
     return git(['rev-parse', `${ref}^{commit}`])
   } catch (error) {
+    // This fork publishes vX.Y.Z-suffix tags only. Pinned upstream tags are fetched on demand.
+    if (/^v\d+\.\d+\.\d+/.test(ref)) {
+      try {
+        git([
+          '-c',
+          'fetch.tags=false',
+          'fetch',
+          '--depth',
+          '1',
+          '--no-tags',
+          'https://github.com/stablyai/orca.git',
+          `refs/tags/${ref}:refs/tags/${ref}`
+        ])
+        return git(['rev-parse', `${ref}^{commit}`])
+      } catch {
+        // The message below reports the original miss.
+      }
+    }
     throw new Error(
       `Cross-version harness could not resolve ref "${ref}" to a commit: ${String(error)}. ` +
         'The ref must exist locally; a shallow CI clone needs `fetch-depth: 0`.'

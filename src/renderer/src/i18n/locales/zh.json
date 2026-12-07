@@ -1672,9 +1672,9 @@
     "selectAll": "全选",
     "quitAndStopAllSessions": "完全退出...",
     "quitAndStopAllSessionsTooltip": "同时停止所有终端会话，包括正在运行的智能体。普通退出会保留这些会话，以便 Orca 下次启动时重新连接",
-    "about": "关于 Orca",
+    "about": "关于 {{appName}}",
     "cut": "剪切",
-    "hide": "隐藏 Orca",
+    "hide": "隐藏 {{appName}}",
     "hideOthers": "隐藏其他",
     "minimize": "最小化",
     "redo": "重做",
@@ -1685,12 +1685,12 @@
     "zoom": "缩放"
   },
   "tray": {
-    "openOrca": "打开 Orca",
+    "openOrca": "打开 {{appName}}",
     "quit": "退出",
     "minimizeNotice": {
-      "body": "Orca 仍在系统托盘中运行"
+      "body": "{{appName}} 仍在系统托盘中运行"
     },
-    "activityWaiting": "Orca - 活动等待中",
+    "activityWaiting": "{{appName}} - 活动等待中",
     "activityWaitingSuffix": "有待处理活动"
   },
   "worktreeJumpPalette": {
@@ -1772,7 +1772,6 @@
       "df1d56bf87": "工作区界面遇到错误",
       "9e0b441a91": "切换右侧边栏",
       "e81217c1b7": "隐藏应用名称",
-      "5096cbbc86": "Orca",
       "8b0b8eb54f": "应用菜单",
       "caea5b51b9": "立即重启",
       "0a9e810705": "重新启动之前不会保存更改，你以前的选项卡在磁盘上是安全的",
@@ -25140,7 +25139,7 @@
     "crashLoopDetail": "Orca 连续尝试恢复 {{recoveryCount}} 次，但均未成功",
     "driverFallback": "如果仍无效，通常是显卡驱动导致的",
     "genericDetail": "这通常是显卡驱动或安装问题，请重新加载再试，或退出并重新启动 Orca",
-    "title": "Orca 持续加载失败",
+    "title": "{{appName}} 持续加载失败",
     "stalledMessage": "应用窗口在崩溃后的重新加载过程中停止响应",
     "crashLoopMessage": "应用窗口反复崩溃，已停止自动重新加载",
     "tryAgain": "重试",
@@ -26897,8 +26896,8 @@
     },
     "dialog": {
       "importCookies": "导入 Cookie",
-      "spaceTitle": "Orca 空间测试版",
-      "dashboardTitle": "Orca 智能体仪表盘",
+      "spaceTitle": "{{appName}} 空间测试版",
+      "dashboardTitle": "{{appName}} 智能体仪表盘",
       "cookieFiles": "Cookie 文件",
       "allFiles": "所有文件",
       "importPetBundle": "选择 .codex-pet 包",

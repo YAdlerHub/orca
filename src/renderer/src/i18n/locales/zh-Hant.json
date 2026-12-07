@@ -2395,9 +2395,9 @@
     "selectAll": "全選",
     "quitAndStopAllSessions": "完全結束...",
     "quitAndStopAllSessionsTooltip": "同時停止所有終端機工作階段，包括執行中的代理程式。一般的「結束」會讓這些工作階段繼續執行，以便 Orca 下次啟動時重新連線。",
-    "about": "關於 Orca",
+    "about": "關於 {{appName}}",
     "cut": "剪下",
-    "hide": "隱藏 Orca",
+    "hide": "隱藏 {{appName}}",
     "hideOthers": "隱藏其他",
     "minimize": "最小化",
     "redo": "重做",
@@ -2408,12 +2408,12 @@
     "zoom": "縮放"
   },
   "tray": {
-    "openOrca": "開啟 Orca",
+    "openOrca": "開啟 {{appName}}",
     "quit": "退出",
     "minimizeNotice": {
-      "body": "Orca 仍在系統匣中執行"
+      "body": "{{appName}} 仍在系統匣中執行"
     },
-    "activityWaiting": "Orca - 活動等待中",
+    "activityWaiting": "{{appName}} - 活動等待中",
     "activityWaitingSuffix": "活動等待中"
   },
   "worktreeJumpPalette": {
@@ -2497,7 +2497,6 @@
       "df1d56bf87": "工作區介面遇到錯誤。",
       "9e0b441a91": "切換右側邊欄",
       "e81217c1b7": "隱藏應用程式名稱",
-      "5096cbbc86": "Orca",
       "8b0b8eb54f": "應用程式選單",
       "caea5b51b9": "立即重新啟動",
       "0a9e810705": "重新啟動前不會儲存變更。先前的分頁已安全儲存在磁碟上。",
@@ -25061,7 +25060,7 @@
     "crashLoopDetail": "Orca 已連續嘗試復原 {{recoveryCount}} 次，仍未成功。",
     "driverFallback": "若仍無法解決，通常是顯示卡驅動程式造成。",
     "genericDetail": "通常與顯示卡驅動程式或安裝有關。請重新載入以重試，或結束並重新啟動 Orca。",
-    "title": "Orca 持續載入失敗",
+    "title": "{{appName}} 持續載入失敗",
     "stalledMessage": "App 視窗在當機後重新載入時停止回應。",
     "crashLoopMessage": "App 視窗反覆當機，已停止自動重新載入。",
     "lowCommitMessage": "Windows 記憶體不足。",
@@ -26825,7 +26824,7 @@
       "pickAppIcon": "選擇應用程式圖示",
       "appIconImage": "應用程式圖示圖片",
       "cookieFiles": "Cookie 檔案",
-      "dashboardTitle": "Orca 代理程式儀表板",
+      "dashboardTitle": "{{appName}} 代理程式儀表板",
       "images": "圖片",
       "importCookies": "匯入 Cookie",
       "importPetBundle": "選擇 .codex-pet 套件",
@@ -26834,7 +26833,7 @@
       "petImage": "寵物圖片",
       "pickPet": "選擇寵物",
       "repoIconImages": "存放庫圖示圖片",
-      "spaceTitle": "Orca Space Beta",
+      "spaceTitle": "{{appName}} Space Beta",
       "warpThemeYaml": "Warp 主題 YAML"
     }
   },
