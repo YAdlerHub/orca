@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../shared/brand/product-brand'
 import { mainI18n, translateMain } from '../i18n/main-i18n'
 import { app, BrowserWindow, nativeTheme, type WebContents, type Event } from 'electron'
 import { desktopPreloadPath, desktopRendererHtmlPath } from './desktop-bundle-paths'
@@ -121,7 +122,9 @@ export function createOrFocusDashboardPopout(
     ...(savedBounds ? { x: savedBounds.x, y: savedBounds.y } : {}),
     minWidth: MIN_WIDTH,
     minHeight: MIN_HEIGHT,
-    title: translateMain('native.dialog.dashboardTitle', 'Orca Agent Dashboard'),
+    title: translateMain('native.dialog.dashboardTitle', '{{appName}} Agent Dashboard', {
+      appName: PRODUCT_BRAND.productName
+    }),
     show: false,
     autoHideMenuBar: true,
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#0a0a0a' : '#ffffff',
@@ -221,7 +224,11 @@ export function createOrFocusDashboardPopout(
   })
   const updateTitle = (): void => {
     if (!window.isDestroyed()) {
-      window.setTitle(translateMain('native.dialog.dashboardTitle', 'Orca Agent Dashboard'))
+      window.setTitle(
+        translateMain('native.dialog.dashboardTitle', '{{appName}} Agent Dashboard', {
+          appName: PRODUCT_BRAND.productName
+        })
+      )
     }
   }
   mainI18n.on('languageChanged', updateTitle)

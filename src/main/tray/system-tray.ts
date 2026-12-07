@@ -2,6 +2,7 @@ import { Menu, Tray, nativeTheme, type NativeImage } from 'electron'
 import { deferAppKitSceneMutation } from '../window/desktop-integration/appkit-scene-mutation'
 import { createAppIconImage } from '../window/desktop-integration/app-icon'
 import { translateMain } from '../i18n/main-i18n'
+import { trayAppName, trayTooltip } from './tray-product-label'
 import { quitAndStopAllSessionsMenuText } from '../menu/app-menu-quit-item'
 import { composeTrayAttentionIcon, tintTrayTemplateForAttention } from './tray-attention-icon'
 import { createMacMenuBarImage, stampMacDevBadge } from './mac-menu-bar-image'
@@ -56,14 +57,6 @@ let devIndicator: { label: string | null } | null = null
 
 let nativeThemeUpdatedListener: (() => void) | null = null
 
-// Per-worktree tooltips distinguish concurrent dev instances.
-function baseTooltip(): string {
-  if (!devIndicator) {
-    return 'Orca'
-  }
-  return devIndicator.label ? `Orca DEV (${devIndicator.label})` : 'Orca DEV'
-}
-
 // Downscale the app image for Windows' 16px notification-area slot.
 const TRAY_ICON_SIZE = 16
 
@@ -94,8 +87,8 @@ function applyTrayImage(): void {
         tray.setImage(attentionImage)
         tray.setToolTip(
           devIndicator
-            ? `${baseTooltip()} - ${translateMain('tray.activityWaitingSuffix', 'activity waiting')}`
-            : translateMain('tray.activityWaiting', 'Orca - activity waiting')
+            ? `${trayTooltip(devIndicator)} - ${translateMain('tray.activityWaitingSuffix', 'activity waiting')}`
+            : translateMain('tray.activityWaiting', '{{appName}} - activity waiting', trayAppName)
         )
         return
       } catch (error) {
@@ -106,7 +99,7 @@ function applyTrayImage(): void {
 
     baseTrayImage.setTemplateImage(true)
     tray.setImage(baseTrayImage)
-    tray.setToolTip(baseTooltip())
+    tray.setToolTip(trayTooltip(devIndicator))
     return
   }
 
@@ -211,7 +204,7 @@ export function createSystemTray(opts: SystemTrayOptions): SystemTray | null {
   trayOptions = opts
   setTrayMenu(opts)
   if (process.platform === 'win32') {
-    tray.setToolTip(baseTooltip())
+    tray.setToolTip(trayTooltip(devIndicator))
   } else {
     watchMacAppearance()
   }
@@ -267,13 +260,13 @@ function buildTrayMenu(opts: SystemTrayOptions): TrayMenuItem[] {
     ...(devIndicator
       ? ([
           // Label dev trays by worktree/branch to distinguish concurrent instances.
-          { label: baseTooltip(), enabled: false },
+          { label: trayTooltip(devIndicator), enabled: false },
           { type: 'separator' }
         ] satisfies TrayMenuItem[])
       : []),
     {
       id: 'open',
-      label: translateMain('tray.openOrca', 'Open Orca'),
+      label: translateMain('tray.openOrca', 'Open {{appName}}', trayAppName),
       click: safeMenuAction(() => opts.onOpen())
     },
     { type: 'separator' },

@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../shared/brand/product-brand'
 import { mainI18n, translateMain } from '../i18n/main-i18n'
 import { app, BrowserWindow, nativeTheme, type WebContents } from 'electron'
 import { desktopPreloadPath, desktopRendererHtmlPath } from './desktop-bundle-paths'
@@ -58,7 +59,9 @@ export function createOrFocusWorkspaceSpaceWindow(
     height: 820,
     minWidth: 700,
     minHeight: 520,
-    title: translateMain('native.dialog.spaceTitle', 'Orca Space Beta'),
+    title: translateMain('native.dialog.spaceTitle', '{{appName}} Space Beta', {
+      appName: PRODUCT_BRAND.productName
+    }),
     show: false,
     autoHideMenuBar: true,
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#0a0a0a' : '#ffffff',
@@ -96,7 +99,11 @@ export function createOrFocusWorkspaceSpaceWindow(
   })
   const updateTitle = (): void => {
     if (!window.isDestroyed()) {
-      window.setTitle(translateMain('native.dialog.spaceTitle', 'Orca Space Beta'))
+      window.setTitle(
+        translateMain('native.dialog.spaceTitle', '{{appName}} Space Beta', {
+          appName: PRODUCT_BRAND.productName
+        })
+      )
     }
   }
   mainI18n.on('languageChanged', updateTitle)

@@ -1,4 +1,5 @@
 import type { MessageBoxOptions, MessageBoxReturnValue } from 'electron'
+import { PRODUCT_BRAND } from '../../../shared/brand/product-brand'
 import { translateMain } from '../../i18n/main-i18n'
 import type { InstallDirAclPoisonDiagnosis } from '../../startup/windows-install-permissions/windows-install-dir-acl-recovery'
 import type { RecoveryExhaustionCause } from './renderer-recovery-reload-watchdog'
@@ -56,7 +57,9 @@ export async function presentRendererRecoveryPrompt(
       defaultId: 0,
       // Escape retries instead of destroying the session.
       cancelId: 0,
-      title: translateMain('rendererRecovery.title', 'Orca keeps failing to load'),
+      title: translateMain('rendererRecovery.title', '{{appName}} keeps failing to load', {
+        appName: PRODUCT_BRAND.productName
+      }),
       ...content
     })
     if (response === 1 && diagnosis) {
