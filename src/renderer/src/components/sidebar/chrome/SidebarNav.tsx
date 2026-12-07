@@ -16,6 +16,7 @@ import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useBotsEnabled } from '@/lib/bot-catalog'
 import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
+import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 
 export function shouldShowMobileButton(
   settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
@@ -138,23 +139,25 @@ const SidebarNav = React.memo(function SidebarNav() {
           ))}
         </span>
       </button>
-      <button
-        type="button"
-        onClick={openRingPage}
-        aria-current={ringActive ? 'page' : undefined}
-        className={cn(
-          'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-          ringActive
-            ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-            : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-        )}
-      >
-        <Orbit
-          className={cn('size-4 shrink-0', !ringActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
-          strokeWidth={ringActive ? 2.25 : 1.75}
-        />
-        <span className="flex-1">{t('ring.status.title', 'Ring')}</span>
-      </button>
+      {isWebClientLocation() ? null : (
+        <button
+          type="button"
+          onClick={openRingPage}
+          aria-current={ringActive ? 'page' : undefined}
+          className={cn(
+            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
+            ringActive
+              ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
+              : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
+          )}
+        >
+          <Orbit
+            className={cn('size-4 shrink-0', !ringActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
+            strokeWidth={ringActive ? 2.25 : 1.75}
+          />
+          <span className="flex-1">{t('ring.status.title', 'Ring')}</span>
+        </button>
+      )}
       <SetupGuideSidebarEntry />
       {appRailVisible ? null : (
         <React.Suspense fallback={null}>

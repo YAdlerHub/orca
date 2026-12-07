@@ -24,12 +24,16 @@ export default function RingPage(): JSX.Element {
 
   useEffect(() => {
     let cancelled = false
-    void window.api.ring
-      .status()
+    void Promise.resolve(window.api.ring.status())
       .then((next) => {
-        if (!cancelled) {
-          setReport(next)
+        if (cancelled) {
+          return
         }
+        if (!next || !Array.isArray(next.nodes)) {
+          setError('The ring is only available in the desktop app.')
+          return
+        }
+        setReport(next)
       })
       .catch((cause: unknown) => {
         if (!cancelled) {
@@ -49,11 +53,17 @@ export default function RingPage(): JSX.Element {
     }
     let cancelled = false
     const timer = setTimeout(() => {
-      void window.api.ring.ask(text).then((next) => {
-        if (!cancelled) {
-          setAsk(next)
-        }
-      })
+      void Promise.resolve(window.api.ring.ask(text))
+        .then((next) => {
+          if (!cancelled && next && Array.isArray(next.memory)) {
+            setAsk(next)
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setAsk(null)
+          }
+        })
     }, 200)
     return () => {
       cancelled = true
