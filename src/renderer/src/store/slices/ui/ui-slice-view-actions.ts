@@ -155,6 +155,16 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       set((state) => ({
         activeView: state.previousViewBeforePlugins
       })),
+    openRingPage: () =>
+      set((state) => ({
+        activeView: 'ring',
+        previousViewBeforeRing:
+          state.activeView === 'ring' ? state.previousViewBeforeRing : state.activeView
+      })),
+    closeRingPage: () =>
+      set((state) => ({
+        activeView: state.previousViewBeforeRing
+      })),
     setNewWorkspaceDraft: (draft) => set({ newWorkspaceDraft: draft }),
     clearNewWorkspaceDraft: () => set({ newWorkspaceDraft: null })
   }

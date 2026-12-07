@@ -20,6 +20,7 @@ import type {
   OpenCodeUsageApi,
   RateLimitsApi
 } from './api/agent-usage/agent-usage-api'
+import type { RingAskResult, RingStatusReport } from '../shared/ring/ring-status-report'
 import type { AiVaultApi } from './api/ai-vault/ai-vault-api'
 import type { AppApi, E2EApi, PlatformApi } from './api/app-api'
 import type { AutomationsApi } from './api/automations/automation-api'
@@ -172,6 +173,10 @@ export type PreloadApi = {
   notebook: FilesystemApi['notebook']
   docPreview: DocPreviewApi['docPreview']
   stats: StatsApi
+  ring: {
+    status: () => Promise<RingStatusReport>
+    ask: (text: string) => Promise<RingAskResult>
+  }
   memory: MemoryApi
   claudeUsage: ClaudeUsageApi
   codexUsage: CodexUsageApi

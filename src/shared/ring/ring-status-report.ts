@@ -37,6 +37,12 @@ export type RingStatusReport = {
   handoffs: RingStatusHandoff[]
 }
 
+export type RingAskResult = {
+  capabilities: RingStatusCapability[]
+  sessions: RingStatusMemory[]
+  memory: RingStatusMemory[]
+}
+
 function tokens(value: string): string[] {
   return value
     .toLowerCase()
