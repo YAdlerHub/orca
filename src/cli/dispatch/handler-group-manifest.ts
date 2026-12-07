@@ -273,5 +273,10 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     name: 'ring',
     keys: ['ring nodes', 'ring nodes add', 'ring nodes probe'],
     load: async () => (await import('../ring/ring-nodes.js')).RING_NODE_HANDLERS
+  },
+  {
+    name: 'capabilities',
+    keys: ['capabilities', 'capabilities refresh', 'capabilities query', 'capabilities declare'],
+    load: async () => (await import('../ring/capability-commands.js')).CAPABILITY_HANDLERS
   }
 ]
