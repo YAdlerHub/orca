@@ -1,7 +1,7 @@
-import type { ReactNode, JSX } from 'react'
+import { useState, type JSX, type ReactNode } from 'react'
 
 import { useTranslate } from '@/i18n/use-translate'
-import type { RingStatusReport } from '../../../../shared/ring/ring-status-report'
+import { filterRingStatus, type RingStatusReport } from '../../../../shared/ring/ring-status-report'
 
 function Section({ title, children }: { title: string; children: ReactNode }): JSX.Element {
   return (
@@ -29,17 +29,31 @@ function Empty({ label }: { label: string }): JSX.Element {
 
 export function RingStatusPanel({ report }: { report: RingStatusReport }): JSX.Element {
   const t = useTranslate()
+  const [query, setQuery] = useState('')
+  const shown = filterRingStatus(report, query)
   return (
     <div
       className="bg-background text-foreground flex flex-col gap-4 p-4"
       data-testid="ring-status"
     >
       <h1 className="text-sm font-semibold">{t('ring.status.title', 'Ring')}</h1>
+      <label className="flex flex-col gap-1">
+        <span className="text-2xs text-muted-foreground font-semibold tracking-wider uppercase">
+          {t('ring.status.ask', 'Ask')}
+        </span>
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t('ring.status.askPlaceholder', 'Capabilities and notes')}
+          aria-label={t('ring.status.ask', 'Ask')}
+          className="border-border bg-background rounded-md border px-2 py-1 text-sm"
+        />
+      </label>
       <Section title={t('ring.status.nodes', 'Nodes')}>
-        {report.nodes.length === 0 ? (
+        {shown.nodes.length === 0 ? (
           <Empty label={t('ring.status.noNodes', 'No nodes.')} />
         ) : (
-          report.nodes.map((node) => (
+          shown.nodes.map((node) => (
             <Row
               key={node.id}
               primary={node.label}
@@ -49,10 +63,10 @@ export function RingStatusPanel({ report }: { report: RingStatusReport }): JSX.E
         )}
       </Section>
       <Section title={t('ring.status.capabilities', 'Capabilities')}>
-        {report.capabilities.length === 0 ? (
+        {shown.capabilities.length === 0 ? (
           <Empty label={t('ring.status.noCapabilities', 'No capabilities.')} />
         ) : (
-          report.capabilities.map((capability) => (
+          shown.capabilities.map((capability) => (
             <Row
               key={capability.id}
               primary={capability.title}
@@ -62,19 +76,19 @@ export function RingStatusPanel({ report }: { report: RingStatusReport }): JSX.E
         )}
       </Section>
       <Section title={t('ring.status.sessions', 'Session notes')}>
-        {report.sessions.length === 0 ? (
+        {shown.sessions.length === 0 ? (
           <Empty label={t('ring.status.noSessions', 'No session notes.')} />
         ) : (
-          report.sessions.map((entry) => (
+          shown.sessions.map((entry) => (
             <Row key={entry.id} primary={entry.title} secondary={entry.snippet} />
           ))
         )}
       </Section>
       <Section title={t('ring.status.memory', 'Memory')}>
-        {report.memory.length === 0 ? (
+        {shown.memory.length === 0 ? (
           <Empty label={t('ring.status.noMemory', 'No notes.')} />
         ) : (
-          report.memory.map((entry) => (
+          shown.memory.map((entry) => (
             <Row
               key={entry.id}
               primary={entry.title}
@@ -84,10 +98,10 @@ export function RingStatusPanel({ report }: { report: RingStatusReport }): JSX.E
         )}
       </Section>
       <Section title={t('ring.status.handoffs', 'Handoffs')}>
-        {report.handoffs.length === 0 ? (
+        {shown.handoffs.length === 0 ? (
           <Empty label={t('ring.status.noHandoffs', 'No handoffs.')} />
         ) : (
-          report.handoffs.map((packet) => (
+          shown.handoffs.map((packet) => (
             <Row
               key={packet.id}
               primary={packet.task}

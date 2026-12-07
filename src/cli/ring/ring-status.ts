@@ -1,6 +1,7 @@
+import { queryCapabilities } from './capability-probe'
 import { loadCapabilities } from './capability-registry'
 import { loadHandoffs } from './handoff-store'
-import { loadMemory } from './memory-store'
+import { loadMemory, searchMemory } from './memory-store'
 import { loadRingNodes } from './ring-node-store'
 import type { RingStatusMemory, RingStatusReport } from '../../shared/ring/ring-status-report'
 
@@ -60,6 +61,17 @@ export async function collectRingStatus(directory: string): Promise<RingStatusRe
 
 function line(parts: readonly string[]): string {
   return parts.filter((part) => part.length > 0).join('  ')
+}
+
+export async function askRing(directory: string, text: string) {
+  const [capabilities, memory] = await Promise.all([
+    loadCapabilities(directory),
+    loadMemory(directory)
+  ])
+  return {
+    capabilities: queryCapabilities(capabilities, text),
+    memory: searchMemory(memory, text)
+  }
 }
 
 export function formatRingStatus(report: RingStatusReport): string {

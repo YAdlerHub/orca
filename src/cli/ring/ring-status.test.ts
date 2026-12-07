@@ -9,7 +9,8 @@ import { declareCapability } from './capability-registry'
 import { saveHandoffs } from './handoff-store'
 import { addMemoryEntry } from './memory-store'
 import { addRingNode } from './ring-node-store'
-import { collectRingStatus } from './ring-status'
+import { filterRingStatus } from '../../shared/ring/ring-status-report'
+import { askRing, collectRingStatus } from './ring-status'
 
 const clock = (): string => '2026-12-07T17:00:00.000Z'
 let directory: string | undefined
@@ -77,5 +78,29 @@ describe('ring status', () => {
     expect(report.handoffs.map((packet) => [packet.id, packet.state, packet.exitCode])).toEqual([
       ['ship-the-note', 'done', 0]
     ])
+
+    const course = await askRing(directory, 'halting')
+    expect(course.memory.map((entry) => entry.id)).toEqual(['lecture-1'])
+    expect(course.capabilities).toEqual([])
+
+    const filtered = filterRingStatus(
+      {
+        ...report,
+        capabilities: [
+          { id: 'tool:git', nodeId: 'this-computer', kind: 'tool', title: 'git', available: true },
+          {
+            id: 'tool:gitleaks',
+            nodeId: 'this-computer',
+            kind: 'tool',
+            title: 'gitleaks',
+            available: false
+          }
+        ]
+      },
+      'git'
+    )
+    expect(filtered.capabilities.map((entry) => entry.id)).toEqual(['tool:git'])
+    expect(filtered.memory).toEqual([])
+    expect(filtered.nodes.map((node) => node.id)).toEqual(['this-computer'])
   })
 })

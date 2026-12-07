@@ -54,5 +54,17 @@ export const RING_COMMAND_SPECS: CommandSpec[] = [
       'Sessions are memory notes in the sessions namespace. Live terminal sessions are not listed here.'
     ],
     examples: ['orca ring status', 'orca ring status --json']
+  },
+  {
+    path: ['ring', 'ask'],
+    summary: 'Ask which capabilities and notes match the words you type',
+    usage: 'orca ring ask <text> [--json]',
+    allowedFlags: [...GLOBAL_FLAGS, 'text'],
+    positionalArgs: ['text'],
+    notes: [
+      'Matches whole words in the capability registry and in memory, including session notes.',
+      'A query of git hits tool:git and does not hit gitleaks. An empty query returns nothing.'
+    ],
+    examples: ['orca ring ask git', 'orca ring ask "halting problem"']
   }
 ]

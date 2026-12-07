@@ -33285,7 +33285,9 @@
       "memory": "Memory",
       "noMemory": "No notes.",
       "handoffs": "Handoffs",
-      "noHandoffs": "No handoffs."
+      "noHandoffs": "No handoffs.",
+      "ask": "Ask",
+      "askPlaceholder": "Capabilities and notes"
     }
   }
 }

@@ -36,3 +36,35 @@ export type RingStatusReport = {
   memory: RingStatusMemory[]
   handoffs: RingStatusHandoff[]
 }
+
+function tokens(value: string): string[] {
+  return value
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length > 0)
+}
+
+function matches(value: string, wanted: readonly string[]): boolean {
+  const haystack = new Set(tokens(value))
+  return wanted.some((token) => haystack.has(token))
+}
+
+export function filterRingStatus(report: RingStatusReport, text: string): RingStatusReport {
+  const wanted = tokens(text)
+  if (wanted.length === 0) {
+    return report
+  }
+  return {
+    nodes: report.nodes,
+    handoffs: report.handoffs,
+    capabilities: report.capabilities.filter((entry) =>
+      matches(`${entry.id} ${entry.title} ${entry.kind}`, wanted)
+    ),
+    sessions: report.sessions.filter((entry) =>
+      matches(`${entry.id} ${entry.title} ${entry.snippet}`, wanted)
+    ),
+    memory: report.memory.filter((entry) =>
+      matches(`${entry.id} ${entry.title} ${entry.snippet} ${entry.namespace}`, wanted)
+    )
+  }
+}
