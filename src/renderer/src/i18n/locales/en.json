@@ -33392,6 +33392,14 @@
         "record": "Record cost",
         "noCosts": "No costs recorded.",
         "unreadable": "Could not read routes."
+      },
+      "workflow": {
+        "title": "Workflows",
+        "file": "Workflow file",
+        "run": "Run workflow",
+        "cancel": "Cancel",
+        "empty": "No workflow runs.",
+        "unreadable": "Could not read workflow runs."
       }
     }
   }

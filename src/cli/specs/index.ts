@@ -52,6 +52,7 @@ import { MEMORY_COMMAND_SPECS } from './memory'
 import { KNOWLEDGE_COMMAND_SPECS } from './knowledge'
 import { SCAN_COMMAND_SPECS } from './scan'
 import { ROUTE_COMMAND_SPECS } from './route'
+import { WORKFLOW_COMMAND_SPECS } from './workflow'
 import { PLUGIN_VIEW_COMMAND_SPECS } from './plugin-view'
 import { PLUGIN_INSTALL_COMMAND_SPECS } from './plugin-install'
 import { WORKSPACE_CLEANUP_COMMAND_SPECS } from './workspace-cleanup'
@@ -114,5 +115,6 @@ export const COMMAND_SPECS: CommandSpec[] = [
   ...KNOWLEDGE_COMMAND_SPECS,
   ...HANDOFF_COMMAND_SPECS,
   ...SCAN_COMMAND_SPECS,
-  ...ROUTE_COMMAND_SPECS
+  ...ROUTE_COMMAND_SPECS,
+  ...WORKFLOW_COMMAND_SPECS
 ]
