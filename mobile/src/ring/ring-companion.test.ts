@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { decideHandoff, searchCompanion } from './ring-companion'
+import { companionReport, decideHandoff, searchCompanion } from './ring-companion'
 import type { RingStatusReport } from '../../../src/shared/ring/ring-status-report'
 
 const report: RingStatusReport = {
@@ -54,6 +54,14 @@ it('finds a memory note by its words and leaves an unrelated query empty', () =>
     'note-1'
   ])
   expect(searchCompanion(report, 'unrelated').memory).toEqual([])
+})
+
+it('keeps a complete report and drops one that omits notes or handoffs', () => {
+  expect(companionReport(report)?.handoffs.map((handoff) => handoff.id)).toEqual([
+    'ship',
+    'done-one'
+  ])
+  expect(companionReport({ nodes: report.nodes })).toBeNull()
 })
 
 it('approves only a proposed handoff', () => {

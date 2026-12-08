@@ -1,6 +1,7 @@
 import { Directory, File, Paths } from 'expo-file-system'
 
 import type { RingStatusReport } from '../../../src/shared/ring/ring-status-report'
+import { companionReport } from './ring-companion'
 
 const FILE_NAME = 'ring-companion.json'
 
@@ -13,11 +14,11 @@ export async function readCompanionReport(): Promise<RingStatusReport | null> {
   if (!file.exists) {
     return null
   }
-  const parsed: unknown = JSON.parse(await file.text())
-  if (!parsed || typeof parsed !== 'object' || !('nodes' in parsed)) {
-    return null
+  const report = companionReport(JSON.parse(await file.text()))
+  if (!report) {
+    throw new Error('Ring report is not readable.')
   }
-  return parsed as RingStatusReport
+  return report
 }
 
 export async function writeCompanionReport(report: RingStatusReport): Promise<void> {
