@@ -2,7 +2,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 import { commandOnPath, PROBED_CAPABILITIES, type CapabilityProbe } from './capability-probe'
-import { loadRingNodes, RingNodeStoreError } from './ring-node-store'
+import { addRingNode, loadRingNodes, RingNodeStoreError } from './ring-node-store'
 
 export const CAPABILITY_STORE_VERSION = 1
 
@@ -178,6 +178,14 @@ export async function declareCapability(
   without.push(capability)
   await saveCapabilities(directory, without)
   return capability
+}
+
+export async function ensureLocalNode(directory: string, os: string): Promise<void> {
+  const nodes = await loadRingNodes(directory)
+  if (nodes.some((node) => node.kind === 'local')) {
+    return
+  }
+  await addRingNode(directory, { label: 'This computer', kind: 'local', os })
 }
 
 export async function refreshCapabilities(

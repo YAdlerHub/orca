@@ -1,15 +1,5 @@
 import React from 'react'
-import {
-  BookOpen,
-  Brain,
-  Library,
-  CalendarClock,
-  EyeOff,
-  Files,
-  Orbit,
-  Search,
-  Smartphone
-} from 'lucide-react'
+import { BookOpen, CalendarClock, EyeOff, Files, Search, Smartphone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
@@ -21,12 +11,12 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { SetupGuideSidebarEntry } from '../../setup-guide/SetupGuideSidebarEntry'
 import { HideSidebarMenu, SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
+import { RingLibraryNav } from './RingLibraryNav'
 import { useTranslate } from '@/i18n/use-translate'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useBotsEnabled } from '@/lib/bot-catalog'
 import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
-import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 
 export function shouldShowMobileButton(
   settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
@@ -77,9 +67,6 @@ const SidebarNav = React.memo(function SidebarNav() {
   useTranslation()
   const worktreePaletteShortcutCombos = useShortcutKeyComboDetails('worktree.palette')
   const openAutomationsPage = useAppStore((s) => s.openAutomationsPage)
-  const openRingPage = useAppStore((s) => s.openRingPage)
-  const openMemoryPage = useAppStore((s) => s.openMemoryPage)
-  const openIndexingPage = useAppStore((s) => s.openIndexingPage)
   const openMobilePage = useAppStore((s) => s.openMobilePage)
   const openArtifactsPage = useAppStore((s) => s.openArtifactsPage)
   const openSkillsPage = useAppStore((s) => s.openSkillsPage)
@@ -92,9 +79,6 @@ const SidebarNav = React.memo(function SidebarNav() {
   const showArtifactsButton = useAppStore((s) => shouldShowArtifactsButton(s.settings))
   const showSkillsButton = useAppStore((s) => shouldShowSkillsButton(s.settings))
   const automationsActive = activeView === 'automations'
-  const ringActive = activeView === 'ring'
-  const memoryActive = activeView === 'memory'
-  const indexingActive = activeView === 'indexing'
   // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
   const mobileActive = activeView === 'mobile'
@@ -153,63 +137,7 @@ const SidebarNav = React.memo(function SidebarNav() {
           ))}
         </span>
       </button>
-      {isWebClientLocation() ? null : (
-        <button
-          type="button"
-          onClick={openRingPage}
-          aria-current={ringActive ? 'page' : undefined}
-          className={cn(
-            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-            ringActive
-              ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-              : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-          )}
-        >
-          <Orbit
-            className={cn('size-4 shrink-0', !ringActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
-            strokeWidth={ringActive ? 2.25 : 1.75}
-          />
-          <span className="flex-1">{t('ring.status.title', 'Ring')}</span>
-        </button>
-      )}
-      {isWebClientLocation() ? null : (
-        <button
-          type="button"
-          onClick={openMemoryPage}
-          aria-current={memoryActive ? 'page' : undefined}
-          className={cn(
-            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-            memoryActive
-              ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-              : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-          )}
-        >
-          <Brain
-            className={cn('size-4 shrink-0', !memoryActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
-            strokeWidth={memoryActive ? 2.25 : 1.75}
-          />
-          <span className="flex-1">{t('memory.page.title', 'Memory')}</span>
-        </button>
-      )}
-      {isWebClientLocation() ? null : (
-        <button
-          type="button"
-          onClick={openIndexingPage}
-          aria-current={indexingActive ? 'page' : undefined}
-          className={cn(
-            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-            indexingActive
-              ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-              : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-          )}
-        >
-          <Library
-            className={cn('size-4 shrink-0', !indexingActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
-            strokeWidth={indexingActive ? 2.25 : 1.75}
-          />
-          <span className="flex-1">{t('indexing.page.title', 'Indexing')}</span>
-        </button>
-      )}
+      <RingLibraryNav />
       <SetupGuideSidebarEntry />
       {appRailVisible ? null : (
         <React.Suspense fallback={null}>

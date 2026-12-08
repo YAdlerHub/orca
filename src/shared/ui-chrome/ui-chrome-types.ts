@@ -142,3 +142,4 @@ export type TopLevelView =
   | 'ring'
   | 'memory'
   | 'indexing'
+  | 'capabilities'

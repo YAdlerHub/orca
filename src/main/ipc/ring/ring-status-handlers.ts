@@ -1,10 +1,22 @@
+import { constants } from 'node:fs'
+import { access } from 'node:fs/promises'
 import { join } from 'node:path'
 
 import { ipcMain } from 'electron'
 
+import { ensureLocalNode, refreshCapabilities } from '../../../cli/ring/capability-registry'
 import { askRing, collectRingStatus } from '../../../cli/ring/ring-status'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import type { RingAskResult, RingStatusReport } from '../../../shared/ring/ring-status-report'
+
+async function commandExists(candidate: string): Promise<boolean> {
+  try {
+    await access(candidate, constants.X_OK)
+    return true
+  } catch {
+    return false
+  }
+}
 
 function ringDirectory(): string {
   return join(getAppEnvironment().getPath('userData'), 'ring')
@@ -13,6 +25,16 @@ function ringDirectory(): string {
 export function registerRingStatusHandlers(): void {
   ipcMain.handle('ring:status', async (): Promise<RingStatusReport> => {
     return collectRingStatus(ringDirectory())
+  })
+  ipcMain.handle('ring:registry', async (): Promise<RingStatusReport> => {
+    const directory = ringDirectory()
+    await ensureLocalNode(directory, process.platform)
+    await refreshCapabilities(directory, {
+      pathEnv: process.env.PATH ?? '',
+      platform: process.platform,
+      exists: commandExists
+    })
+    return collectRingStatus(directory)
   })
   ipcMain.handle('ring:ask', async (_event, text: unknown): Promise<RingAskResult> => {
     const query = typeof text === 'string' ? text : ''

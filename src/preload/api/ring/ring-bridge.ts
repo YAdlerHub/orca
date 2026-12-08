@@ -9,6 +9,7 @@ import type { PreloadApi } from '../../api-types'
 
 export const ringApi = {
   status: (): Promise<RingStatusReport> => ipcRenderer.invoke('ring:status'),
+  registry: (): Promise<RingStatusReport> => ipcRenderer.invoke('ring:registry'),
   ask: (text: string): Promise<RingAskResult> => ipcRenderer.invoke('ring:ask', text),
   proposeHandoff: (input: { capabilityId: string; task: string }): Promise<RingStatusHandoff> =>
     ipcRenderer.invoke('handoff:propose', input),
