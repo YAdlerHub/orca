@@ -116,7 +116,12 @@ export default function MemoryPage(): JSX.Element {
             {t('memory.page.namespace', 'Kind')}
             <select
               value={namespace}
-              onChange={(event) => setNamespace(event.target.value as (typeof NAMESPACES)[number])}
+              onChange={(event) => {
+                const next = event.target.value
+                if (next === 'studies' || next === 'sessions' || next === 'ops') {
+                  setNamespace(next)
+                }
+              }}
               className="border-input bg-background rounded-md border px-2 py-1.5 text-sm"
             >
               <option value="studies">{t('memory.page.studies', 'Studies')}</option>

@@ -3,12 +3,12 @@ import { join } from 'node:path'
 import { briefMemory } from '../../../cli/ring/memory-store'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import { getActiveProfileStateLocation } from '../profile-state/offline-access/profile-state-active-location'
+import { importLegacyMemoryFile } from '../../../cli/ring/agent-memory-import'
 import {
-  importLegacyMemoryFile,
   insertAgentMemory,
   listAgentMemory,
   openAgentMemoryDatabase
-} from './agent-memory-db'
+} from '../../../cli/ring/agent-memory-db'
 import type Database from '../../sqlite/sync-database'
 
 function openProfileMemory(userDataPath: string): Database.Database | null {

@@ -13,8 +13,6 @@ import {
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import type { AgentMemoryNamespace, AgentMemoryNote } from '../../../shared/ring/agent-memory-note'
 
-const NAMESPACES = new Set<AgentMemoryNamespace>(['sessions', 'studies', 'ops'])
-
 function ringDirectory(): string {
   return join(getAppEnvironment().getPath('userData'), 'ring')
 }
@@ -38,25 +36,20 @@ function readSave(
   if (typeof value !== 'object' || value === null) {
     return null
   }
-  const record = value as { namespace?: unknown; title?: unknown; body?: unknown; tags?: unknown }
-  if (
-    typeof record.namespace !== 'string' ||
-    !NAMESPACES.has(record.namespace as AgentMemoryNamespace)
-  ) {
+  const namespace = 'namespace' in value ? value.namespace : undefined
+  const title = 'title' in value ? value.title : undefined
+  const body = 'body' in value ? value.body : undefined
+  const rawTags = 'tags' in value ? value.tags : undefined
+  if (namespace !== 'sessions' && namespace !== 'studies' && namespace !== 'ops') {
     return null
   }
-  if (typeof record.title !== 'string' || typeof record.body !== 'string') {
+  if (typeof title !== 'string' || typeof body !== 'string') {
     return null
   }
-  const tags = Array.isArray(record.tags)
-    ? record.tags.filter((tag): tag is string => typeof tag === 'string')
+  const tags = Array.isArray(rawTags)
+    ? rawTags.filter((tag): tag is string => typeof tag === 'string')
     : []
-  return {
-    namespace: record.namespace as AgentMemoryNamespace,
-    title: record.title,
-    body: record.body,
-    tags
-  }
+  return { namespace, title, body, tags }
 }
 
 export function registerAgentMemoryHandlers(): void {

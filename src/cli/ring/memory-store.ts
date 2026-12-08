@@ -3,14 +3,14 @@ import { dirname, join } from 'node:path'
 
 import {
   deleteAgentMemory,
-  importLegacyMemoryFile,
   insertAgentMemory,
   listAgentMemory,
   openAgentMemoryDatabase,
   replaceAgentMemory,
   searchAgentMemoryFts,
   type StoredMemoryEntry
-} from '../../main/persistence/agent-memory/agent-memory-db'
+} from './agent-memory-db'
+import { importLegacyMemoryFile } from './agent-memory-import'
 import { getActiveProfileStateLocation } from '../../main/persistence/profile-state/offline-access/profile-state-active-location'
 import Database from '../../main/sqlite/sync-database'
 import { getOrcaProfileStateDatabaseFile } from '../../shared/orca-profiles/profile-state-storage-paths'
@@ -46,10 +46,8 @@ export class MemoryStoreError extends Error {
   }
 }
 
-const NAMESPACES = new Set<MemoryNamespace>(['sessions', 'studies', 'ops'])
-
 function assertNamespace(namespace: string): asserts namespace is MemoryNamespace {
-  if (!NAMESPACES.has(namespace as MemoryNamespace)) {
+  if (namespace !== 'sessions' && namespace !== 'studies' && namespace !== 'ops') {
     throw new MemoryStoreError('invalid_argument', `Unknown memory namespace "${namespace}"`)
   }
 }
@@ -240,8 +238,7 @@ export function searchMemory(
     })
     .filter((hit) => words.length === 0 || hit.score > 0)
     .sort(
-      (left, right) =>
-        right.score - left.score || left.createdAt.localeCompare(right.createdAt)
+      (left, right) => right.score - left.score || left.createdAt.localeCompare(right.createdAt)
     )
 }
 

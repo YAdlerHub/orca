@@ -1,6 +1,4 @@
-import { existsSync, readFileSync, unlinkSync } from 'node:fs'
-
-import Database from '../../sqlite/sync-database'
+import Database from '../../main/sqlite/sync-database'
 
 export const AGENT_MEMORY_TABLE = 'agent_memory'
 export const AGENT_MEMORY_FTS_TABLE = 'agent_memory_fts'
@@ -68,14 +66,67 @@ export function openAgentMemoryDatabase(databaseFile: string): Database.Database
   return db
 }
 
-function rowToEntry(row: MemoryRow): StoredMemoryEntry {
-  const tags: unknown = JSON.parse(row.tags)
+function isNamespace(value: unknown): value is StoredMemoryEntry['namespace'] {
+  return value === 'sessions' || value === 'studies' || value === 'ops'
+}
+
+function textOrNull(value: unknown): string | null {
+  return typeof value === 'string' ? value : null
+}
+
+function rowFrom(value: unknown): MemoryRow | null {
+  if (typeof value !== 'object' || value === null) {
+    return null
+  }
+  const id = 'id' in value ? textOrNull(value.id) : null
+  const namespace = 'namespace' in value ? textOrNull(value.namespace) : null
+  const title = 'title' in value ? textOrNull(value.title) : null
+  const body = 'body' in value ? textOrNull(value.body) : null
+  const tags = 'tags' in value ? textOrNull(value.tags) : null
+  const createdAt = 'created_at' in value ? textOrNull(value.created_at) : null
+  if (!id || !namespace || !title || !body || tags === null || !createdAt) {
+    return null
+  }
+  return {
+    id,
+    namespace,
+    title,
+    body,
+    tags,
+    created_at: createdAt,
+    node_id: 'node_id' in value ? textOrNull(value.node_id) : null,
+    agent: 'agent' in value ? textOrNull(value.agent) : null,
+    session_id: 'session_id' in value ? textOrNull(value.session_id) : null,
+    exit_code: 'exit_code' in value && typeof value.exit_code === 'number' ? value.exit_code : null
+  }
+}
+
+function rowsOf(value: unknown): MemoryRow[] {
+  return Array.isArray(value)
+    ? value.flatMap((item) => {
+        const row = rowFrom(item)
+        return row ? [row] : []
+      })
+    : []
+}
+
+function rowToEntry(row: MemoryRow): StoredMemoryEntry | null {
+  if (!isNamespace(row.namespace)) {
+    return null
+  }
+  let tags: string[] = []
+  try {
+    const parsed: unknown = JSON.parse(row.tags)
+    tags = Array.isArray(parsed) ? parsed.filter((tag) => typeof tag === 'string') : []
+  } catch {
+    tags = []
+  }
   return {
     id: row.id,
-    namespace: row.namespace as StoredMemoryEntry['namespace'],
+    namespace: row.namespace,
     title: row.title,
     body: row.body,
-    tags: Array.isArray(tags) ? tags.filter((tag) => typeof tag === 'string') : [],
+    tags,
     createdAt: row.created_at,
     nodeId: row.node_id,
     agent: row.agent,
@@ -84,11 +135,17 @@ function rowToEntry(row: MemoryRow): StoredMemoryEntry {
   }
 }
 
+function entriesOf(rows: MemoryRow[]): StoredMemoryEntry[] {
+  return rows.flatMap((row) => {
+    const entry = rowToEntry(row)
+    return entry ? [entry] : []
+  })
+}
+
 const SELECT_ROW = `SELECT id, namespace, title, body, tags, created_at, node_id, agent, session_id, exit_code FROM ${AGENT_MEMORY_TABLE}`
 
 export function listAgentMemory(db: Database.Database): StoredMemoryEntry[] {
-  const rows = db.prepare(`${SELECT_ROW} ORDER BY created_at, id`).all() as MemoryRow[]
-  return rows.map(rowToEntry)
+  return entriesOf(rowsOf(db.prepare(`${SELECT_ROW} ORDER BY created_at, id`).all()))
 }
 
 export function insertAgentMemory(db: Database.Database, entry: StoredMemoryEntry): void {
@@ -173,47 +230,6 @@ export function searchAgentMemoryFts(
      JOIN ${AGENT_MEMORY_TABLE} m ON m.id = f.id
      WHERE ${AGENT_MEMORY_FTS_TABLE} MATCH ?${namespace ? ' AND m.namespace = ?' : ''}`
   const statement = db.prepare(query)
-  const rows = (namespace ? statement.all(match, namespace) : statement.all(match)) as MemoryRow[]
-  return rows.map(rowToEntry)
-}
-
-export function importLegacyMemoryFile(db: Database.Database, jsonPath: string): number {
-  if (!existsSync(jsonPath)) {
-    return 0
-  }
-  const parsed: unknown = JSON.parse(readFileSync(jsonPath, 'utf8'))
-  if (typeof parsed !== 'object' || parsed === null || !('entries' in parsed)) {
-    return 0
-  }
-  const entries = (parsed as { entries?: unknown }).entries
-  if (!Array.isArray(entries)) {
-    return 0
-  }
-  const existing = new Set(listAgentMemory(db).map((entry) => entry.id))
-  let imported = 0
-  for (const value of entries) {
-    if (typeof value !== 'object' || value === null || !('id' in value)) {
-      continue
-    }
-    const entry = value as StoredMemoryEntry
-    if (typeof entry.id !== 'string' || existing.has(entry.id)) {
-      continue
-    }
-    insertAgentMemory(db, {
-      id: entry.id,
-      namespace: entry.namespace,
-      title: entry.title,
-      body: entry.body,
-      tags: Array.isArray(entry.tags) ? entry.tags : [],
-      createdAt: entry.createdAt,
-      nodeId: entry.nodeId ?? null,
-      agent: entry.agent ?? null,
-      sessionId: entry.sessionId ?? null,
-      exitCode: entry.exitCode ?? null
-    })
-    existing.add(entry.id)
-    imported += 1
-  }
-  unlinkSync(jsonPath)
-  return imported
+  const rows = namespace ? statement.all(match, namespace) : statement.all(match)
+  return entriesOf(rowsOf(rows))
 }

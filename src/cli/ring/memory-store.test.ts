@@ -94,6 +94,17 @@ describe('shared memory', () => {
     expect(indexed.map((hit) => hit.id)).toEqual([note.id])
   })
 
+  it('keeps a legacy file when its notes were not stored', async () => {
+    directory = await freshRing()
+    const legacy = join(directory, 'memory.json')
+    writeFileSync(legacy, JSON.stringify({ entries: [{ title: 'no id' }, { id: 3 }] }))
+    expect(await loadMemory(directory)).toEqual([])
+    expect(existsSync(legacy)).toBe(true)
+    writeFileSync(legacy, '{')
+    expect(await loadMemory(directory)).toEqual([])
+    expect(existsSync(legacy)).toBe(true)
+  })
+
   it('rejects a path id and records only the exit code of a real process', async () => {
     directory = await freshRing()
     await expect(

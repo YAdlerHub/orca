@@ -1,5 +1,5 @@
 import { withProfileStateWriteTransaction } from './profile-state-write-transaction'
-import { ensureAgentMemoryTables } from '../../agent-memory/agent-memory-db'
+import { ensureAgentMemoryTables } from '../../../../cli/ring/agent-memory-db'
 import { ensureProfileStateDocumentPartsTables } from '../document-parts/profile-state-document-parts'
 import { hasProfileStateAuthorityMarker } from './profile-state-authority-marker'
 import Database from '../../../sqlite/sync-database'
