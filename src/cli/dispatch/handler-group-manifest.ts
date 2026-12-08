@@ -10,6 +10,7 @@ import { SERVE_PAIRING_HANDLER_GROUPS } from '../server/serve-pairing-handler-gr
 import { PLUGIN_HANDLER_GROUPS } from '../plugins/plugin-handler-groups'
 import { HOST_HANDLER_GROUPS } from '../hosts/host-handler-groups'
 import { WORKTREE_HANDLER_GROUPS } from '../workspaces/worktree-handler-groups'
+import { RING_FEATURE_HANDLER_GROUPS } from '../ring/ring-handler-groups'
 
 export type HandlerGroup = {
   name: string
@@ -279,29 +280,5 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     keys: ['capabilities', 'capabilities refresh', 'capabilities query', 'capabilities declare'],
     load: async () => (await import('../ring/capability-commands.js')).CAPABILITY_HANDLERS
   },
-  {
-    name: 'memory',
-    keys: ['memory add', 'memory search', 'memory brief', 'memory observe'],
-    load: async () => (await import('../ring/memory-commands.js')).MEMORY_HANDLERS
-  },
-  {
-    name: 'knowledge',
-    keys: ['knowledge index', 'knowledge search'],
-    load: async () => (await import('../ring/knowledge-commands.js')).KNOWLEDGE_HANDLERS
-  },
-  {
-    name: 'handoff',
-    keys: ['handoff list', 'handoff propose', 'handoff approve', 'handoff reject'],
-    load: async () => (await import('../ring/handoff-commands.js')).HANDOFF_HANDLERS
-  },
-  {
-    name: 'scan',
-    keys: ['scan list', 'scan allow', 'scan run'],
-    load: async () => (await import('../ring/scan-commands.js')).SCAN_HANDLERS
-  },
-  {
-    name: 'route',
-    keys: ['route show', 'route set', 'route choose', 'route cost'],
-    load: async () => (await import('../ring/route-commands.js')).ROUTE_HANDLERS
-  }
+  ...RING_FEATURE_HANDLER_GROUPS
 ]
