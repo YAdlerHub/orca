@@ -19,6 +19,7 @@ import {
   readPersistedHttp1CompatibilityMode
 } from './network-compatibility/http1-compatibility-profile-state'
 import { declineBackgroundClientCertificates } from './network-compatibility/background-client-certificate-guard'
+import { localDebuggingPort } from './local-debugging-port'
 
 const DEV_PARENT_SHUTDOWN_GRACE_MS = 3000
 const HTTP1_COMPATIBILITY_ENV_VAR = 'ORCA_DISABLE_HTTP2'
@@ -68,6 +69,15 @@ export function shouldDisableHttp2ForElectronNetworking(
       : readHttp1CompatibilityMarker(userDataPath, activeProfileId)) ??
     readPersistedHttp1CompatibilityMode(userDataPath)
   )
+}
+
+export function openLocalDebuggingPort(env: NodeJS.ProcessEnv = process.env): void {
+  const port = localDebuggingPort(env.ORCA_CDP_PORT)
+  if (!port) {
+    return
+  }
+  app.commandLine.appendSwitch('remote-debugging-address', '127.0.0.1')
+  app.commandLine.appendSwitch('remote-debugging-port', port)
 }
 
 export function configureElectronNetworkCompatibility(
