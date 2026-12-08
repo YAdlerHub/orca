@@ -57,11 +57,31 @@ describe('knowledge index', () => {
 
   it('treats a drive root and a UNC share as too broad to index', () => {
     expect(isFilesystemRoot('/')).toBe(true)
+    expect(isFilesystemRoot('\\')).toBe(true)
+    expect(isFilesystemRoot('//')).toBe(true)
+    expect(isFilesystemRoot('\\\\')).toBe(true)
     expect(isFilesystemRoot('C:\\')).toBe(true)
     expect(isFilesystemRoot('C:/')).toBe(true)
+    expect(isFilesystemRoot('\\\\?\\C:\\')).toBe(true)
     expect(isFilesystemRoot('\\\\server\\share')).toBe(true)
     expect(isFilesystemRoot('//server/share')).toBe(true)
+    expect(isFilesystemRoot('\\\\?\\UNC\\server\\share')).toBe(true)
+    expect(isFilesystemRoot('\\\\.\\UNC\\server\\share')).toBe(true)
     expect(isFilesystemRoot('/tmp/notes')).toBe(false)
     expect(isFilesystemRoot('//server/share/notes')).toBe(false)
+    expect(isFilesystemRoot('\\\\?\\C:\\notes')).toBe(false)
+    expect(isFilesystemRoot('\\\\?\\UNC\\server\\share\\notes')).toBe(false)
+    expect(() => indexKnowledgeTree('unused', '\\')).toThrow(
+      'Index root must be a folder inside a drive'
+    )
+    expect(() => indexKnowledgeTree('unused', '//')).toThrow(
+      'Index root must be a folder inside a drive'
+    )
+    expect(() => indexKnowledgeTree('unused', '\\\\')).toThrow(
+      'Index root must be a folder inside a drive'
+    )
+    expect(() => indexKnowledgeTree('unused', '\\\\?\\UNC\\server\\share')).toThrow(
+      'Index root must be a folder inside a drive'
+    )
   })
 })

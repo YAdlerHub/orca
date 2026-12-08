@@ -5,8 +5,9 @@ import { normalizeRuntimePathForComparison } from '../../shared/file-access/cros
 import { openProfileMemory } from './memory-store'
 import type { MemorySql } from './agent-memory-db'
 
-/** Drive, UNC share, or POSIX root, as `normalizeRuntimePathForComparison` spells it. */
-const FILESYSTEM_ROOT_KEY = /^(?:\/|[a-z]:\/?|\/\/[^/]+(?:\/[^/]+)?)$/i
+/** POSIX root, a drive, the current drive, or a UNC share with nothing under it. */
+const FILESYSTEM_ROOT_KEY =
+  /^(?:\/|\\|[a-z]:\/?|\/\/[^/]+(?:\/[^/]+)?|\/\/[.?]\/unc\/[^/]+\/[^/]+|\/\/[.?]\/[a-z]:\/?|)$/i
 
 export function isFilesystemRoot(folderPath: string): boolean {
   return FILESYSTEM_ROOT_KEY.test(normalizeRuntimePathForComparison(folderPath))
