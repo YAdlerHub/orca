@@ -22,6 +22,7 @@ import type {
 } from './api/agent-usage/agent-usage-api'
 import type { AgentMemoryNote, AgentMemorySave } from '../shared/ring/agent-memory-note'
 import type { KnowledgeHit } from '../shared/ring/knowledge-hit'
+import type { DesktopBrowserTaskResult } from '../shared/ring/browser-task-desktop'
 import type {
   DesktopCostEntry,
   DesktopRouteChoice,
@@ -212,6 +213,10 @@ export type PreloadApi = {
     workflowList: () => Promise<DesktopWorkflowList>
     workflowRun: (input: { file: string }) => Promise<DesktopWorkflowResult>
     workflowCancel: (id: string) => Promise<DesktopWorkflowResult>
+    browserTaskPlan: (input: {
+      file: string
+      confirm: boolean
+    }) => Promise<DesktopBrowserTaskResult>
   }
   agentMemory: {
     list: () => Promise<AgentMemoryNote[]>

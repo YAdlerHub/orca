@@ -1,5 +1,6 @@
 import { ipcRenderer } from 'electron'
 
+import type { DesktopBrowserTaskResult } from '../../../shared/ring/browser-task-desktop'
 import type {
   DesktopCostEntry,
   DesktopRouteChoice,
@@ -52,5 +53,7 @@ export const ringApi = {
   workflowRun: (input: { file: string }): Promise<DesktopWorkflowResult> =>
     ipcRenderer.invoke('workflow:run', input),
   workflowCancel: (id: string): Promise<DesktopWorkflowResult> =>
-    ipcRenderer.invoke('workflow:cancel', id)
+    ipcRenderer.invoke('workflow:cancel', id),
+  browserTaskPlan: (input: { file: string; confirm: boolean }): Promise<DesktopBrowserTaskResult> =>
+    ipcRenderer.invoke('browser-task:plan', input)
 } satisfies PreloadApi['ring']

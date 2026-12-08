@@ -23,6 +23,7 @@ import { registerRingStatusHandlers } from '../ring/ring-status-handlers'
 import { registerScanHandlers } from '../ring/scan-handlers'
 import { registerRouteHandlers } from '../ring/route-handlers'
 import { registerWorkflowHandlers } from '../ring/workflow-handlers'
+import { registerBrowserTaskHandlers } from '../ring/browser-task-handlers'
 import { registerLazyRateLimitHandlers } from '../lazy-rate-limits-handlers'
 import { registerRuntimeHandlers } from '../runtime'
 import { registerRuntimeHostHandlers } from './runtime-host-handler-registration'
@@ -133,6 +134,7 @@ export async function registerCoreHandlers(
     registerScanHandlers()
     registerRouteHandlers()
     registerWorkflowHandlers()
+    registerBrowserTaskHandlers()
     registerHandoffHandlers()
     registerAgentMemoryHandlers()
     registerKnowledgeHandlers()
