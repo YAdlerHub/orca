@@ -9200,5 +9200,19 @@
       "copied": "Copied URL",
       "copyUrl": "Copy image URL"
     }
+  },
+  "ring": {
+    "companion": {
+      "unreadable": "Could not read the ring report.",
+      "title": "Ring",
+      "empty": "Copy a ring report onto this phone to see nodes, notes, and handoffs.",
+      "search": "Search notes",
+      "nodes": "Nodes",
+      "notes": "Notes",
+      "noNotes": "No matching notes.",
+      "handoffs": "Handoffs",
+      "approve": "Approve",
+      "reject": "Reject"
+    }
   }
 }

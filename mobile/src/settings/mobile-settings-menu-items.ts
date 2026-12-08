@@ -2,6 +2,7 @@ import {
   Bell,
   Globe,
   Info,
+  Orbit,
   LifeBuoy,
   MessageSquare,
   Mic,
@@ -75,6 +76,12 @@ export function mobileSettingsMenuGroups({
         label: t('settings.menuItems.troubleshooting', 'Troubleshooting'),
         icon: Wrench,
         onPress: () => push('/troubleshoot')
+      },
+      {
+        id: 'ring',
+        label: t('ring.companion.title', 'Ring'),
+        icon: Orbit,
+        onPress: () => push('/ring')
       },
       {
         id: 'about',
