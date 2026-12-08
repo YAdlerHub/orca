@@ -11,6 +11,10 @@ import type {
   DesktopScanResult
 } from '../../../shared/ring/scan-desktop'
 import type {
+  DesktopWorkflowList,
+  DesktopWorkflowResult
+} from '../../../shared/ring/workflow-desktop'
+import type {
   RingAskResult,
   RingStatusHandoff,
   RingStatusReport
@@ -43,5 +47,10 @@ export const ringApi = {
     capabilityId: string
     amount: string
     unit: string
-  }): Promise<DesktopCostEntry> => ipcRenderer.invoke('route:cost', input)
+  }): Promise<DesktopCostEntry> => ipcRenderer.invoke('route:cost', input),
+  workflowList: (): Promise<DesktopWorkflowList> => ipcRenderer.invoke('workflow:list'),
+  workflowRun: (input: { file: string }): Promise<DesktopWorkflowResult> =>
+    ipcRenderer.invoke('workflow:run', input),
+  workflowCancel: (id: string): Promise<DesktopWorkflowResult> =>
+    ipcRenderer.invoke('workflow:cancel', id)
 } satisfies PreloadApi['ring']

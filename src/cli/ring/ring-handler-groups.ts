@@ -25,5 +25,10 @@ export const RING_FEATURE_HANDLER_GROUPS: readonly HandlerGroup[] = [
     name: 'route',
     keys: ['route show', 'route set', 'route choose', 'route cost'],
     load: async () => (await import('./route-commands.js')).ROUTE_HANDLERS
+  },
+  {
+    name: 'workflow',
+    keys: ['workflow list', 'workflow run', 'workflow cancel'],
+    load: async () => (await import('./workflow-commands.js')).WORKFLOW_HANDLERS
   }
 ]

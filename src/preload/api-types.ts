@@ -32,6 +32,7 @@ import type {
   DesktopScanRequest,
   DesktopScanResult
 } from '../shared/ring/scan-desktop'
+import type { DesktopWorkflowList, DesktopWorkflowResult } from '../shared/ring/workflow-desktop'
 import type {
   RingAskResult,
   RingStatusHandoff,
@@ -208,6 +209,9 @@ export type PreloadApi = {
       amount: string
       unit: string
     }) => Promise<DesktopCostEntry>
+    workflowList: () => Promise<DesktopWorkflowList>
+    workflowRun: (input: { file: string }) => Promise<DesktopWorkflowResult>
+    workflowCancel: (id: string) => Promise<DesktopWorkflowResult>
   }
   agentMemory: {
     list: () => Promise<AgentMemoryNote[]>

@@ -6,6 +6,7 @@ import type { RingAskResult, RingStatusReport } from '../../../../shared/ring/ri
 import { HandoffControls } from './HandoffControls'
 import { RingStatusPanel } from './RingStatusPanel'
 import { RoutePanel } from './RoutePanel'
+import { WorkflowPanel } from './WorkflowPanel'
 
 function withAsk(report: RingStatusReport, ask: RingAskResult): RingStatusReport {
   return {
@@ -95,6 +96,7 @@ export default function RingPage(): JSX.Element {
         />
       ) : null}
       <RoutePanel query={query} />
+      <WorkflowPanel />
       <div className="scrollbar-sleek min-h-0 flex-1 overflow-auto">
         {error ? <p className="text-destructive px-4 py-3 text-sm">{error}</p> : null}
         {shown ? (
