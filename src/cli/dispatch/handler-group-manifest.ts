@@ -285,6 +285,11 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     load: async () => (await import('../ring/memory-commands.js')).MEMORY_HANDLERS
   },
   {
+    name: 'knowledge',
+    keys: ['knowledge index', 'knowledge search'],
+    load: async () => (await import('../ring/knowledge-commands.js')).KNOWLEDGE_HANDLERS
+  },
+  {
     name: 'handoff',
     keys: ['handoff list', 'handoff propose', 'handoff approve', 'handoff reject'],
     load: async () => (await import('../ring/handoff-commands.js')).HANDOFF_HANDLERS
