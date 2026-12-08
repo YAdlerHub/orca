@@ -20,7 +20,10 @@ function errorCode(error: unknown): string | undefined {
   return undefined
 }
 
-function textField(value: object, key: string): string {
+function textField(value: unknown, key: string): string {
+  if (typeof value !== 'object' || value === null) {
+    return ''
+  }
   const field = Object.getOwnPropertyDescriptor(value, key)?.value
   return typeof field === 'string' ? field : ''
 }
