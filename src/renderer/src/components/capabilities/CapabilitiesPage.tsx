@@ -43,10 +43,15 @@ export default function CapabilitiesPage(): JSX.Element {
   const [report, setReport] = useState<RingStatusReport | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [query, setQuery] = useState('')
+  const [revision, setRevision] = useState(0)
 
-  const load = (): void => {
+  useEffect(() => {
+    let cancelled = false
     void Promise.resolve(window.api.ring.registry())
       .then((next) => {
+        if (cancelled) {
+          return
+        }
         if (!next || !Array.isArray(next.capabilities)) {
           setError(
             t(
@@ -60,19 +65,19 @@ export default function CapabilitiesPage(): JSX.Element {
         setError(null)
       })
       .catch((cause: unknown) => {
+        if (cancelled) {
+          return
+        }
         setError(
           cause instanceof Error
             ? cause.message
             : t('capabilities.page.unreadable', 'Could not read the capability registry.')
         )
       })
-  }
-
-  useEffect(() => {
-    load()
-    // The registry is read once when the page opens. Refresh reads it again.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    return () => {
+      cancelled = true
+    }
+  }, [revision, t])
 
   const nodes = new Map((report?.nodes ?? []).map((node) => [node.id, node.label]))
   const shown = (report?.capabilities ?? []).filter(
@@ -109,7 +114,7 @@ export default function CapabilitiesPage(): JSX.Element {
         />
         <button
           type="button"
-          onClick={load}
+          onClick={() => setRevision((current) => current + 1)}
           className="bg-primary text-primary-foreground rounded-md px-3 py-1.5 text-sm"
         >
           {t('capabilities.page.refresh', 'Refresh')}
