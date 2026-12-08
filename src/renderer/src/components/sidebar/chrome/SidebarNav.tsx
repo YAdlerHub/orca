@@ -2,6 +2,7 @@ import React from 'react'
 import {
   BookOpen,
   Brain,
+  Library,
   CalendarClock,
   EyeOff,
   Files,
@@ -78,6 +79,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   const openAutomationsPage = useAppStore((s) => s.openAutomationsPage)
   const openRingPage = useAppStore((s) => s.openRingPage)
   const openMemoryPage = useAppStore((s) => s.openMemoryPage)
+  const openIndexingPage = useAppStore((s) => s.openIndexingPage)
   const openMobilePage = useAppStore((s) => s.openMobilePage)
   const openArtifactsPage = useAppStore((s) => s.openArtifactsPage)
   const openSkillsPage = useAppStore((s) => s.openSkillsPage)
@@ -92,6 +94,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   const automationsActive = activeView === 'automations'
   const ringActive = activeView === 'ring'
   const memoryActive = activeView === 'memory'
+  const indexingActive = activeView === 'indexing'
   // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
   const mobileActive = activeView === 'mobile'
@@ -186,6 +189,25 @@ const SidebarNav = React.memo(function SidebarNav() {
             strokeWidth={memoryActive ? 2.25 : 1.75}
           />
           <span className="flex-1">{t('memory.page.title', 'Memory')}</span>
+        </button>
+      )}
+      {isWebClientLocation() ? null : (
+        <button
+          type="button"
+          onClick={openIndexingPage}
+          aria-current={indexingActive ? 'page' : undefined}
+          className={cn(
+            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
+            indexingActive
+              ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
+              : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
+          )}
+        >
+          <Library
+            className={cn('size-4 shrink-0', !indexingActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
+            strokeWidth={indexingActive ? 2.25 : 1.75}
+          />
+          <span className="flex-1">{t('indexing.page.title', 'Indexing')}</span>
         </button>
       )}
       <SetupGuideSidebarEntry />

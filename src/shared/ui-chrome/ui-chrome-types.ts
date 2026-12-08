@@ -141,3 +141,4 @@ export type TopLevelView =
   | 'mobile'
   | 'ring'
   | 'memory'
+  | 'indexing'

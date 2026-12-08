@@ -104,6 +104,7 @@ import { mobileApi } from './api/mobile/mobile-bridge'
 import { agentStatusApi } from './api/agent-status/agent-status-bridge'
 import { speechApi } from './api/speech/speech-bridge'
 import { agentMemoryApi } from './api/agent-memory/agent-memory-bridge'
+import { knowledgeApi } from './api/knowledge/knowledge-bridge'
 import { ringApi } from './api/ring/ring-bridge'
 
 installBrowserFindListener()
@@ -225,7 +226,8 @@ const api = {
   agentStatus: agentStatusApi,
   speech: speechApi,
   ring: ringApi,
-  agentMemory: agentMemoryApi
+  agentMemory: agentMemoryApi,
+  knowledge: knowledgeApi
 } satisfies PreloadApi
 
 exposeLayoutOwner(process.argv)

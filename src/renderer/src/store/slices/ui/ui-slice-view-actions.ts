@@ -175,6 +175,16 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       set((state) => ({
         activeView: state.previousViewBeforeMemory
       })),
+    openIndexingPage: () =>
+      set((state) => ({
+        activeView: 'indexing',
+        previousViewBeforeIndexing:
+          state.activeView === 'indexing' ? state.previousViewBeforeIndexing : state.activeView
+      })),
+    closeIndexingPage: () =>
+      set((state) => ({
+        activeView: state.previousViewBeforeIndexing
+      })),
     setNewWorkspaceDraft: (draft) => set({ newWorkspaceDraft: draft }),
     clearNewWorkspaceDraft: () => set({ newWorkspaceDraft: null })
   }

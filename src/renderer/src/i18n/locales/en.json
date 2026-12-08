@@ -33290,6 +33290,19 @@
       "unreadable": "Could not read memory."
     }
   },
+  "indexing": {
+    "page": {
+      "title": "Indexing",
+      "search": "Search indexed text",
+      "empty": "Nothing indexed yet.",
+      "root": "Folder",
+      "index": "Index folder",
+      "indexed": "Indexed {{count}} files.",
+      "close": "Close",
+      "desktopOnly": "Indexing is only available in the desktop app.",
+      "unreadable": "Could not read the index."
+    }
+  },
   "ring": {
     "status": {
       "title": "Ring",
