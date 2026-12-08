@@ -1,4 +1,4 @@
-import { useEffect, useState, type JSX } from 'react'
+import { useEffect, useRef, useState, type JSX } from 'react'
 
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
@@ -24,6 +24,7 @@ export default function MemoryPage(): JSX.Element {
   const [body, setBody] = useState('')
   const [namespace, setNamespace] = useState<(typeof NAMESPACES)[number]>('studies')
   const [revision, setRevision] = useState(0)
+  const saving = useRef(false)
 
   useEffect(() => {
     let cancelled = false
@@ -64,9 +65,10 @@ export default function MemoryPage(): JSX.Element {
   const save = (): void => {
     const nextTitle = title.trim()
     const nextBody = body.trim()
-    if (!nextTitle || !nextBody) {
+    if (saving.current || !nextTitle || !nextBody) {
       return
     }
+    saving.current = true
     void window.api.agentMemory
       .save({ namespace, title: nextTitle, body: nextBody, tags: [] })
       .then(() => {
@@ -80,6 +82,9 @@ export default function MemoryPage(): JSX.Element {
             ? cause.message
             : t('memory.page.unreadable', 'Could not read memory.')
         )
+      })
+      .finally(() => {
+        saving.current = false
       })
   }
 

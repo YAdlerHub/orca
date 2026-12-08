@@ -153,8 +153,19 @@ export async function addMemoryEntry(
   clock: () => string = () => new Date().toISOString()
 ): Promise<MemoryEntry> {
   const saved = withMemory(ringDirectory, (db) => {
-    const taken = new Set(listAgentMemory(db).map((item) => item.id))
-    const next = entry(input, clock(), taken)
+    const current = listAgentMemory(db)
+    if (input.id === undefined) {
+      const title = input.title.trim()
+      const body = input.body.trim()
+      const same = current.find(
+        (item) => item.namespace === input.namespace && item.title === title && item.body === body
+      )
+      if (same) {
+        return same
+      }
+    }
+    const taken = new Set(current.map((item) => item.id))
+    const next = entry({ ...input, body: input.body.trim() }, clock(), taken)
     insertAgentMemory(db, next)
     return next
   })

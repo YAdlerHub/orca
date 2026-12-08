@@ -94,6 +94,19 @@ describe('shared memory', () => {
     expect(indexed.map((hit) => hit.id)).toEqual([note.id])
   })
 
+  it('stores one note when the same title and body are saved twice', async () => {
+    directory = await freshRing()
+    const input = {
+      namespace: 'studies' as const,
+      title: 'Lecture 1',
+      body: 'The halting problem is undecidable for Turing machines.'
+    }
+    const first = await addMemoryEntry(directory, input, clock)
+    const second = await addMemoryEntry(directory, input, clock)
+    expect(second.id).toBe(first.id)
+    expect(await loadMemory(directory)).toHaveLength(1)
+  })
+
   it('keeps a legacy file when its notes were not stored', async () => {
     directory = await freshRing()
     const legacy = join(directory, 'memory.json')
