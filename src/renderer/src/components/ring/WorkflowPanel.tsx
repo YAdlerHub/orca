@@ -3,7 +3,7 @@ import { useEffect, useState, type JSX } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { DesktopWorkflowRun } from '../../../../shared/ring/workflow-desktop'
 
-export function WorkflowPanel(): JSX.Element {
+export function WorkflowPanel({ onChanged }: { onChanged?: () => void }): JSX.Element {
   const t = useTranslate()
   const [file, setFile] = useState('')
   const [runs, setRuns] = useState<DesktopWorkflowRun[]>([])
@@ -56,6 +56,7 @@ export function WorkflowPanel(): JSX.Element {
             void Promise.resolve(window.api.ring.workflowRun({ file })).then((result) => {
               setMessage(result.message)
               setRevision((current) => current + 1)
+              onChanged?.()
             })
           }}
           className="bg-primary text-primary-foreground rounded-md px-3 py-1.5 text-sm"

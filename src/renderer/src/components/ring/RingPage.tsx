@@ -96,7 +96,7 @@ export default function RingPage(): JSX.Element {
         />
       ) : null}
       <RoutePanel query={query} />
-      <WorkflowPanel />
+      <WorkflowPanel onChanged={() => setRevision((current) => current + 1)} />
       <div className="scrollbar-sleek min-h-0 flex-1 overflow-auto">
         {error ? <p className="text-destructive px-4 py-3 text-sm">{error}</p> : null}
         {shown ? (
