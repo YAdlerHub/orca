@@ -27,11 +27,11 @@ if (-not $asset) {
   $asset = Get-SetupAsset $pinned
 }
 
-$url = $asset.browser_download_url
-if (-not $url) {
+if (-not $asset -or -not $asset.browser_download_url) {
   Write-Output 'No Windows setup download URL on the Orca release.'
   exit 1
 }
+$url = $asset.browser_download_url
 
 $dest = Join-Path $env:TEMP $asset.name
 Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
