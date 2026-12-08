@@ -1,7 +1,11 @@
 import { existsSync, readFileSync, unlinkSync } from 'node:fs'
 
-import { insertAgentMemory, listAgentMemory, type StoredMemoryEntry } from './agent-memory-db'
-import type Database from '../../main/sqlite/sync-database'
+import {
+  insertAgentMemory,
+  listAgentMemory,
+  type MemorySql,
+  type StoredMemoryEntry
+} from './agent-memory-db'
 
 function textOrNull(value: unknown): string | null {
   return typeof value === 'string' ? value : null
@@ -42,7 +46,7 @@ function legacyEntry(value: unknown): StoredMemoryEntry | null {
 }
 
 /** Copy legacy ring JSON into the profile database. Leave the file when a row could not be stored. */
-export function importLegacyMemoryFile(db: Database.Database, jsonPath: string): number {
+export function importLegacyMemoryFile(db: MemorySql, jsonPath: string): number {
   if (!existsSync(jsonPath)) {
     return 0
   }

@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
 
 import {
   deleteAgentMemory,
@@ -8,11 +9,11 @@ import {
   openAgentMemoryDatabase,
   replaceAgentMemory,
   searchAgentMemoryFts,
+  type MemorySql,
   type StoredMemoryEntry
 } from './agent-memory-db'
 import { importLegacyMemoryFile } from './agent-memory-import'
 import { getActiveProfileStateLocation } from '../../main/persistence/profile-state/offline-access/profile-state-active-location'
-import Database from '../../main/sqlite/sync-database'
 import { getOrcaProfileStateDatabaseFile } from '../../shared/orca-profiles/profile-state-storage-paths'
 
 export type MemoryNamespace = 'sessions' | 'studies' | 'ops'
@@ -117,17 +118,30 @@ function profileDatabaseFile(ringDirectory: string): string | null {
   }
 }
 
-function withMemory<T>(ringDirectory: string, run: (db: Database.Database) => T): T | null {
-  const databaseFile = profileDatabaseFile(ringDirectory)
-  if (!databaseFile) {
+function withMemory<T>(ringDirectory: string, run: (db: MemorySql) => T): T | null {
+  const db = openProfileMemory(dirname(ringDirectory))
+  if (!db) {
     return null
   }
-  const db = openAgentMemoryDatabase(databaseFile)
   try {
-    importLegacyMemoryFile(db, join(ringDirectory, 'memory.json'))
     return run(db)
   } finally {
     db.close()
+  }
+}
+
+/** The open profile database, or null when this profile has no database yet. */
+export function openProfileMemory(userDataPath: string): MemorySql | null {
+  try {
+    const databaseFile = profileDatabaseFile(join(userDataPath, 'ring'))
+    if (!databaseFile) {
+      return null
+    }
+    const db = openAgentMemoryDatabase(databaseFile)
+    importLegacyMemoryFile(db, join(userDataPath, 'ring', 'memory.json'))
+    return db
+  } catch {
+    return null
   }
 }
 
@@ -138,8 +152,8 @@ export function attachMemoryProfile(userDataPath: string, profileId = 'local'): 
   }
   const databaseFile = getOrcaProfileStateDatabaseFile(profileId, userDataPath)
   mkdirSync(dirname(databaseFile), { recursive: true })
-  const db = new Database(databaseFile)
-  db.pragma('user_version = 3')
+  const db = new DatabaseSync(databaseFile)
+  db.exec('PRAGMA user_version = 3')
   db.close()
   writeFileSync(
     join(userDataPath, 'orca-profile-index.json'),

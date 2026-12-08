@@ -1,4 +1,14 @@
-import Database from '../../main/sqlite/sync-database'
+import { existsSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
+
+export type MemorySql = {
+  exec(sql: string): unknown
+  prepare(sql: string): {
+    run(...params: (string | number | null)[]): unknown
+    all(...params: (string | number | null)[]): unknown
+  }
+  close(): void
+}
 
 export const AGENT_MEMORY_TABLE = 'agent_memory'
 export const AGENT_MEMORY_FTS_TABLE = 'agent_memory_fts'
@@ -51,13 +61,23 @@ type MemoryRow = {
   exit_code: number | null
 }
 
-export function ensureAgentMemoryTables(db: Database.Database): void {
+export function ensureAgentMemoryTables(db: { exec(sql: string): unknown }): void {
   db.exec(TABLES_SQL)
 }
 
-export function openAgentMemoryDatabase(databaseFile: string): Database.Database {
-  const db = new Database(databaseFile, { fileMustExist: true, timeout: 5_000 })
-  const version = Number(db.pragma('user_version', { simple: true }) ?? 0)
+export function openAgentMemoryDatabase(databaseFile: string): MemorySql {
+  if (!existsSync(databaseFile)) {
+    throw new Error('Profile database is not ready for memory')
+  }
+  const db = new DatabaseSync(databaseFile, { timeout: 5_000 })
+  const versionRow = db.prepare('PRAGMA user_version').get()
+  const version =
+    versionRow !== null &&
+    versionRow !== undefined &&
+    typeof versionRow === 'object' &&
+    'user_version' in versionRow
+      ? Number(versionRow.user_version)
+      : 0
   if (version !== 3) {
     db.close()
     throw new Error('Profile database is not ready for memory')
@@ -144,11 +164,11 @@ function entriesOf(rows: MemoryRow[]): StoredMemoryEntry[] {
 
 const SELECT_ROW = `SELECT id, namespace, title, body, tags, created_at, node_id, agent, session_id, exit_code FROM ${AGENT_MEMORY_TABLE}`
 
-export function listAgentMemory(db: Database.Database): StoredMemoryEntry[] {
+export function listAgentMemory(db: MemorySql): StoredMemoryEntry[] {
   return entriesOf(rowsOf(db.prepare(`${SELECT_ROW} ORDER BY created_at, id`).all()))
 }
 
-export function insertAgentMemory(db: Database.Database, entry: StoredMemoryEntry): void {
+export function insertAgentMemory(db: MemorySql, entry: StoredMemoryEntry): void {
   const tags = JSON.stringify(entry.tags)
   db.exec('BEGIN')
   try {
@@ -178,7 +198,7 @@ export function insertAgentMemory(db: Database.Database, entry: StoredMemoryEntr
   }
 }
 
-export function replaceAgentMemory(db: Database.Database, entry: StoredMemoryEntry): void {
+export function replaceAgentMemory(db: MemorySql, entry: StoredMemoryEntry): void {
   const tags = JSON.stringify(entry.tags)
   db.exec('BEGIN')
   try {
@@ -208,7 +228,7 @@ export function replaceAgentMemory(db: Database.Database, entry: StoredMemoryEnt
   }
 }
 
-export function deleteAgentMemory(db: Database.Database, id: string): void {
+export function deleteAgentMemory(db: MemorySql, id: string): void {
   db.exec('BEGIN')
   try {
     db.prepare(`DELETE FROM ${AGENT_MEMORY_FTS_TABLE} WHERE id = ?`).run(id)
@@ -221,7 +241,7 @@ export function deleteAgentMemory(db: Database.Database, id: string): void {
 }
 
 export function searchAgentMemoryFts(
-  db: Database.Database,
+  db: MemorySql,
   match: string,
   namespace?: string
 ): StoredMemoryEntry[] {

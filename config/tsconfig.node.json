@@ -43,6 +43,8 @@
     "../src/cli/ring/capability-registry.ts",
     "../src/cli/ring/handoff-store.ts",
     "../src/cli/ring/memory-store.ts",
+    "../src/cli/ring/agent-memory-db.ts",
+    "../src/cli/ring/agent-memory-import.ts",
     "../src/cli/ring/ring-node-store.ts",
     "../src/cli/ring/ring-status.ts",
     "../src/renderer/src/store/slices/worktrees/create/worktree-create-payload.ts",

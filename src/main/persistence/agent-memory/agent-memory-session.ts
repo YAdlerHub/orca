@@ -1,29 +1,6 @@
-import { join } from 'node:path'
-
-import { briefMemory } from '../../../cli/ring/memory-store'
+import { briefMemory, openProfileMemory } from '../../../cli/ring/memory-store'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
-import { getActiveProfileStateLocation } from '../profile-state/offline-access/profile-state-active-location'
-import { importLegacyMemoryFile } from '../../../cli/ring/agent-memory-import'
-import {
-  insertAgentMemory,
-  listAgentMemory,
-  openAgentMemoryDatabase
-} from '../../../cli/ring/agent-memory-db'
-import type Database from '../../sqlite/sync-database'
-
-function openProfileMemory(userDataPath: string): Database.Database | null {
-  try {
-    const location = getActiveProfileStateLocation(userDataPath)
-    if (!location) {
-      return null
-    }
-    const db = openAgentMemoryDatabase(location.databaseFile)
-    importLegacyMemoryFile(db, join(userDataPath, 'ring', 'memory.json'))
-    return db
-  } catch {
-    return null
-  }
-}
+import { insertAgentMemory, listAgentMemory } from '../../../cli/ring/agent-memory-db'
 
 /** Notes that match this task, prepended once so a replay does not stack them. */
 export function briefAgentLaunchPrompt(text: string): string {
