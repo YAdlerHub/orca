@@ -1,4 +1,5 @@
 import { withProfileStateWriteTransaction } from './profile-state-write-transaction'
+import { ensureAgentMemoryTables } from '../../../../cli/ring/agent-memory-db'
 import { ensureProfileStateDocumentPartsTables } from '../document-parts/profile-state-document-parts'
 import { hasProfileStateAuthorityMarker } from './profile-state-authority-marker'
 import Database from '../../../sqlite/sync-database'
@@ -102,6 +103,7 @@ export function openProfileStateDatabase(
     configureProfileStatePragmas(probe)
     // Additive tables and indexes older v3 builds ignore (no schema bump); after busy_timeout is set.
     ensureProfileStateDocumentPartsTables(probe)
+    ensureAgentMemoryTables(probe)
     hardenSqliteDatabaseFiles(dbPath)
     transferred = true
     return { db: probe, readOnly: false, profileId }

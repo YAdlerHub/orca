@@ -32,6 +32,7 @@ import {
 } from '../../../../../shared/rpc-contract/agent-launch/agent-launch-params'
 import { agentLaunchSurfaceFactory } from './agent-launch-surfaces'
 import { prepareAgentHandoffCard } from './agent-launch-handoff-card'
+import { briefAgentLaunchPrompt } from '../../../../persistence/agent-memory/agent-memory-session'
 import {
   agentLaunchFailureCode,
   launchFailureWithoutEffectsCode
@@ -97,6 +98,7 @@ function runLegacyAgentLaunch(
   params: AgentLaunchParams,
   context: HostLaunchContext
 ): Promise<AgentLaunchResult> {
+  params = withMemoryBrief(params)
   // No early tab, as before: only a replay-safe launch shows its tab before its agent exists.
   const execute = async () =>
     runAgentLaunch(
@@ -209,10 +211,23 @@ async function executeAdmittedAgentLaunch(
   return handedOff(result)
 }
 
+function withMemoryBrief<T extends AgentLaunchParams>(params: T): T {
+  const prompt = params.prompt
+  if (!prompt || prompt.delivery !== 'submit' || !prompt.text.trim()) {
+    return params
+  }
+  const text = briefAgentLaunchPrompt(prompt.text)
+  if (text === prompt.text) {
+    return params
+  }
+  return { ...params, prompt: { ...prompt, text } }
+}
+
 function runReplaySafeAgentLaunch(
   params: AgentLaunchParams & { operationId: string },
   context: HostLaunchContext
 ): Promise<AgentLaunchResult> {
+  params = withMemoryBrief(params)
   const callerKey = agentLaunchOperationCallerKey(context)
   const key = agentSessionOperationKey(callerKey, params.operationId)
   const fingerprint = computeAgentLaunchFingerprint(params)

@@ -51,6 +51,8 @@ case "$entrypoint_kind" in
   *) echo "unsupported entrypoint: $entrypoint_kind" >&2; exit 64 ;;
 esac
 
+# The redirect is applied in the child; touch first so the readiness poll never races an absent log.
+touch "$stdout_log" "$stderr_log"
 setsid env -u DISPLAY "${entrypoint[@]}" serve --port 0 --pairing-address 127.0.0.1 --json \
   >"$stdout_log" 2>"$stderr_log" &
 app_pid=$!

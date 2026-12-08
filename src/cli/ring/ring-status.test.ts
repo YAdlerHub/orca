@@ -7,12 +7,13 @@ import { afterEach, describe, expect, it } from 'vitest'
 import type { CapabilityProbe } from './capability-probe'
 import { declareCapability } from './capability-registry'
 import { saveHandoffs } from './handoff-store'
-import { addMemoryEntry } from './memory-store'
+import { addMemoryEntry, attachMemoryProfile } from './memory-store'
 import { addRingNode } from './ring-node-store'
 import { filterRingStatus } from '../../shared/ring/ring-status-report'
 import { askRing, collectRingStatus } from './ring-status'
 
 const clock = (): string => '2026-12-07T17:00:00.000Z'
+let root: string | undefined
 let directory: string | undefined
 
 const probe: CapabilityProbe = {
@@ -22,15 +23,18 @@ const probe: CapabilityProbe = {
 }
 
 afterEach(async () => {
-  if (directory) {
-    await rm(directory, { recursive: true, force: true })
+  if (root) {
+    await rm(root, { recursive: true, force: true })
+    root = undefined
     directory = undefined
   }
 })
 
 describe('ring status', () => {
   it('reports the stored node, capability, course note, session note, and handoff', async () => {
-    directory = await mkdtemp(join(tmpdir(), 'orca-ring-status-'))
+    root = await mkdtemp(join(tmpdir(), 'orca-ring-status-'))
+    attachMemoryProfile(root)
+    directory = join(root, 'ring')
     await addRingNode(directory, { label: 'This computer', kind: 'local', os: 'linux' }, clock)
     await declareCapability(
       directory,

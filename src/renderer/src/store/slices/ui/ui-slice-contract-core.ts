@@ -144,6 +144,7 @@ export type UiViewHistory =
   | 'artifacts'
   | 'mobile'
   | 'ring'
+  | 'memory'
 
 export type DiffNotesSendMenuOpenRequest = {
   worktreeId: string
@@ -194,6 +195,7 @@ export type UISliceCore = {
   previousViewBeforePlugins: Exclude<UiViewHistory, 'plugins'>
   previousViewBeforeArtifacts: Exclude<UiViewHistory, 'artifacts'>
   previousViewBeforeRing: Exclude<UiViewHistory, 'ring'>
+  previousViewBeforeMemory: Exclude<UiViewHistory, 'memory'>
   setActiveView: (view: UISliceCore['activeView']) => void
   taskPageData: TaskPageData
   taskResumeState: TaskResumeState | undefined
@@ -253,6 +255,8 @@ export type UISliceCore = {
   closeMobilePage: () => void
   openRingPage: () => void
   closeRingPage: () => void
+  openMemoryPage: () => void
+  closeMemoryPage: () => void
   openPluginsPage: () => void
   closePluginsPage: () => void
   setNewWorkspaceDraft: (draft: NonNullable<UISliceCore['newWorkspaceDraft']>) => void
