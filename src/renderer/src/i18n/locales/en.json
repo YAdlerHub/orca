@@ -33325,6 +33325,26 @@
       }
     }
   },
+  "workplace": {
+    "page": {
+      "chat": "Chat",
+      "canvas": "Canvas",
+      "connections": "Connections",
+      "close": "Close",
+      "task": "Task",
+      "preview": "Preview brief",
+      "briefEmpty": "No matching notes or indexed text.",
+      "briefLabel": "Agents receive this brief when they start.",
+      "openChat": "Open chat",
+      "canvasSearch": "Search the canvas",
+      "canvasEmpty": "Nothing indexed yet.",
+      "mcp": "MCP servers",
+      "mcpEmpty": "No MCP servers on this computer.",
+      "integrations": "Integrations and subscriptions",
+      "integrationsEmpty": "None declared.",
+      "unreadable": "Could not read this surface."
+    }
+  },
   "ring": {
     "status": {
       "title": "Ring",

@@ -20,6 +20,7 @@ type PageCloseActions = Pick<
   | 'closeMemoryPage'
   | 'closeIndexingPage'
   | 'closeCapabilitiesPage'
+  | 'closeWorkplacePage'
 >
 
 /** The store API the rail navigates through (the real `useAppStore`, or a fake in tests). */
@@ -41,7 +42,8 @@ const CLOSE_PAGE: Record<Exclude<UISlice['activeView'], 'terminal'>, keyof PageC
   ring: 'closeRingPage',
   memory: 'closeMemoryPage',
   indexing: 'closeIndexingPage',
-  capabilities: 'closeCapabilitiesPage'
+  capabilities: 'closeCapabilitiesPage',
+  workplace: 'closeWorkplacePage'
 }
 
 /** Nearest earlier entry that is a live workspace (folder workspaces included), never a page view. */

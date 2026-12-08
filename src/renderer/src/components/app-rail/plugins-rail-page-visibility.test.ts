@@ -25,4 +25,6 @@ it('never restores a paired web client onto a desktop-only page', () => {
   expect(sanitizeHydratedActiveView('indexing', false)).toBe('indexing')
   expect(sanitizeHydratedActiveView('capabilities', true)).toBe('terminal')
   expect(sanitizeHydratedActiveView('capabilities', false)).toBe('capabilities')
+  expect(sanitizeHydratedActiveView('workplace', true)).toBe('terminal')
+  expect(sanitizeHydratedActiveView('workplace', false)).toBe('workplace')
 })

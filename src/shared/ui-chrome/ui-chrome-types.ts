@@ -143,3 +143,4 @@ export type TopLevelView =
   | 'memory'
   | 'indexing'
   | 'capabilities'
+  | 'workplace'
