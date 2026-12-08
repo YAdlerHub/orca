@@ -82,7 +82,6 @@ export function parseWorkflow(source: string): WorkflowDocument {
   let parsed: unknown
   try {
     const document = parseDocument(source, {
-      maxAliasCount: 0,
       uniqueKeys: true,
       merge: false,
       version: '1.2',
@@ -98,7 +97,7 @@ export function parseWorkflow(source: string): WorkflowDocument {
         }
       }
     })
-    parsed = document.toJS()
+    parsed = document.toJS({ maxAliasCount: 0 })
   } catch (error) {
     if (error instanceof WorkflowError) {
       throw error
