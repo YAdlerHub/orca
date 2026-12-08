@@ -1,10 +1,11 @@
-import { useState, type JSX } from 'react'
+import { useEffect, useState, type JSX } from 'react'
 
 import { useTranslate } from '@/i18n/use-translate'
 import type {
   RingStatusCapability,
   RingStatusHandoff
 } from '../../../../shared/ring/ring-status-report'
+import { clearQueuedHandoffCapability, peekQueuedHandoffCapability } from './handoff-target'
 
 export function HandoffControls(props: {
   capabilities: readonly RingStatusCapability[]
@@ -15,7 +16,12 @@ export function HandoffControls(props: {
   const agents = props.capabilities.filter(
     (capability) => capability.kind === 'agent' && capability.available
   )
-  const [capabilityId, setCapabilityId] = useState(agents[0]?.id ?? '')
+  const [capabilityId, setCapabilityId] = useState(
+    () => peekQueuedHandoffCapability() ?? agents[0]?.id ?? ''
+  )
+  useEffect(() => {
+    clearQueuedHandoffCapability()
+  }, [])
   const [task, setTask] = useState('')
   const [error, setError] = useState<string | null>(null)
   const selected = agents.some((agent) => agent.id === capabilityId)

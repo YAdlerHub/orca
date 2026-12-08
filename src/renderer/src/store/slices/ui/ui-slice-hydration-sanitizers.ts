@@ -143,7 +143,11 @@ export function sanitizeHydratedActiveView(
   }
   // Why: a paired web client reads the desktop's last view, but plugins and the ring page run only in the desktop app.
   if (
-    (value === 'plugins' || value === 'ring' || value === 'memory' || value === 'indexing') &&
+    (value === 'plugins' ||
+      value === 'ring' ||
+      value === 'memory' ||
+      value === 'indexing' ||
+      value === 'capabilities') &&
     webClient
   ) {
     return 'terminal'

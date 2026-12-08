@@ -33303,6 +33303,28 @@
       "unreadable": "Could not read the index."
     }
   },
+  "capabilities": {
+    "page": {
+      "title": "Capabilities",
+      "search": "Search tools and agents",
+      "empty": "Nothing in the registry matches.",
+      "close": "Close",
+      "refresh": "Refresh",
+      "handoff": "Hand off",
+      "available": "available",
+      "unavailable": "unavailable",
+      "desktopOnly": "Capabilities are only available in the desktop app.",
+      "unreadable": "Could not read the capability registry.",
+      "kind": {
+        "agent": "CLI",
+        "tool": "Tool",
+        "script": "Script",
+        "integration": "Integration",
+        "subscription": "Subscription",
+        "skill": "Skill"
+      }
+    }
+  },
   "ring": {
     "status": {
       "title": "Ring",

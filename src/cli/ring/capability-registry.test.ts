@@ -5,7 +5,12 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { queryCapabilities, type CapabilityProbe } from './capability-probe'
-import { declareCapability, loadCapabilities, refreshCapabilities } from './capability-registry'
+import {
+  declareCapability,
+  ensureLocalNode,
+  loadCapabilities,
+  refreshCapabilities
+} from './capability-registry'
 import { addRingNode, RingNodeStoreError } from './ring-node-store'
 
 let directory: string | undefined
@@ -86,6 +91,22 @@ describe('capability registry', () => {
       expect(matches.map((entry) => entry.id)).toContain('tool:git')
       expect(matches.map((entry) => entry.id)).not.toContain('script:nightly')
       expect(queryCapabilities(stored, '')).toEqual([])
+    } finally {
+      await rm(bin, { recursive: true, force: true })
+    }
+  })
+
+  it('adds this computer once, then lists the tools on PATH', async () => {
+    const root = await freshDirectory()
+    const bin = await mkdtemp(join(tmpdir(), 'orca-capabilities-bin-'))
+    try {
+      await writeFile(join(bin, 'git'), '')
+      await ensureLocalNode(root, 'linux')
+      await ensureLocalNode(root, 'linux')
+      const git = (await refreshCapabilities(root, probe(bin))).find(
+        (entry) => entry.id === 'tool:git'
+      )
+      expect(git).toMatchObject({ available: true, nodeId: 'this-computer', kind: 'tool' })
     } finally {
       await rm(bin, { recursive: true, force: true })
     }

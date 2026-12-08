@@ -46,6 +46,7 @@ const PluginsPage = lazy(() => import('../components/plugins/PluginsPage'))
 const RingPage = lazy(() => import('../components/ring/RingPage'))
 const MemoryPage = lazy(() => import('../components/memory/MemoryPage'))
 const IndexingPage = lazy(() => import('../components/indexing/IndexingPage'))
+const CapabilitiesPage = lazy(() => import('../components/capabilities/CapabilitiesPage'))
 const HandToBotFlow = lazy(() =>
   import('../components/bots/hand-to-bot/HandToBotFlow').then((module) => ({
     default: module.HandToBotFlow
@@ -158,6 +159,7 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'ring' ? <RingPage /> : null}
       {activeView === 'memory' ? <MemoryPage /> : null}
       {activeView === 'indexing' ? <IndexingPage /> : null}
+      {activeView === 'capabilities' ? <CapabilitiesPage /> : null}
       <BotShareReceiveMount />
       <BotTemplatesMount />
       <HandToBotMount />
