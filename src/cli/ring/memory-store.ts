@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { DatabaseSync } from 'node:sqlite'
 
 import {
+  createEmptyProfileDatabase,
   deleteAgentMemory,
   insertAgentMemory,
   listAgentMemory,
@@ -152,9 +152,7 @@ export function attachMemoryProfile(userDataPath: string, profileId = 'local'): 
   }
   const databaseFile = getOrcaProfileStateDatabaseFile(profileId, userDataPath)
   mkdirSync(dirname(databaseFile), { recursive: true })
-  const db = new DatabaseSync(databaseFile)
-  db.exec('PRAGMA user_version = 3')
-  db.close()
+  createEmptyProfileDatabase(databaseFile)
   writeFileSync(
     join(userDataPath, 'orca-profile-index.json'),
     JSON.stringify({ activeProfileId: profileId, profiles: [{ id: profileId }] })

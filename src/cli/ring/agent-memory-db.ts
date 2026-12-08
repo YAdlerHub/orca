@@ -1,13 +1,35 @@
 import { existsSync } from 'node:fs'
-import { DatabaseSync } from 'node:sqlite'
 
 export type MemorySql = {
   exec(sql: string): unknown
   prepare(sql: string): {
     run(...params: (string | number | null)[]): unknown
     all(...params: (string | number | null)[]): unknown
+    get(): unknown
   }
   close(): void
+}
+
+function hasDatabaseSync(
+  value: unknown
+): value is { DatabaseSync: new (path: string, options?: { timeout?: number }) => MemorySql } {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'DatabaseSync' in value &&
+    typeof value.DatabaseSync === 'function'
+  )
+}
+
+function openNodeSqlite(path: string, options?: { timeout?: number }): MemorySql {
+  const sqlite: unknown =
+    'getBuiltinModule' in process && typeof process.getBuiltinModule === 'function'
+      ? process.getBuiltinModule('node:sqlite')
+      : null
+  if (!hasDatabaseSync(sqlite)) {
+    throw new Error('node:sqlite is unavailable in this Node.js runtime')
+  }
+  return options ? new sqlite.DatabaseSync(path, options) : new sqlite.DatabaseSync(path)
 }
 
 export const AGENT_MEMORY_TABLE = 'agent_memory'
@@ -61,6 +83,12 @@ type MemoryRow = {
   exit_code: number | null
 }
 
+export function createEmptyProfileDatabase(databaseFile: string): void {
+  const db = openNodeSqlite(databaseFile)
+  db.exec('PRAGMA user_version = 3')
+  db.close()
+}
+
 export function ensureAgentMemoryTables(db: { exec(sql: string): unknown }): void {
   db.exec(TABLES_SQL)
 }
@@ -69,7 +97,7 @@ export function openAgentMemoryDatabase(databaseFile: string): MemorySql {
   if (!existsSync(databaseFile)) {
     throw new Error('Profile database is not ready for memory')
   }
-  const db = new DatabaseSync(databaseFile, { timeout: 5_000 })
+  const db = openNodeSqlite(databaseFile, { timeout: 5_000 })
   const versionRow = db.prepare('PRAGMA user_version').get()
   const version =
     versionRow !== null &&
