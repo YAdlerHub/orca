@@ -1,4 +1,4 @@
-import { parse } from 'yaml'
+import { parseDocument, visit } from 'yaml'
 
 export class WorkflowError extends Error {
   readonly code = 'invalid_argument' as const
@@ -64,11 +64,45 @@ function parseStep(value: unknown): WorkflowStep {
   throw new WorkflowError('A workflow step is one memory write or one handoff.')
 }
 
+function nodeField(value: unknown, key: string): unknown {
+  if (typeof value !== 'object' || value === null) {
+    return undefined
+  }
+  return Object.getOwnPropertyDescriptor(value, key)?.value
+}
+
+function hasMergeKey(pair: unknown): boolean {
+  const key = nodeField(pair, 'key')
+  const tag = nodeField(key, 'tag')
+  const value = nodeField(key, 'value')
+  return value === '<<' || (typeof tag === 'string' && tag.endsWith(':merge'))
+}
+
 export function parseWorkflow(source: string): WorkflowDocument {
   let parsed: unknown
   try {
-    parsed = parse(source, { maxAliasCount: 0, uniqueKeys: true })
-  } catch {
+    const document = parseDocument(source, {
+      maxAliasCount: 0,
+      uniqueKeys: true,
+      merge: false,
+      version: '1.2',
+      schema: 'core'
+    })
+    if (document.errors.length > 0) {
+      throw new WorkflowError('Workflow file is not readable YAML.')
+    }
+    visit(document, {
+      Pair(_key, pair) {
+        if (hasMergeKey(pair)) {
+          throw new WorkflowError('A workflow file cannot use a merge key.')
+        }
+      }
+    })
+    parsed = document.toJS()
+  } catch (error) {
+    if (error instanceof WorkflowError) {
+      throw error
+    }
     throw new WorkflowError('Workflow file is not readable YAML.')
   }
   const name = requiredText(parsed, 'name', 80)

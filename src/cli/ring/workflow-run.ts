@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto'
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises'
 import { isAbsolute, join, resolve } from 'node:path'
 
@@ -119,9 +120,27 @@ export async function loadWorkflowRuns(directory: string): Promise<WorkflowRun[]
   }
 }
 
+let pendingWrite: Promise<void> = Promise.resolve()
+
+function exclusive<T>(run: () => Promise<T>): Promise<T> {
+  const result = pendingWrite.then(run, run)
+  pendingWrite = result.then(
+    () => undefined,
+    () => undefined
+  )
+  return result
+}
+
+function isStopped(run: WorkflowRun): boolean {
+  return run.state === 'cancelled' || run.state === 'failed'
+}
+
 async function saveWorkflowRuns(directory: string, runs: readonly WorkflowRun[]): Promise<void> {
   await mkdir(directory, { recursive: true })
-  const temporary = join(directory, `.workflow-runs.${process.pid}.json`)
+  const temporary = join(
+    directory,
+    `.workflow-runs.${process.pid}.${randomBytes(4).toString('hex')}.json`
+  )
   await writeFile(
     temporary,
     `${JSON.stringify({ version: WORKFLOW_RUN_VERSION, runs }, null, 2)}\n`
@@ -129,20 +148,43 @@ async function saveWorkflowRuns(directory: string, runs: readonly WorkflowRun[])
   await rename(temporary, storePath(directory))
 }
 
+export async function commitWorkflowRun(
+  directory: string,
+  next: WorkflowRun
+): Promise<WorkflowRun> {
+  return exclusive(async () => {
+    const runs = await loadWorkflowRuns(directory)
+    const index = runs.findIndex((item) => item.id === next.id)
+    const current = runs[index]
+    if (current && isStopped(current)) {
+      return current
+    }
+    if (current) {
+      runs[index] = next
+    } else {
+      runs.push(next)
+    }
+    await saveWorkflowRuns(directory, runs)
+    return next
+  })
+}
+
 export async function cancelWorkflow(directory: string, id: string): Promise<WorkflowRun> {
-  const runs = await loadWorkflowRuns(directory)
-  const index = runs.findIndex((run) => run.id === id)
-  const current = runs[index]
-  if (!current) {
-    throw new WorkflowError('No workflow run with that id.')
-  }
-  if (current.state !== 'pending' && current.state !== 'running') {
-    throw new WorkflowError('Only a pending or running workflow can be cancelled.')
-  }
-  const next = { ...current, state: 'cancelled' as const }
-  runs[index] = next
-  await saveWorkflowRuns(directory, runs)
-  return next
+  return exclusive(async () => {
+    const runs = await loadWorkflowRuns(directory)
+    const index = runs.findIndex((run) => run.id === id)
+    const current = runs[index]
+    if (!current) {
+      throw new WorkflowError('No workflow run with that id.')
+    }
+    if (current.state !== 'pending' && current.state !== 'running') {
+      throw new WorkflowError('Only a pending or running workflow can be cancelled.')
+    }
+    const next = { ...current, state: 'cancelled' as const }
+    runs[index] = next
+    await saveWorkflowRuns(directory, runs)
+    return next
+  })
 }
 
 export async function executeWorkflow(
@@ -151,42 +193,33 @@ export async function executeWorkflow(
   actions: WorkflowActions
 ): Promise<WorkflowRun> {
   const existing = await loadWorkflowRuns(directory)
-  const run: WorkflowRun = {
+  let run: WorkflowRun = {
     id: `wf-${existing.length + 1}`,
     name: document.name,
     state: 'pending',
     step: 0,
     error: null
   }
-  const runs = [...existing, run]
-  await saveWorkflowRuns(directory, runs)
-  run.state = 'running'
-  runs[runs.length - 1] = { ...run }
-  await saveWorkflowRuns(directory, runs)
+  run = await commitWorkflowRun(directory, run)
+  run = await commitWorkflowRun(directory, { ...run, state: 'running' })
   for (const step of document.steps) {
     const latest = (await loadWorkflowRuns(directory)).find((item) => item.id === run.id)
-    if (latest?.state === 'cancelled') {
+    if (latest && isStopped(latest)) {
       return latest
     }
     try {
       await (step.kind === 'memory' ? actions.writeMemory(step) : actions.proposeHandoff(step))
     } catch (error) {
-      run.state = 'failed'
-      run.error = error instanceof Error ? error.message : 'Workflow step failed.'
-      runs[runs.length - 1] = { ...run }
-      await saveWorkflowRuns(directory, runs)
-      return { ...run }
+      return commitWorkflowRun(directory, {
+        ...run,
+        state: 'failed',
+        error: error instanceof Error ? error.message : 'Workflow step failed.'
+      })
     }
-    const after = (await loadWorkflowRuns(directory)).find((item) => item.id === run.id)
-    if (after?.state === 'cancelled') {
-      return after
+    run = await commitWorkflowRun(directory, { ...run, step: run.step + 1 })
+    if (isStopped(run)) {
+      return run
     }
-    run.step += 1
-    runs[runs.length - 1] = { ...run }
-    await saveWorkflowRuns(directory, runs)
   }
-  run.state = 'succeeded'
-  runs[runs.length - 1] = { ...run }
-  await saveWorkflowRuns(directory, runs)
-  return { ...run }
+  return commitWorkflowRun(directory, { ...run, state: 'succeeded' })
 }

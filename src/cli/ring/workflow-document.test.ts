@@ -5,7 +5,12 @@ import { join } from 'node:path'
 import { expect, it } from 'vitest'
 
 import { parseWorkflow, WorkflowError } from './workflow-document'
-import { cancelWorkflow, executeWorkflow, loadWorkflowRuns } from './workflow-run'
+import {
+  cancelWorkflow,
+  commitWorkflowRun,
+  executeWorkflow,
+  loadWorkflowRuns
+} from './workflow-run'
 
 const source = `name: Lecture notes
 steps:
@@ -23,6 +28,16 @@ it('runs memory writes and handoff proposals, and stops when the run is cancelle
   expect(document.steps.map((step) => step.kind)).toEqual(['memory', 'handoff'])
   expect(() => parseWorkflow('name: Bad\nsteps:\n  - shell: rm -rf /\n')).toThrow(WorkflowError)
   expect(() => parseWorkflow('name: Loop\nanchor: &a [*a]\nsteps: []\n')).toThrow(WorkflowError)
+  expect(() =>
+    parseWorkflow(
+      '%YAML 1.1\n---\nname: Merge\nsteps:\n  - memory:\n      <<: {namespace: ops, title: Hello, body: note}\n'
+    )
+  ).toThrow(WorkflowError)
+  expect(() =>
+    parseWorkflow(
+      'name: Merge\nsteps:\n  - memory:\n      !!merge <<: {namespace: ops, title: Hello, body: note}\n'
+    )
+  ).toThrow(WorkflowError)
 
   const directory = await mkdtemp(join(tmpdir(), 'orca-workflow-'))
   const calls: string[] = []
@@ -78,4 +93,18 @@ it('runs memory writes and handoff proposals, and stops when the run is cancelle
   expect(failed.error).toBe('disk full')
   expect(failed.step).toBe(0)
   expect(calls).not.toContain('after-failure')
+
+  const kept = await commitWorkflowRun(directory, {
+    id: 'wf-kept',
+    name: 'Kept',
+    state: 'running',
+    step: 0,
+    error: null
+  })
+  await cancelWorkflow(directory, kept.id)
+  const replaced = await commitWorkflowRun(directory, { ...kept, state: 'succeeded', step: 2 })
+  expect(replaced.state).toBe('cancelled')
+  expect((await loadWorkflowRuns(directory)).find((item) => item.id === kept.id)?.state).toBe(
+    'cancelled'
+  )
 })
