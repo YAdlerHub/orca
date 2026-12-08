@@ -2,7 +2,8 @@ import { runProcess } from '@orca/process-host'
 
 import { loadCapabilities } from './capability-registry'
 import { loadHandoffs, saveHandoffs, type HandoffPacket } from './handoff-store'
-import { briefMemory, loadMemory, MemoryStoreError } from './memory-store'
+import { searchKnowledge } from './knowledge-store'
+import { addMemoryEntry, briefMemory, loadMemory, MemoryStoreError } from './memory-store'
 
 function fail(code: MemoryStoreError['code'], message: string): never {
   throw new MemoryStoreError(code, message)
@@ -30,7 +31,10 @@ export async function approveHandoff(directory: string, id: string): Promise<Han
   const cited = packet.memoryIds
     .map((memoryId) => notes.find((entry) => entry.id === memoryId)?.body ?? '')
     .filter((body) => body.length > 0)
-  const brief = [briefMemory(notes, packet.task), ...cited]
+  const indexed = searchKnowledge(directory, packet.task, 'any')
+    .map((hit) => `${hit.path}\n${hit.snippet}`)
+    .join('\n')
+  const brief = [briefMemory(notes, packet.task), indexed, ...cited]
     .filter((part) => part.length > 0)
     .join('\n')
   let exitCode: number | null = null
@@ -50,5 +54,20 @@ export async function approveHandoff(directory: string, id: string): Promise<Han
   }
   packet.exitCode = exitCode
   await saveHandoffs(directory, packets)
+  try {
+    await addMemoryEntry(directory, {
+      id: `handoff-${packet.id}`,
+      namespace: 'sessions',
+      title: packet.task,
+      body: `${packet.task}\n${packet.capabilityId}\nexit ${packet.exitCode ?? 'none'}`,
+      tags: ['handoff'],
+      sessionId: packet.id,
+      exitCode: packet.exitCode
+    })
+  } catch (error) {
+    if (!(error instanceof MemoryStoreError)) {
+      throw error
+    }
+  }
   return packet
 }

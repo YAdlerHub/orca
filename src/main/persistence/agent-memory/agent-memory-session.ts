@@ -1,3 +1,6 @@
+import { join } from 'node:path'
+
+import { searchKnowledge } from '../../../cli/ring/knowledge-store'
 import { briefMemory, openProfileMemory } from '../../../cli/ring/memory-store'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import { insertAgentMemory, listAgentMemory } from '../../../cli/ring/agent-memory-db'
@@ -5,19 +8,22 @@ import { insertAgentMemory, listAgentMemory } from '../../../cli/ring/agent-memo
 /** Notes that match this task, prepended once so a replay does not stack them. */
 export function briefAgentLaunchPrompt(text: string): string {
   try {
-    const db = openProfileMemory(getAppEnvironment().getPath('userData'))
-    if (!db) {
+    const userData = getAppEnvironment().getPath('userData')
+    const db = openProfileMemory(userData)
+    let memoryBrief = ''
+    try {
+      memoryBrief = db ? briefMemory(listAgentMemory(db), text) : ''
+    } finally {
+      db?.close()
+    }
+    const indexBrief = searchKnowledge(join(userData, 'ring'), text, 'any')
+      .map((hit) => `${hit.path}\n${hit.snippet}`)
+      .join('\n')
+    const brief = [memoryBrief, indexBrief].filter((part) => part.length > 0).join('\n')
+    if (!brief || text.startsWith(brief)) {
       return text
     }
-    try {
-      const brief = briefMemory(listAgentMemory(db), text)
-      if (!brief || text.startsWith(brief)) {
-        return text
-      }
-      return `${brief}\n\n${text}`
-    } finally {
-      db.close()
-    }
+    return `${brief}\n\n${text}`
   } catch {
     return text
   }

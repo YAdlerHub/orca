@@ -3,6 +3,7 @@ import { useEffect, useState, type JSX } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import type { RingAskResult, RingStatusReport } from '../../../../shared/ring/ring-status-report'
+import { HandoffControls } from './HandoffControls'
 import { RingStatusPanel } from './RingStatusPanel'
 
 function withAsk(report: RingStatusReport, ask: RingAskResult): RingStatusReport {
@@ -21,6 +22,7 @@ export default function RingPage(): JSX.Element {
   const [error, setError] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [ask, setAsk] = useState<RingAskResult | null>(null)
+  const [revision, setRevision] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -43,7 +45,7 @@ export default function RingPage(): JSX.Element {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [revision])
 
   useEffect(() => {
     const text = query.trim()
@@ -84,6 +86,13 @@ export default function RingPage(): JSX.Element {
           {t('ring.status.close', 'Close')}
         </button>
       </div>
+      {report ? (
+        <HandoffControls
+          capabilities={report.capabilities}
+          handoffs={report.handoffs}
+          onChanged={() => setRevision((current) => current + 1)}
+        />
+      ) : null}
       <div className="scrollbar-sleek min-h-0 flex-1 overflow-auto">
         {error ? <p className="text-destructive px-4 py-3 text-sm">{error}</p> : null}
         {shown ? (

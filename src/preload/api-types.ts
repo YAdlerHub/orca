@@ -22,7 +22,11 @@ import type {
 } from './api/agent-usage/agent-usage-api'
 import type { AgentMemoryNote, AgentMemorySave } from '../shared/ring/agent-memory-note'
 import type { KnowledgeHit } from '../shared/ring/knowledge-hit'
-import type { RingAskResult, RingStatusReport } from '../shared/ring/ring-status-report'
+import type {
+  RingAskResult,
+  RingStatusHandoff,
+  RingStatusReport
+} from '../shared/ring/ring-status-report'
 import type { AiVaultApi } from './api/ai-vault/ai-vault-api'
 import type { AppApi, E2EApi, PlatformApi } from './api/app-api'
 import type { AutomationsApi } from './api/automations/automation-api'
@@ -178,6 +182,9 @@ export type PreloadApi = {
   ring: {
     status: () => Promise<RingStatusReport>
     ask: (text: string) => Promise<RingAskResult>
+    proposeHandoff: (input: { capabilityId: string; task: string }) => Promise<RingStatusHandoff>
+    approveHandoff: (id: string) => Promise<RingStatusHandoff>
+    rejectHandoff: (id: string) => Promise<RingStatusHandoff>
   }
   agentMemory: {
     list: () => Promise<AgentMemoryNote[]>

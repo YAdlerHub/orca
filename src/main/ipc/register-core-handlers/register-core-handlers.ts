@@ -18,6 +18,7 @@ import { registerLazyCrashReportingHandlers } from '../crash-reporting/lazy-cras
 import { registerStatsHandlers } from '../stats'
 import { registerAgentMemoryHandlers } from '../agent-memory/agent-memory-handlers'
 import { registerKnowledgeHandlers } from '../knowledge/knowledge-handlers'
+import { registerHandoffHandlers } from '../ring/handoff-handlers'
 import { registerRingStatusHandlers } from '../ring/ring-status-handlers'
 import { registerLazyRateLimitHandlers } from '../lazy-rate-limits-handlers'
 import { registerRuntimeHandlers } from '../runtime'
@@ -126,6 +127,7 @@ export async function registerCoreHandlers(
     }
     registerStatsHandlers(stats)
     registerRingStatusHandlers()
+    registerHandoffHandlers()
     registerAgentMemoryHandlers()
     registerKnowledgeHandlers()
     registerNotificationHandlers(store, runtime)
