@@ -52,6 +52,8 @@
     "../src/cli/ring/scan-plan.ts",
     "../src/cli/ring/scan-allowlist.ts",
     "../src/cli/ring/scan-run.ts",
+    "../src/cli/ring/route-policy.ts",
+    "../src/cli/ring/cost-ledger.ts",
     "../src/renderer/src/store/slices/worktrees/create/worktree-create-payload.ts",
     "../src/renderer/src/runtime/repo-hooks/orca-hook-trust.ts",
     "../src/renderer/src/runtime/agent-status/renderer-status-sender.ts",

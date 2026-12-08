@@ -298,5 +298,10 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     name: 'scan',
     keys: ['scan list', 'scan allow', 'scan run'],
     load: async () => (await import('../ring/scan-commands.js')).SCAN_HANDLERS
+  },
+  {
+    name: 'route',
+    keys: ['route show', 'route set', 'route choose', 'route cost'],
+    load: async () => (await import('../ring/route-commands.js')).ROUTE_HANDLERS
   }
 ]

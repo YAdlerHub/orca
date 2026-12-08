@@ -1,6 +1,11 @@
 import { ipcRenderer } from 'electron'
 
 import type {
+  DesktopCostEntry,
+  DesktopRouteChoice,
+  DesktopRouteRule
+} from '../../../shared/ring/route-desktop'
+import type {
   DesktopScanAllowlist,
   DesktopScanRequest,
   DesktopScanResult
@@ -27,5 +32,16 @@ export const ringApi = {
   scanAllow: (target: string): Promise<DesktopScanAllowlist> =>
     ipcRenderer.invoke('scan:allow', target),
   scanRun: (input: DesktopScanRequest): Promise<DesktopScanResult> =>
-    ipcRenderer.invoke('scan:run', input)
+    ipcRenderer.invoke('scan:run', input),
+  routeShow: (): Promise<{ rules: DesktopRouteRule[]; costs: DesktopCostEntry[] }> =>
+    ipcRenderer.invoke('route:show'),
+  routeSet: (input: { match: string; capabilityId: string }): Promise<DesktopRouteRule[]> =>
+    ipcRenderer.invoke('route:set', input),
+  routeChoose: (text: string): Promise<DesktopRouteChoice> =>
+    ipcRenderer.invoke('route:choose', text),
+  routeCost: (input: {
+    capabilityId: string
+    amount: string
+    unit: string
+  }): Promise<DesktopCostEntry> => ipcRenderer.invoke('route:cost', input)
 } satisfies PreloadApi['ring']

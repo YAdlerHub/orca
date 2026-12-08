@@ -33379,7 +33379,20 @@
       "ask": "Ask",
       "askPlaceholder": "Capabilities and notes",
       "close": "Close",
-      "loading": "Reading the ring…"
+      "loading": "Reading the ring…",
+      "route": {
+        "title": "Route",
+        "default": "Default",
+        "none": "No default for this query.",
+        "match": "Query",
+        "capability": "Capability",
+        "save": "Save default",
+        "amount": "Amount",
+        "unit": "Unit",
+        "record": "Record cost",
+        "noCosts": "No costs recorded.",
+        "unreadable": "Could not read routes."
+      }
     }
   }
 }
