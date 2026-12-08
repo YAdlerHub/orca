@@ -20,6 +20,7 @@ import { registerAgentMemoryHandlers } from '../agent-memory/agent-memory-handle
 import { registerKnowledgeHandlers } from '../knowledge/knowledge-handlers'
 import { registerHandoffHandlers } from '../ring/handoff-handlers'
 import { registerRingStatusHandlers } from '../ring/ring-status-handlers'
+import { registerScanHandlers } from '../ring/scan-handlers'
 import { registerLazyRateLimitHandlers } from '../lazy-rate-limits-handlers'
 import { registerRuntimeHandlers } from '../runtime'
 import { registerRuntimeHostHandlers } from './runtime-host-handler-registration'
@@ -127,6 +128,7 @@ export async function registerCoreHandlers(
     }
     registerStatsHandlers(stats)
     registerRingStatusHandlers()
+    registerScanHandlers()
     registerHandoffHandlers()
     registerAgentMemoryHandlers()
     registerKnowledgeHandlers()

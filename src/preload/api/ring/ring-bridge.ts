@@ -1,6 +1,11 @@
 import { ipcRenderer } from 'electron'
 
 import type {
+  DesktopScanAllowlist,
+  DesktopScanRequest,
+  DesktopScanResult
+} from '../../../shared/ring/scan-desktop'
+import type {
   RingAskResult,
   RingStatusHandoff,
   RingStatusReport
@@ -17,5 +22,10 @@ export const ringApi = {
   approveHandoff: (id: string): Promise<RingStatusHandoff> =>
     ipcRenderer.invoke('handoff:approve', id),
   rejectHandoff: (id: string): Promise<RingStatusHandoff> =>
-    ipcRenderer.invoke('handoff:reject', id)
+    ipcRenderer.invoke('handoff:reject', id),
+  scanAllowlist: (): Promise<DesktopScanAllowlist> => ipcRenderer.invoke('scan:allowlist'),
+  scanAllow: (target: string): Promise<DesktopScanAllowlist> =>
+    ipcRenderer.invoke('scan:allow', target),
+  scanRun: (input: DesktopScanRequest): Promise<DesktopScanResult> =>
+    ipcRenderer.invoke('scan:run', input)
 } satisfies PreloadApi['ring']

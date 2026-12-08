@@ -4,6 +4,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import type { RingStatusReport } from '../../../../shared/ring/ring-status-report'
 import { queueHandoffCapability } from '../ring/handoff-target'
+import ScanPanel from './ScanPanel'
 
 function kindLabel(kind: string, t: (key: string, fallback: string) => string): string {
   switch (kind) {
@@ -121,6 +122,7 @@ export default function CapabilitiesPage(): JSX.Element {
         </button>
       </div>
       <div className="scrollbar-sleek min-h-0 flex-1 overflow-auto px-4 py-3">
+        <ScanPanel />
         {error ? <p className="text-destructive text-sm">{error}</p> : null}
         {report && shown.length === 0 && !error ? (
           <p className="text-muted-foreground text-sm">

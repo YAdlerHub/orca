@@ -33322,6 +33322,17 @@
         "integration": "Integration",
         "subscription": "Subscription",
         "skill": "Skill"
+      },
+      "scan": {
+        "title": "Scans",
+        "allow": "Allow target",
+        "run": "Run scan",
+        "confirm": "I confirm this scan",
+        "tool": "Scan tool",
+        "workspace": "Workspace",
+        "target": "Target",
+        "empty": "No allowlisted targets.",
+        "unreadable": "Could not read the scan allowlist."
       }
     }
   },
