@@ -6,7 +6,12 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { attachMemoryProfile } from './memory-store'
-import { indexKnowledgeTree, KnowledgeStoreError, searchKnowledge } from './knowledge-store'
+import {
+  indexKnowledgeTree,
+  isFilesystemRoot,
+  KnowledgeStoreError,
+  searchKnowledge
+} from './knowledge-store'
 
 let root: string | undefined
 
@@ -47,5 +52,16 @@ describe('knowledge index', () => {
     expect(searchKnowledge(directory, 'node_modules should stay')).toEqual([])
     expect(searchKnowledge(directory, 'outside the root')).toEqual([])
     expect(() => indexKnowledgeTree(directory, join(docs, 'missing'))).toThrow(KnowledgeStoreError)
+    expect(() => indexKnowledgeTree(directory, '/')).toThrow(KnowledgeStoreError)
+  })
+
+  it('treats a drive root and a UNC share as too broad to index', () => {
+    expect(isFilesystemRoot('/')).toBe(true)
+    expect(isFilesystemRoot('C:\\')).toBe(true)
+    expect(isFilesystemRoot('C:/')).toBe(true)
+    expect(isFilesystemRoot('\\\\server\\share')).toBe(true)
+    expect(isFilesystemRoot('//server/share')).toBe(true)
+    expect(isFilesystemRoot('/tmp/notes')).toBe(false)
+    expect(isFilesystemRoot('//server/share/notes')).toBe(false)
   })
 })

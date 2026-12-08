@@ -1,8 +1,16 @@
 import { lstatSync, readdirSync, readFileSync, realpathSync } from 'node:fs'
 import { dirname, extname, join, relative, sep } from 'node:path'
 
+import { normalizeRuntimePathForComparison } from '../../shared/file-access/cross-platform-path'
 import { openProfileMemory } from './memory-store'
 import type { MemorySql } from './agent-memory-db'
+
+/** Drive, UNC share, or POSIX root, as `normalizeRuntimePathForComparison` spells it. */
+const FILESYSTEM_ROOT_KEY = /^(?:\/|[a-z]:\/?|\/\/[^/]+(?:\/[^/]+)?)$/i
+
+export function isFilesystemRoot(folderPath: string): boolean {
+  return FILESYSTEM_ROOT_KEY.test(normalizeRuntimePathForComparison(folderPath))
+}
 
 const TABLE = 'knowledge_file'
 const FTS = 'knowledge_file_fts'
@@ -128,8 +136,8 @@ function collectFiles(root: string): string[] {
 
 export function indexKnowledgeTree(ringDirectory: string, rootInput: string): number {
   const requested = rootInput.trim()
-  if (!requested || requested.includes('\0')) {
-    throw new KnowledgeStoreError('invalid_argument', 'Index root is required')
+  if (!requested || requested.includes('\0') || isFilesystemRoot(requested)) {
+    throw new KnowledgeStoreError('invalid_argument', 'Index root must be a folder inside a drive')
   }
   let root: string
   try {
@@ -137,8 +145,8 @@ export function indexKnowledgeTree(ringDirectory: string, rootInput: string): nu
   } catch {
     throw new KnowledgeStoreError('invalid_argument', 'Index root does not exist')
   }
-  if (!lstatSync(root).isDirectory() || root === sep) {
-    throw new KnowledgeStoreError('invalid_argument', 'Index root must be a directory')
+  if (!lstatSync(root).isDirectory() || isFilesystemRoot(root)) {
+    throw new KnowledgeStoreError('invalid_argument', 'Index root must be a folder inside a drive')
   }
   const files = collectFiles(root)
   return requireDatabase(ringDirectory, (db) => {
