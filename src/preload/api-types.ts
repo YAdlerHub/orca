@@ -23,6 +23,11 @@ import type {
 import type { AgentMemoryNote, AgentMemorySave } from '../shared/ring/agent-memory-note'
 import type { KnowledgeHit } from '../shared/ring/knowledge-hit'
 import type {
+  DesktopScanAllowlist,
+  DesktopScanRequest,
+  DesktopScanResult
+} from '../shared/ring/scan-desktop'
+import type {
   RingAskResult,
   RingStatusHandoff,
   RingStatusReport
@@ -187,6 +192,9 @@ export type PreloadApi = {
     proposeHandoff: (input: { capabilityId: string; task: string }) => Promise<RingStatusHandoff>
     approveHandoff: (id: string) => Promise<RingStatusHandoff>
     rejectHandoff: (id: string) => Promise<RingStatusHandoff>
+    scanAllowlist: () => Promise<DesktopScanAllowlist>
+    scanAllow: (target: string) => Promise<DesktopScanAllowlist>
+    scanRun: (input: DesktopScanRequest) => Promise<DesktopScanResult>
   }
   agentMemory: {
     list: () => Promise<AgentMemoryNote[]>

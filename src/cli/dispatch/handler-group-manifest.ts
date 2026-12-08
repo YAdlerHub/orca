@@ -293,5 +293,10 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     name: 'handoff',
     keys: ['handoff list', 'handoff propose', 'handoff approve', 'handoff reject'],
     load: async () => (await import('../ring/handoff-commands.js')).HANDOFF_HANDLERS
+  },
+  {
+    name: 'scan',
+    keys: ['scan list', 'scan allow', 'scan run'],
+    load: async () => (await import('../ring/scan-commands.js')).SCAN_HANDLERS
   }
 ]
