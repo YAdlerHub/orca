@@ -1,14 +1,24 @@
-const { readdirSync, writeFileSync } = require('node:fs')
+const { readFileSync, readdirSync, writeFileSync } = require('node:fs')
 const { join } = require('node:path')
 const { execFileSync } = require('node:child_process')
 
+function productName() {
+  const source = readFileSync(
+    join(__dirname, '../../../../src/shared/brand/product-brand.ts'),
+    'utf8'
+  )
+  const match = source.match(/productName: '([^']*)'/)
+  if (!match) {
+    throw new Error('src/shared/brand/product-brand.ts is missing productName')
+  }
+  return match[1]
+}
+
+const name = productName()
 const MACOS_FOLDER_USAGE_DESCRIPTIONS = {
-  NSDesktopFolderUsageDescription:
-    "Orca allows terminal tools to access the user's Desktop folder when requested.",
-  NSDocumentsFolderUsageDescription:
-    "Orca allows terminal tools to access the user's Documents folder when requested.",
-  NSDownloadsFolderUsageDescription:
-    "Orca allows terminal tools to access the user's Downloads folder when requested."
+  NSDesktopFolderUsageDescription: `${name} allows terminal tools to access the user's Desktop folder when requested.`,
+  NSDocumentsFolderUsageDescription: `${name} allows terminal tools to access the user's Documents folder when requested.`,
+  NSDownloadsFolderUsageDescription: `${name} allows terminal tools to access the user's Downloads folder when requested.`
 }
 
 function applyMacHelperFolderUsageDescriptions(appPath, productFilename, run = execFileSync) {

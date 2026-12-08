@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { PRODUCT_BRAND } from '../../../../shared/brand/product-brand'
 import { ArrowLeft, ArrowRight, MoreHorizontal } from 'lucide-react'
 import { SidebarToggleIcon } from '@/components/icons/SidebarToggleIcon'
 import logo from '../../../../../resources/logo.svg'
@@ -169,11 +170,11 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
         ) : (
           <div className="pl-2" />
         )}
-        {showSidebar && !hasCustomTitleBar && showTitlebarAppName && (
+        {showSidebar && showTitlebarAppName && (
           <ContextMenu onOpenChange={setAppNameMenuOpen}>
             <ContextMenuTrigger asChild>
-              <div className="titlebar-app-name" aria-label={t('auto.App.5096cbbc86', 'Orca')}>
-                <span className="titlebar-app-name-main">{t('auto.App.5096cbbc86', 'Orca')}</span>
+              <div className="titlebar-app-name" aria-label={PRODUCT_BRAND.productName}>
+                <span className="titlebar-app-name-main">{PRODUCT_BRAND.productName}</span>
               </div>
             </ContextMenuTrigger>
             {hasOpenedAppNameMenu ? (

@@ -1,4 +1,5 @@
 // Send background push after socket fan-out without making sockets wait or fail on gateway results.
+import { PRODUCT_BRAND } from '../../../shared/brand/product-brand'
 import {
   allowsMobilePushDelivery,
   mobilePushAlertContent
@@ -185,7 +186,7 @@ export class PushDispatcher {
           notificationEpoch: target.notificationEpoch,
           source: 'agent-task-complete',
           agentState: null,
-          title: 'Orca',
+          title: PRODUCT_BRAND.productName,
           body: '',
           sound: false
         }

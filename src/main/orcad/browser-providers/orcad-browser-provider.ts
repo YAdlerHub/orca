@@ -18,6 +18,7 @@ import { openServeBundlePark } from '../../../shared/remote-runtime/serve-superv
 import { ORCAD_BROWSER_PARK_LABEL } from '../../../shared/remote-runtime/serve-supervisor/serve-bundle-coordination'
 import { errorMessage } from '../../../shared/errors/error-message'
 import { ORCA_SERVE_APPIMAGE_ENV } from '../../../shared/remote-runtime/serve-supervisor/orcad-server-launch-env'
+import { PRODUCT_BRAND } from '../../../shared/brand/product-brand'
 
 export type OrcadBrowserProvider = {
   kind: 'electron' | 'chromium'
@@ -82,24 +83,36 @@ export function installedElectronCandidates(
 ): string[] {
   const joinPath = platform === 'win32' ? win32.join : posix.join
   if (platform === 'darwin') {
+    const bundle = `${PRODUCT_BRAND.productName}.app`
+    const binary = PRODUCT_BRAND.productName
     return [
+      `/Applications/${bundle}/Contents/MacOS/${binary}`,
+      joinPath(homePath, 'Applications', bundle, 'Contents', 'MacOS', binary),
       '/Applications/Orca.app/Contents/MacOS/Orca',
       joinPath(homePath, 'Applications', 'Orca.app', 'Contents', 'MacOS', 'Orca')
     ]
   }
   if (platform === 'win32') {
-    return [
-      ...(environment.LOCALAPPDATA
-        ? [joinPath(environment.LOCALAPPDATA, 'Programs', 'Orca', 'Orca.exe')]
-        : []),
-      ...(environment.ProgramFiles ? [joinPath(environment.ProgramFiles, 'Orca', 'Orca.exe')] : [])
-    ]
+    const perUser = environment.LOCALAPPDATA
+      ? [
+          joinPath(environment.LOCALAPPDATA, 'Programs', PRODUCT_BRAND.productName, 'Orca.exe'),
+          joinPath(environment.LOCALAPPDATA, 'Programs', 'Orca', 'Orca.exe')
+        ]
+      : []
+    const perMachine = environment.ProgramFiles
+      ? [
+          joinPath(environment.ProgramFiles, PRODUCT_BRAND.productName, 'Orca.exe'),
+          joinPath(environment.ProgramFiles, 'Orca', 'Orca.exe')
+        ]
+      : []
+    return [...perUser, ...perMachine]
   }
   const servedAppImage = environment[ORCA_SERVE_APPIMAGE_ENV]
   return [
     joinPath(homePath, '.local', 'bin', 'orca-ide'),
     '/usr/local/bin/orca-ide',
     '/usr/bin/orca-ide',
+    '/opt/Ring/orca-ide',
     '/opt/Orca/orca-ide',
     // Last: hosts where an installer copy already works keep it.
     ...(servedAppImage && posix.isAbsolute(servedAppImage) ? [servedAppImage] : [])

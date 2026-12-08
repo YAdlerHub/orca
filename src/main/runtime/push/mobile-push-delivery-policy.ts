@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { PRODUCT_BRAND } from '../../../shared/brand/product-brand'
 import type { MobileNotificationEvent } from './notifications/runtime-mobile-notification-controller'
 import type { PushSendNotification } from './push-gateway-client'
 
@@ -34,10 +35,10 @@ function redactedMobilePushBody(
 ): string {
   if (content.source === 'agent-task-complete') {
     return content.agentState === 'needs-input'
-      ? 'An agent needs your attention. Open Orca to view.'
-      : 'An agent finished. Open Orca to view.'
+      ? `An agent needs your attention. Open ${PRODUCT_BRAND.productName} to view.`
+      : `An agent finished. Open ${PRODUCT_BRAND.productName} to view.`
   }
-  return 'New notification. Open Orca to view.'
+  return `New notification. Open ${PRODUCT_BRAND.productName} to view.`
 }
 
 /** Shapes the outbound push payload according to the host's privacy mode (redacted omits paths/output). */
@@ -60,7 +61,7 @@ export function buildMobilePushNotificationPayload(
       ...(event.notificationId
         ? { notificationId: redactedMobilePushNotificationId(event.notificationId) }
         : {}),
-      title: 'Orca',
+      title: PRODUCT_BRAND.productName,
       body: redactedMobilePushBody(content)
     }
   }

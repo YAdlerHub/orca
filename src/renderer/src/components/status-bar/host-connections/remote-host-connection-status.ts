@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../../../../shared/brand/product-brand'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SshConnectionStatus } from '../../../../../shared/remote-runtime/ssh/ssh-types'
@@ -77,7 +78,8 @@ export function runtimeHostBlockedCopy(
           : repairRoute === 'ssh'
             ? t(
                 'auto.components.status.bar.RuntimeHostStatusRow.managed_access_revoked_explanation',
-                "Orca couldn't pair with it again over SSH. Connect to try again."
+                "{{appName}} couldn't pair with it again over SSH. Connect to try again.",
+                { appName: PRODUCT_BRAND.productName }
               )
             : t(
                 'auto.components.status.bar.RuntimeHostStatusRow.connect_access_revoked_explanation',
@@ -93,12 +95,14 @@ export function runtimeHostBlockedCopy(
       ),
       summary: t(
         'auto.components.status.bar.RuntimeHostStatusRow.server_replaced_summary',
-        'This host now runs a different Orca server than the one this computer paired with'
+        'This host now runs a different {{appName}} server than the one this computer paired with',
+        { appName: PRODUCT_BRAND.productName }
       ),
       // Why: SSH access alone can't re-pin another server key, so reconnecting can't fix this.
       explanation: t(
         'auto.components.status.bar.RuntimeHostStatusRow.server_replaced_explanation',
-        'Orca connects to the host as a different SSH user, or its server was reinstalled. In Settings › Remote Orca Servers, open the ⋯ menu on this server and choose Forget…, then connect the SSH host to pair with its current server.'
+        '{{appName}} connects to the host as a different SSH user, or its server was reinstalled. In Settings › Remote {{appName}} Servers, open the ⋯ menu on this server and choose Forget…, then connect the SSH host to pair with its current server.',
+        { appName: PRODUCT_BRAND.productName }
       )
     }
   }
@@ -106,11 +110,13 @@ export function runtimeHostBlockedCopy(
     label: t('auto.components.status.bar.RuntimeHostStatusRow.update_required', 'Update required'),
     summary: t(
       'auto.components.status.bar.RuntimeHostStatusRow.update_required_summary',
-      'Orca versions are not compatible'
+      '{{appName}} versions are not compatible',
+      { appName: PRODUCT_BRAND.productName }
     ),
     explanation: t(
       'auto.components.status.bar.RuntimeHostStatusRow.update_required_explanation',
-      'Update Orca on this computer or on the server, then connect again.'
+      'Update {{appName}} on this computer or on the server, then connect again.',
+      { appName: PRODUCT_BRAND.productName }
     ),
     ...(compatibility?.kind === 'blocked'
       ? { detail: describeRuntimeCompatBlock(compatibility, t) }

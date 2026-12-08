@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../../../shared/brand/product-brand'
 import { Smartphone, Trash2 } from 'lucide-react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { PairedMobileDevice } from './paired-mobile-devices'
@@ -32,7 +33,8 @@ export function HeroPaired({
       <p className="mp-lead-sm">
         {t(
           'auto.components.mobile.MobileHero.266c18c105',
-          'Open Orca Mobile to pick up where you left off, or pair another device.'
+          'Open {{appName}} on your phone to pick up where you left off, or pair another device.',
+          { appName: PRODUCT_BRAND.productName }
         )}
       </p>
       <ul className="mp-paired-list">

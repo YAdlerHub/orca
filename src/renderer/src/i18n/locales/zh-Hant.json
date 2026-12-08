@@ -2395,9 +2395,9 @@
     "selectAll": "全選",
     "quitAndStopAllSessions": "完全結束...",
     "quitAndStopAllSessionsTooltip": "同時停止所有終端機工作階段，包括執行中的代理程式。一般的「結束」會讓這些工作階段繼續執行，以便 Orca 下次啟動時重新連線。",
-    "about": "關於 Orca",
+    "about": "關於 {{appName}}",
     "cut": "剪下",
-    "hide": "隱藏 Orca",
+    "hide": "隱藏 {{appName}}",
     "hideOthers": "隱藏其他",
     "minimize": "最小化",
     "redo": "重做",
@@ -2408,12 +2408,12 @@
     "zoom": "縮放"
   },
   "tray": {
-    "openOrca": "開啟 Orca",
+    "openOrca": "開啟 {{appName}}",
     "quit": "退出",
     "minimizeNotice": {
-      "body": "Orca 仍在系統匣中執行"
+      "body": "{{appName}} 仍在系統匣中執行"
     },
-    "activityWaiting": "Orca - 活動等待中",
+    "activityWaiting": "{{appName}} - 活動等待中",
     "activityWaitingSuffix": "活動等待中"
   },
   "worktreeJumpPalette": {
@@ -2497,7 +2497,6 @@
       "df1d56bf87": "工作區介面遇到錯誤。",
       "9e0b441a91": "切換右側邊欄",
       "e81217c1b7": "隱藏應用程式名稱",
-      "5096cbbc86": "Orca",
       "8b0b8eb54f": "應用程式選單",
       "caea5b51b9": "立即重新啟動",
       "0a9e810705": "重新啟動前不會儲存變更。先前的分頁已安全儲存在磁碟上。",
@@ -4758,8 +4757,8 @@
       },
       "UpdateCard": {
         "68b235d264": "重新啟動即可更新",
-        "6714206e5a": "Orca v{{value0}} 已下載。準備好後請重新啟動。",
-        "93794ea932": "Orca v{{value0}} 正在下載。",
+        "6714206e5a": "{{appName}} v{{value0}} 已下載。準備好後請重新啟動。",
+        "93794ea932": "{{appName}} v{{value0}} 正在下載。",
         "8acbdd3961": "最小化到狀態列",
         "17412483da": "準備安裝",
         "47126bcf57": "手動下載",
@@ -4769,7 +4768,7 @@
         "f58b5c57a6": "新的：",
         "ec8fe71cfc": "更新",
         "44324ef542": "發行說明",
-        "05ad78a6d1": "Orca v{{value0}} 已準備就緒。",
+        "05ad78a6d1": "{{appName}} v{{value0}} 已準備就緒。",
         "318d3b4bc7": "關閉更新",
         "9abc59f814": "可用更新",
         "aad383aecc": "發行說明",
@@ -6082,9 +6081,9 @@
             "bbcd9b7b85": "收合工作區",
             "c4a8968bdd": "展開工作區",
             "b10695d6ce": "終止工作階段",
-            "288a4dd177": "Orca",
-            "53dd5560ae": "收合 Orca",
-            "e419d27083": "展開 Orca",
+            "288a4dd177": "{{appName}}",
+            "53dd5560ae": "收合 {{appName}}",
+            "e419d27083": "展開 {{appName}}",
             "41ae4fa725": "正在結束…",
             "138b99bd80": "本次工作階段",
             "888dad8c55": "載入中…",
@@ -6198,9 +6197,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "更新失敗——點選檢視詳情",
             "8533c12c3c": "更新失敗",
-            "248ee5d8ef": "Orca v{{value0}} 正在下載… {{value1}}%",
+            "248ee5d8ef": "{{appName}} v{{value0}} 正在下載… {{value1}}%",
             "57a29c3b0e": "更新準備就緒",
-            "9d13213a56": "Orca v{{value0}} 已準備好安裝"
+            "9d13213a56": "{{appName}} v{{value0}} 已準備好安裝"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "已更新",
@@ -6436,9 +6435,9 @@
           },
           "RemoteServerUpdateStatusSegment": {
             "updating": "正在更新 {{value0}}/{{value1}}",
-            "updatingTooltip": "遠端 Orca 伺服器更新正在進行中",
-            "failedTooltip": "開啟遠端 Orca 伺服器更新以檢視並重試",
-            "updatedTooltip": "遠端 Orca 伺服器更新已完成",
+            "updatingTooltip": "遠端 {{appName}} 伺服器更新正在進行中",
+            "failedTooltip": "開啟遠端 {{appName}} 伺服器更新以檢視並重試",
+            "updatedTooltip": "遠端 {{appName}} 伺服器更新已完成",
             "failedCount_other": "{{count}} 個伺服器更新失敗",
             "updatedCount_other": "已更新 {{count}} 個伺服器"
           },
@@ -6489,16 +6488,16 @@
             "access_revoked": "存取權已撤銷",
             "access_revoked_summary": "此伺服器已撤銷這台電腦的存取權限",
             "access_revoked_explanation": "使用伺服器提供的新配對連結重新配對，即可重新連線。",
-            "managed_access_revoked_explanation": "Orca 無法透過 SSH 與此伺服器重新配對。請連線以重試。",
+            "managed_access_revoked_explanation": "{{appName}} 無法透過 SSH 與此伺服器重新配對。請連線以重試。",
             "connect_access_revoked_explanation": "請連線以重試。",
             "update_required": "需要更新",
-            "update_required_summary": "Orca 版本不相容",
-            "update_required_explanation": "請更新這台電腦或伺服器上的 Orca，再重新連線。",
+            "update_required_summary": "{{appName}} 版本不相容",
+            "update_required_explanation": "請更新這台電腦或伺服器上的 {{appName}}，再重新連線。",
             "repair": "重新配對…",
             "open_settings": "開啟設定…",
             "server_replaced": "不同的伺服器",
-            "server_replaced_summary": "此主機目前執行的 Orca 伺服器與此電腦配對的伺服器不同",
-            "server_replaced_explanation": "Orca 正以其他 SSH 使用者連線至主機，或其伺服器已重新安裝。請在「設定」›「遠端 Orca 伺服器」中開啟此伺服器的 ⋯ 選單並選擇「忘記…」，然後連線至 SSH 主機以配對目前的伺服器。"
+            "server_replaced_summary": "此主機目前執行的 {{appName}} 伺服器與此電腦配對的伺服器不同",
+            "server_replaced_explanation": "{{appName}} 正以其他 SSH 使用者連線至主機，或其伺服器已重新安裝。請在「設定」›「遠端 {{appName}} 伺服器」中開啟此伺服器的 ⋯ 選單並選擇「忘記…」，然後連線至 SSH 主機以配對目前的伺服器。"
           },
           "NativeChatResumeStatusSegment": {
             "resumingProgressLabel": "正在恢復代理程式 {{value0}}/{{value1}}",
@@ -17034,7 +17033,7 @@
           "f9cbf4bb53": "撤銷裝置",
           "34f878d04f": "撤銷 {{value0}}",
           "94829abdb1": "已配對",
-          "266c18c105": "開啟 Orca Mobile 從上次中斷的地方繼續，或配對其他裝置。",
+          "266c18c105": "開啟 {{appName}} Mobile 從上次中斷的地方繼續，或配對其他裝置。",
           "5410d55d79": "Orca Mobile",
           "10d27b4cba": "開始使用",
           "da1d5e5ed0": "可用於",
@@ -17060,7 +17059,7 @@
           "androidHelp": {
             "guide": "安裝指南"
           },
-          "openAppAndScan": "開啟 Orca Mobile，點選 <strong>配對電腦</strong>，然後掃描 QR 碼。"
+          "openAppAndScan": "開啟 {{appName}} Mobile，點選 <strong>配對電腦</strong>，然後掃描 QR 碼。"
         },
         "MobilePage": {
           "e17393c6a3": "手機預覽",
@@ -20926,12 +20925,12 @@
     },
     "startup": {
       "webHostUnreachable": {
-        "title": "無法連線到你的 Orca 主機",
-        "description": "沒有任何內容遺失。主機回應後 Orca 會重新載入，在此之前不會儲存變更。",
+        "title": "無法連線到你的 {{appName}} 主機",
+        "description": "沒有任何內容遺失。主機回應後 {{appName}} 會重新載入，在此之前不會儲存變更。",
         "retry": "立即重試"
       },
       "webPairingRefused": {
-        "title": "Orca 已拒絕此瀏覽器",
+        "title": "{{appName}} 已拒絕此瀏覽器",
         "retry": "重試"
       }
     }
@@ -25057,21 +25056,21 @@
     "reload": "重新載入",
     "copyCommands": "複製命令",
     "quit": "退出",
-    "stalledDetail": "Orca 在當機後重新載入視窗，但始終未能完成載入。",
-    "crashLoopDetail": "Orca 已連續嘗試復原 {{recoveryCount}} 次，仍未成功。",
+    "stalledDetail": "{{appName}} 在當機後重新載入視窗，但始終未能完成載入。",
+    "crashLoopDetail": "{{appName}} 已連續嘗試復原 {{recoveryCount}} 次，仍未成功。",
     "driverFallback": "若仍無法解決，通常是顯示卡驅動程式造成。",
-    "genericDetail": "通常與顯示卡驅動程式或安裝有關。請重新載入以重試，或結束並重新啟動 Orca。",
-    "title": "Orca 持續載入失敗",
+    "genericDetail": "通常與顯示卡驅動程式或安裝有關。請重新載入以重試，或結束並重新啟動 {{appName}}。",
+    "title": "{{appName}} 持續載入失敗",
     "stalledMessage": "App 視窗在當機後重新載入時停止回應。",
     "crashLoopMessage": "App 視窗反覆當機，已停止自動重新載入。",
     "lowCommitMessage": "Windows 記憶體不足。",
     "lowCommitDetail": "Windows 只剩下 {{availableMB}} MB 記憶體供應用程式使用，因此視窗在重新載入後再次耗盡記憶體。",
-    "lowCommitAdvice": "關閉未使用的應用程式或 Orca 工作區以釋放記憶體，或增加 Windows 分頁檔案的大小，然後點選「重新載入」。",
+    "lowCommitAdvice": "關閉未使用的應用程式或 {{appName}} 工作區以釋放記憶體，或增加 Windows 分頁檔案的大小，然後點選「重新載入」。",
     "tryAgain": "重試",
-    "launchFailedMessage": "Orca 無法啟動繪製其視窗的行程。",
-    "launchFailedDetail": "Orca 重試了 {{recoveryCount}} 次，但未成功。",
+    "launchFailedMessage": "{{appName}} 無法啟動繪製其視窗的行程。",
+    "launchFailedDetail": "{{appName}} 重試了 {{recoveryCount}} 次，但未成功。",
     "processLimitDetail": "由於你的使用者帳戶已達到行程數上限，系統拒絕建立新行程。這通常由失控的終端機、開發伺服器或代理程式導致。請關閉其中一些，然後點選「重試」。",
-    "launchFailedGenericDetail": "系統拒絕啟動它。請釋放記憶體或關閉其他應用程式，然後點選「重試」。如果問題持續出現，請重新安裝 Orca。"
+    "launchFailedGenericDetail": "系統拒絕啟動它。請釋放記憶體或關閉其他應用程式，然後點選「重試」。如果問題持續出現，請重新安裝 {{appName}}。"
   },
   "notifications": {
     "agentStatus": {
@@ -25175,7 +25174,7 @@
       "searchDescription": "啟用此電腦與已配對伺服器的工作階段搜尋，或清除搜尋資料。",
       "indexComputers": "搜尋工作階段內容",
       "computersConsent": "每台電腦都會保存各自的代理程式對話搜尋索引。經過驗證的已配對用戶端可以接收搜尋結果。",
-      "serverVersion": "Orca v{{version}}",
+      "serverVersion": "{{appName}} v{{version}}",
       "rowSwitchLabel": "搜尋 {{host}} 上的工作階段",
       "serverOffline": "離線",
       "serverTooOld": "需要更新版的 Orca。",
@@ -26112,7 +26111,7 @@
       "instanceLabel": "其他 Orca 執行個體",
       "processId": "PID {{pid}}",
       "preparingTitle": "正在準備你的更新",
-      "preparingSummary": "重新啟動前檢查正在執行的 Orca 執行個體。",
+      "preparingSummary": "重新啟動前檢查正在執行的 {{appName}} 執行個體。",
       "later": "稍後",
       "retainedDownload": "Orca 保持開啟。無需重新下載。",
       "retryInstallation": "重試安裝",
@@ -26175,10 +26174,10 @@
     },
     "emergencyRequired": {
       "title": "必須更新至 Orca {{version}}",
-      "summary": "必須更新至 Orca {{version}}。請重新啟動以更新。"
+      "summary": "必須更新至 {{appName}} {{version}}。請重新啟動以更新。"
     },
     "teamRequired": {
-      "summary": "你的團隊要求使用 Orca {{version}}。請重新啟動以更新。",
+      "summary": "你的團隊要求使用 {{appName}} {{version}}。請重新啟動以更新。",
       "title": "你的團隊要求使用 Orca {{version}}",
       "restartNow": "立即重新啟動",
       "countdown": "倒數結束後，Orca 會儲存你的工作階段並重新啟動。執行中的代理程式可能會延後重新啟動。",
@@ -26404,11 +26403,11 @@
     "refresh": "重新整理",
     "killFailed": "無法結束終端機。將保留上次觀察到的工作階段。",
     "owner": {
-      "orca": "Orca",
+      "orca": "{{appName}}",
       "browser": "瀏覽器",
       "agents": "代理程式",
       "otherTerminals": "其他終端機",
-      "privateBytes": "Orca、瀏覽器、代理程式與終端機的認可記憶體",
+      "privateBytes": "{{appName}}、瀏覽器、代理程式與終端機的認可記憶體",
       "teammates": "隊友"
     },
     "chatRow": {
@@ -26825,7 +26824,7 @@
       "pickAppIcon": "選擇應用程式圖示",
       "appIconImage": "應用程式圖示圖片",
       "cookieFiles": "Cookie 檔案",
-      "dashboardTitle": "Orca 代理程式儀表板",
+      "dashboardTitle": "{{appName}} 代理程式儀表板",
       "images": "圖片",
       "importCookies": "匯入 Cookie",
       "importPetBundle": "選擇 .codex-pet 套件",
@@ -26834,7 +26833,7 @@
       "petImage": "寵物圖片",
       "pickPet": "選擇寵物",
       "repoIconImages": "存放庫圖示圖片",
-      "spaceTitle": "Orca Space Beta",
+      "spaceTitle": "{{appName}} Space Beta",
       "warpThemeYaml": "Warp 主題 YAML"
     }
   },

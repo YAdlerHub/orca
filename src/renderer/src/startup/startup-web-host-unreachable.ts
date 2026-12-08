@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../../shared/brand/product-brand'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { isWebClient } from '../components/sidebar/workspace-card/controller/worktree-card-model'
@@ -45,18 +46,25 @@ export function announceWebHostUnreachableAtStartup(signal: AbortSignal): void {
   const reload = (): void => {
     void window.api.app.relaunch()
   }
-  toast.error(translate('auto.startup.webHostUnreachable.title', "Couldn't reach your Orca host"), {
-    description: translate(
-      'auto.startup.webHostUnreachable.description',
-      "Nothing was lost. Orca will reload when the host answers, and won't save changes until then."
-    ),
-    duration: Infinity,
-    dismissible: true,
-    action: {
-      label: translate('auto.startup.webHostUnreachable.retry', 'Retry now'),
-      onClick: reload
+  const appName = PRODUCT_BRAND.productName
+  toast.error(
+    translate('auto.startup.webHostUnreachable.title', "Couldn't reach your {{appName}} host", {
+      appName
+    }),
+    {
+      description: translate(
+        'auto.startup.webHostUnreachable.description',
+        "Nothing was lost. {{appName}} will reload when the host answers, and won't save changes until then.",
+        { appName }
+      ),
+      duration: Infinity,
+      dismissible: true,
+      action: {
+        label: translate('auto.startup.webHostUnreachable.retry', 'Retry now'),
+        onClick: reload
+      }
     }
-  })
+  )
   let reloading = false
   let unsubscribe: (() => void) | undefined
   const reloadOnce = (snapshots: readonly RuntimeHostStatusSnapshot[]): void => {

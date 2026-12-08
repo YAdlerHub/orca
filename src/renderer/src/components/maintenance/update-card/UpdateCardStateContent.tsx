@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../../../../shared/brand/product-brand'
 import { Loader2 } from 'lucide-react'
 import type {
   ChangelogData,
@@ -109,7 +110,8 @@ export function UpdateCardStateContent({
           <p className="text-sm text-muted-foreground">
             {t(
               'updates.installBlock.preparingSummary',
-              'Checking running Orca instances before restarting.'
+              'Checking running {{appName}} instances before restarting.',
+              { appName: PRODUCT_BRAND.productName }
             )}
           </p>
         </div>

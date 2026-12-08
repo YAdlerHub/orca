@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../../../../shared/brand/product-brand'
 import { Laptop, Server } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
@@ -46,7 +47,10 @@ export function SessionHistoryComputerRow({
           <span className="truncate text-sm font-medium">{name}</span>
           {version ? (
             <span className="shrink-0 text-[11px] text-muted-foreground">
-              {t('sessionHistory.settings.serverVersion', 'Orca v{{version}}', { version })}
+              {t('sessionHistory.settings.serverVersion', '{{appName}} v{{version}}', {
+                appName: PRODUCT_BRAND.productName,
+                version
+              })}
             </span>
           ) : null}
         </div>

@@ -1,7 +1,10 @@
 import { execFileSync } from 'node:child_process'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
-import { selectLatestStableReleaseTag } from '../../../../config/scripts/release/versioning/stable-release-tags.mjs'
+import {
+  selectLatestPublishedReleaseTag,
+  selectLatestStableReleaseTag
+} from '../../../../config/scripts/release/versioning/stable-release-tags.mjs'
 import {
   populateReleaseCheckoutSource,
   resolveSharedReleaseCacheRoot
@@ -57,10 +60,10 @@ export function resolveBaselineReleaseRef(): string {
         `Run it inside a git checkout, or pin a ref with ${BASELINE_REF_ENV}.`
     )
   }
-  const latest = selectLatestStableReleaseTag(tags)
+  const latest = selectLatestPublishedReleaseTag(tags)
   if (!latest) {
     throw new Error(
-      `Cross-version harness found no stable desktop release tags matching vX.Y.Z (saw ${tags.length} tag(s) total). ` +
+      `Cross-version harness found no published release tags matching vX.Y.Z or vX.Y.Z-suffix (saw ${tags.length} tag(s) total). ` +
         'CI checkouts default to a shallow clone with no tags: use `actions/checkout` with `fetch-depth: 0`, ' +
         `or pin a ref with ${BASELINE_REF_ENV}.`
     )
@@ -90,6 +93,24 @@ function resolveCommit(ref: string): string {
   try {
     return git(['rev-parse', `${ref}^{commit}`])
   } catch (error) {
+    // This fork publishes vX.Y.Z-suffix tags only. Pinned upstream tags are fetched on demand.
+    if (/^v\d+\.\d+\.\d+/.test(ref)) {
+      try {
+        git([
+          '-c',
+          'fetch.tags=false',
+          'fetch',
+          '--depth',
+          '1',
+          '--no-tags',
+          'https://github.com/stablyai/orca.git',
+          `refs/tags/${ref}:refs/tags/${ref}`
+        ])
+        return git(['rev-parse', `${ref}^{commit}`])
+      } catch {
+        // The message below reports the original miss.
+      }
+    }
     throw new Error(
       `Cross-version harness could not resolve ref "${ref}" to a commit: ${String(error)}. ` +
         'The ref must exist locally; a shallow CI clone needs `fetch-depth: 0`.'

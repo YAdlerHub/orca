@@ -1,3 +1,4 @@
+import { PRODUCT_BRAND } from '../../../../../../shared/brand/product-brand'
 import { useRef } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
@@ -46,7 +47,8 @@ export function RuntimeServerListHeader(): React.JSX.Element {
               aria-haspopup="dialog"
               aria-label={t(
                 'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatingTooltip',
-                'Remote Orca Server updates are in progress'
+                'Remote {{appName}} Server updates are in progress',
+                { appName: PRODUCT_BRAND.productName }
               )}
               onClick={openUpdates}
             >

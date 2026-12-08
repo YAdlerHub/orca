@@ -1,4 +1,5 @@
 import React from 'react'
+import { PRODUCT_BRAND } from '../../../../../../shared/brand/product-brand'
 import { AlertTriangle, Ellipsis, RefreshCw, RotateCw, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -256,7 +257,8 @@ export function renderResourceUsageSummary(
   const hostTotalLabel = hostBytes > 0 ? formatMemoryCompact(hostBytes, 'capacity') : null
   const privateLabel = t(
     'resourceManager.owner.privateBytes',
-    'Committed by Orca, browser, agents and terminals'
+    'Committed by {{appName}}, browser, agents and terminals',
+    { appName: PRODUCT_BRAND.productName }
   )
   return (
     <div className="shrink-0 border-b border-border px-3 py-2.5 text-xs tabular-nums">

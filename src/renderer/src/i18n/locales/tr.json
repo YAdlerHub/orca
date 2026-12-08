@@ -2446,9 +2446,9 @@
     "selectAll": "Tümünü Seç",
     "quitAndStopAllSessions": "Tamamen çık…",
     "quitAndStopAllSessionsTooltip": "Çalışan ajanlar da dahil olmak üzere tüm terminal oturumlarını da durdurur. Çık komutu bunları çalışır durumda tutar; böylece Orca bir sonraki açılışta yeniden bağlanır.",
-    "about": "Orca hakkında",
+    "about": "{{appName}} hakkında",
     "cut": "Kes",
-    "hide": "Orca’yı gizle",
+    "hide": "{{appName}}’yı gizle",
     "hideOthers": "Diğerlerini gizle",
     "minimize": "Simge durumuna küçült",
     "redo": "Yinele",
@@ -2459,12 +2459,12 @@
     "zoom": "Pencereyi büyüt"
   },
   "tray": {
-    "openOrca": "Orca'yı Aç",
+    "openOrca": "{{appName}}'yı Aç",
     "quit": "Çıkış",
     "minimizeNotice": {
-      "body": "Orca sistem tepsisinde çalışmaya devam ediyor"
+      "body": "{{appName}} sistem tepsisinde çalışmaya devam ediyor"
     },
-    "activityWaiting": "Orca - etkinlik bekleniyor",
+    "activityWaiting": "{{appName}} - etkinlik bekleniyor",
     "activityWaitingSuffix": "etkinlik bekleniyor"
   },
   "worktreeJumpPalette": {
@@ -2549,7 +2549,6 @@
       "df1d56bf87": "Çalışma alanı kabuğu bir hatayla karşılaştı.",
       "9e0b441a91": "Sağ kenar çubuğunu aç/kapat",
       "e81217c1b7": "Uygulama Adını Gizle",
-      "5096cbbc86": "Orca",
       "8b0b8eb54f": "Uygulama menüsü",
       "caea5b51b9": "Şimdi yeniden başlat",
       "0a9e810705": "Değişiklikler yeniden başlatana kadar kaydedilmeyecek. Önceki sekmeleriniz diskte güvende.",
@@ -4831,8 +4830,8 @@
       },
       "UpdateCard": {
         "68b235d264": "Güncellemek için Yeniden Başlat",
-        "6714206e5a": "Orca v{{value0}} indirildi. Hazır olduğunuzda yeniden başlatın.",
-        "93794ea932": "Orca v{{value0}} indiriliyor.",
+        "6714206e5a": "{{appName}} v{{value0}} indirildi. Hazır olduğunuzda yeniden başlatın.",
+        "93794ea932": "{{appName}} v{{value0}} indiriliyor.",
         "8acbdd3961": "Durum çubuğuna küçült",
         "17412483da": "Kuruluma Hazır",
         "47126bcf57": "Elle İndir",
@@ -4842,7 +4841,7 @@
         "f58b5c57a6": "Yeni:",
         "ec8fe71cfc": "Güncelle",
         "44324ef542": "Sürüm notları",
-        "05ad78a6d1": "Orca v{{value0}} hazır.",
+        "05ad78a6d1": "{{appName}} v{{value0}} hazır.",
         "318d3b4bc7": "Güncellemeyi kapat",
         "9abc59f814": "Güncelleme Mevcut",
         "aad383aecc": "Sürüm notları",
@@ -6169,9 +6168,9 @@
             "bbcd9b7b85": "Çalışma alanını daralt",
             "c4a8968bdd": "Çalışma alanını genişlet",
             "b10695d6ce": "Oturumu sonlandır",
-            "288a4dd177": "Orca",
-            "53dd5560ae": "Orca'yı daralt",
-            "e419d27083": "Orca'yı genişlet",
+            "288a4dd177": "{{appName}}",
+            "53dd5560ae": "{{appName}}'yı daralt",
+            "e419d27083": "{{appName}}'yı genişlet",
             "41ae4fa725": "Sonlandırılıyor…",
             "138b99bd80": "bu oturum",
             "888dad8c55": "Yükleniyor…",
@@ -6289,9 +6288,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "Güncelleme başarısız oldu, ayrıntıları görmek için tıklayın",
             "8533c12c3c": "Güncelleme başarısız oldu",
-            "248ee5d8ef": "Orca v{{value0}} indiriliyor… %{{value1}}",
+            "248ee5d8ef": "{{appName}} v{{value0}} indiriliyor… %{{value1}}",
             "57a29c3b0e": "Güncelleme hazır",
-            "9d13213a56": "Orca v{{value0}} kuruluma hazır"
+            "9d13213a56": "{{appName}} v{{value0}} kuruluma hazır"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "Güncellendi",
@@ -6531,9 +6530,9 @@
           },
           "RemoteServerUpdateStatusSegment": {
             "updating": "{{value0}}/{{value1}} güncelleniyor",
-            "updatingTooltip": "Uzak Orca Sunucusu güncellemeleri sürüyor",
-            "failedTooltip": "İncelemek ve tekrar denemek için Uzak Orca Sunucusu güncellemelerini aç",
-            "updatedTooltip": "Uzak Orca Sunucusu güncellemeleri tamamlandı",
+            "updatingTooltip": "Uzak {{appName}} Sunucusu güncellemeleri sürüyor",
+            "failedTooltip": "İncelemek ve tekrar denemek için Uzak {{appName}} Sunucusu güncellemelerini aç",
+            "updatedTooltip": "Uzak {{appName}} Sunucusu güncellemeleri tamamlandı",
             "failedCount_other": "{{count}} sunucu güncellemesi başarısız",
             "failedCount_one": "{{count}} sunucu güncellemesi başarısız",
             "updatedCount_other": "{{count}} sunucu güncellendi",
@@ -6586,16 +6585,16 @@
             "access_revoked": "Erişim iptal edildi",
             "access_revoked_summary": "Bu sunucu, bu bilgisayarın erişimini iptal etti",
             "access_revoked_explanation": "Yeniden bağlanmak için sunucudan alacağınız yeni bir eşleştirme bağlantısıyla tekrar eşleştirin.",
-            "managed_access_revoked_explanation": "Orca, SSH üzerinden yeniden eşleştirme yapamadı. Tekrar denemek için bağlanın.",
+            "managed_access_revoked_explanation": "{{appName}}, SSH üzerinden yeniden eşleştirme yapamadı. Tekrar denemek için bağlanın.",
             "connect_access_revoked_explanation": "Tekrar denemek için bağlanın.",
             "update_required": "Güncelleme gerekiyor",
-            "update_required_summary": "Orca sürümleri uyumlu değil",
-            "update_required_explanation": "Bu bilgisayardaki veya sunucudaki Orca'yı güncelleyin, ardından yeniden bağlanın.",
+            "update_required_summary": "{{appName}} sürümleri uyumlu değil",
+            "update_required_explanation": "Bu bilgisayardaki veya sunucudaki {{appName}}'yı güncelleyin, ardından yeniden bağlanın.",
             "repair": "Yeniden eşleştir…",
             "open_settings": "Ayarları aç…",
             "server_replaced": "Farklı sunucu",
-            "server_replaced_summary": "Bu ana makinede artık bu bilgisayarın eşleştiğinden farklı bir Orca sunucusu çalışıyor",
-            "server_replaced_explanation": "Orca ana makineye farklı bir SSH kullanıcısı olarak bağlanıyor veya sunucu yeniden yüklendi. Ayarlar › Uzak Orca Sunucuları bölümünde bu sunucunun ⋯ menüsünü açıp Unut… seçeneğini seçin, ardından mevcut sunucuyla eşleştirmek için SSH ana makinesine bağlanın."
+            "server_replaced_summary": "Bu ana makinede artık bu bilgisayarın eşleştiğinden farklı bir {{appName}} sunucusu çalışıyor",
+            "server_replaced_explanation": "{{appName}} ana makineye farklı bir SSH kullanıcısı olarak bağlanıyor veya sunucu yeniden yüklendi. Ayarlar › Uzak {{appName}} Sunucuları bölümünde bu sunucunun ⋯ menüsünü açıp Unut… seçeneğini seçin, ardından mevcut sunucuyla eşleştirmek için SSH ana makinesine bağlanın."
           },
           "NativeChatResumeStatusSegment": {
             "resumingProgressLabel": "Ajanlara devam ediliyor {{value0}}/{{value1}}",
@@ -17242,7 +17241,7 @@
           "f9cbf4bb53": "Cihazı iptal et",
           "34f878d04f": "{{value0}} cihazını iptal et",
           "94829abdb1": "Eşleştirildi",
-          "266c18c105": "Kaldığınız yerden devam etmek için Orca Mobile'ı açın veya başka bir cihaz eşleştirin.",
+          "266c18c105": "Kaldığınız yerden devam etmek için {{appName}} Mobile'ı açın veya başka bir cihaz eşleştirin.",
           "5410d55d79": "Orca Mobile",
           "10d27b4cba": "Başlayın",
           "da1d5e5ed0": "Şunlarda kullanılabilir",
@@ -17268,7 +17267,7 @@
           "androidHelp": {
             "guide": "Kurulum kılavuzu"
           },
-          "openAppAndScan": "Orca Mobile'ı açın, <strong>Masaüstünü Eşleştir</strong> seçeneğine dokunun ve kodu tarayın."
+          "openAppAndScan": "{{appName}} Mobile'ı açın, <strong>Masaüstünü Eşleştir</strong> seçeneğine dokunun ve kodu tarayın."
         },
         "MobilePage": {
           "e17393c6a3": "Telefon önizlemesi",
@@ -21191,12 +21190,12 @@
     },
     "startup": {
       "webHostUnreachable": {
-        "title": "Orca ana makinenize ulaşılamadı",
-        "description": "Hiçbir şey kaybolmadı. Ana makine yanıt verdiğinde Orca yeniden yüklenecek ve o zamana kadar değişiklikleri kaydetmeyecek.",
+        "title": "{{appName}} ana makinenize ulaşılamadı",
+        "description": "Hiçbir şey kaybolmadı. Ana makine yanıt verdiğinde {{appName}} yeniden yüklenecek ve o zamana kadar değişiklikleri kaydetmeyecek.",
         "retry": "Şimdi yeniden dene"
       },
       "webPairingRefused": {
-        "title": "Orca bu tarayıcıyı reddetti",
+        "title": "{{appName}} bu tarayıcıyı reddetti",
         "retry": "Yeniden dene"
       }
     }
@@ -25414,21 +25413,21 @@
     "reload": "Yeniden yükle",
     "copyCommands": "Komutları Kopyala",
     "quit": "Çık",
-    "stalledDetail": "Orca, bir çökmeden sonra pencereyi yeniden yükledi ancak yükleme hiç tamamlanmadı.",
-    "crashLoopDetail": "Orca art arda {{recoveryCount}} kez kurtarma denedi ama başarılı olamadı.",
+    "stalledDetail": "{{appName}}, bir çökmeden sonra pencereyi yeniden yükledi ancak yükleme hiç tamamlanmadı.",
+    "crashLoopDetail": "{{appName}} art arda {{recoveryCount}} kez kurtarma denedi ama başarılı olamadı.",
     "driverFallback": "Bu yardımcı olmazsa, nedeni genellikle bir ekran kartı sürücüsüdür.",
-    "genericDetail": "Bu genellikle bir ekran kartı sürücüsü veya kurulum sorunudur. Tekrar denemek için yeniden yükleyin veya çıkıp Orca'yı yeniden başlatın.",
-    "title": "Orca yüklenmeyi sürekli başaramıyor",
+    "genericDetail": "Bu genellikle bir ekran kartı sürücüsü veya kurulum sorunudur. Tekrar denemek için yeniden yükleyin veya çıkıp {{appName}}'yı yeniden başlatın.",
+    "title": "{{appName}} yüklenmeyi sürekli başaramıyor",
     "stalledMessage": "Uygulama penceresi, bir çökmeden sonra yeniden yüklenirken yanıt vermeyi durdurdu.",
     "crashLoopMessage": "Uygulama penceresi tekrar tekrar çöktü ve otomatik olarak yeniden yüklenmeyi durdurdu.",
     "lowCommitMessage": "Windows'un belleği tükendi.",
     "lowCommitDetail": "Windows'ta uygulamalar için yalnızca {{availableMB}} MB bellek kaldığından, pencere yeniden yüklendikten sonra tekrar bellek yetersizliği oluştu.",
-    "lowCommitAdvice": "Kullanmadığınız uygulamaları veya Orca çalışma alanlarını kapatarak bellek boşaltın ya da Windows disk belleği dosyasının boyutunu artırın, ardından Yeniden Yükle'ye tıklayın.",
+    "lowCommitAdvice": "Kullanmadığınız uygulamaları veya {{appName}} çalışma alanlarını kapatarak bellek boşaltın ya da Windows disk belleği dosyasının boyutunu artırın, ardından Yeniden Yükle'ye tıklayın.",
     "tryAgain": "Tekrar Dene",
-    "launchFailedMessage": "Orca penceresini çizen süreci başlatamadı.",
-    "launchFailedDetail": "Orca {{recoveryCount}} kez denedi ancak başarılı olamadı.",
+    "launchFailedMessage": "{{appName}} penceresini çizen süreci başlatamadı.",
+    "launchFailedDetail": "{{appName}} {{recoveryCount}} kez denedi ancak başarılı olamadı.",
     "processLimitDetail": "Kullanıcı hesabınız süreç sınırına ulaştığı için sistem yeni bir süreç oluşturmayı reddetti. Buna genellikle denetimsiz çoğalan terminaller, geliştirme sunucuları veya ajanlar neden olur. Bazılarını kapatın, ardından Tekrar Dene'ye tıklayın.",
-    "launchFailedGenericDetail": "Sistem süreci başlatmayı reddetti. Bellek boşaltın veya diğer uygulamaları kapatın, ardından Tekrar Dene'ye tıklayın. Bu durum sürerse Orca'yı yeniden yükleyin."
+    "launchFailedGenericDetail": "Sistem süreci başlatmayı reddetti. Bellek boşaltın veya diğer uygulamaları kapatın, ardından Tekrar Dene'ye tıklayın. Bu durum sürerse {{appName}}'yı yeniden yükleyin."
   },
   "notifications": {
     "agentStatus": {
@@ -25536,7 +25535,7 @@
       "description": "Bu bilgisayarda ve eşlenmiş herhangi bir Orca sunucusunda ajanlarınızın söylediği ve yaptığı her şeyi arayın.",
       "searchDescription": "Bu bilgisayar ve eşlenmiş sunucular için oturum aramasını açın veya arama verilerini temizleyin.",
       "indexComputers": "Oturumların içinde ara",
-      "serverVersion": "Orca v{{version}}",
+      "serverVersion": "{{appName}} v{{version}}",
       "rowSwitchLabel": "{{host}} üzerindeki oturumları ara",
       "serverOffline": "Çevrimdışı",
       "serverTooOld": "Daha yeni bir Orca sürümü gerekiyor.",
@@ -26493,7 +26492,7 @@
       "instanceLabel": "Diğer Orca örneği",
       "processId": "PID {{pid}}",
       "preparingTitle": "Güncellemeniz hazırlanıyor",
-      "preparingSummary": "Yeniden başlatmadan önce çalışan Orca örnekleri kontrol ediliyor.",
+      "preparingSummary": "Yeniden başlatmadan önce çalışan {{appName}} örnekleri kontrol ediliyor.",
       "later": "Daha sonra",
       "retainedDownload": "Orca açık kalır. Yeniden indirmeniz gerekmez.",
       "retryInstallation": "Kurulumu yeniden dene",
@@ -26558,10 +26557,10 @@
     },
     "emergencyRequired": {
       "title": "Orca {{version}} gerekli",
-      "summary": "Orca {{version}} gerekli. Güncellemek için yeniden başlatın."
+      "summary": "{{appName}} {{version}} gerekli. Güncellemek için yeniden başlatın."
     },
     "teamRequired": {
-      "summary": "Ekibiniz Orca {{version}} sürümünü gerektiriyor. Güncellemek için yeniden başlatın.",
+      "summary": "Ekibiniz {{appName}} {{version}} sürümünü gerektiriyor. Güncellemek için yeniden başlatın.",
       "title": "Ekibiniz Orca {{version}} sürümünü gerektiriyor",
       "restartNow": "Şimdi yeniden başlat",
       "countdown": "Geri sayım bittikten sonra Orca oturumlarınızı kaydedip yeniden başlatacak. Etkin ajanlar yeniden başlatmayı geciktirebilir.",
@@ -26789,11 +26788,11 @@
     "refresh": "Yenile",
     "killFailed": "Terminal sonlandırılamadı. Son gözlemlenen oturumlar korunur.",
     "owner": {
-      "orca": "Orca",
+      "orca": "{{appName}}",
       "browser": "Tarayıcı",
       "agents": "Ajanlar",
       "otherTerminals": "Diğer terminaller",
-      "privateBytes": "Orca, tarayıcı, ajanlar ve terminaller için ayrılmış bellek",
+      "privateBytes": "{{appName}}, tarayıcı, ajanlar ve terminaller için ayrılmış bellek",
       "teammates": "Takım arkadaşları"
     },
     "chatRow": {
@@ -27152,7 +27151,7 @@
       "allFiles": "Tüm Dosyalar",
       "audio": "Ses",
       "cookieFiles": "Çerez Dosyaları",
-      "dashboardTitle": "Orca Ajan Panosu",
+      "dashboardTitle": "{{appName}} Ajan Panosu",
       "images": "Görseller",
       "importCookies": "Çerezleri İçe Aktar",
       "importPetBundle": "Bir .codex-pet paketi seçin",
@@ -27161,7 +27160,7 @@
       "petImage": "Evcil hayvan görseli",
       "pickPet": "Evcil hayvan seçin",
       "repoIconImages": "Repo simgesi görselleri",
-      "spaceTitle": "Orca Space Beta",
+      "spaceTitle": "{{appName}} Space Beta",
       "warpThemeYaml": "Warp teması YAML dosyası",
       "importGhosttyConfig": "Ghostty yapılandırmasını içe aktar",
       "importKittyConfig": "Kitty yapılandırmasını içe aktar",

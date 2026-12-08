@@ -1,8 +1,8 @@
 {
   "name": "orca",
   "version": "1.4.214",
-  "description": "Next-gen IDE for parallel agentic development",
-  "homepage": "https://github.com/stablyai/orca",
+  "description": "Ring, a workplace for agents",
+  "homepage": "https://github.com/YAdlerHub/orca",
   "author": "stablyai",
   "bin": {
     "orca": "./out/cli/index.js",
