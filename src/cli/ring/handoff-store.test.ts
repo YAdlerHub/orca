@@ -1,4 +1,4 @@
-import { access, chmod, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { access, chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -8,7 +8,8 @@ import type { CapabilityProbe } from './capability-probe'
 import { refreshCapabilities } from './capability-registry'
 import { approveHandoff } from './handoff-run'
 import { loadHandoffs, proposeHandoff } from './handoff-store'
-import { MemoryStoreError } from './memory-store'
+import { indexKnowledgeTree } from './knowledge-store'
+import { addMemoryEntry, attachMemoryProfile, loadMemory, MemoryStoreError } from './memory-store'
 import { addRingNode } from './ring-node-store'
 
 const clock = (): string => '2026-12-07T16:30:00.000Z'
@@ -84,5 +85,47 @@ describe('agent handoff', () => {
     const failed = await approveHandoff(directory, failing.id)
     expect(failed.state).toBe('failed')
     expect(failed.exitCode).toBe(3)
+  })
+
+  it('sends indexed text to the agent and stores the exit in memory', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'orca-handoff-memory-'))
+    directory = root
+    const userData = join(root, 'profile')
+    const ring = join(userData, 'ring')
+    const docs = join(root, 'docs')
+    const out = join(root, 'brief.txt')
+    attachMemoryProfile(userData)
+    await mkdir(ring)
+    await mkdir(docs)
+    await writeFile(join(docs, 'lecture.md'), 'The pumping lemma separates regular languages.')
+    indexKnowledgeTree(ring, docs)
+    await addMemoryEntry(ring, {
+      namespace: 'studies',
+      title: 'Lecture',
+      body: 'A saved note about the pumping lemma.'
+    })
+    bin = await mkdtemp(join(tmpdir(), 'orca-handoff-bin-'))
+    await writeFile(join(bin, 'claude'), `#!/bin/sh\n/bin/cat > '${out}'\nexit 0\n`)
+    await chmod(join(bin, 'claude'), 0o755)
+    await addRingNode(ring, { label: 'This computer', kind: 'local', os: 'linux' })
+    await refreshCapabilities(ring, probe(bin))
+    previousPath = process.env.PATH
+    process.env.PATH = bin
+    const proposed = await proposeHandoff(
+      ring,
+      { capabilityId: 'agent:claude', task: 'Ship the pumping note' },
+      clock
+    )
+    const done = await approveHandoff(ring, proposed.id)
+    expect(done.exitCode).toBe(0)
+    const notes = await loadMemory(ring)
+    expect(
+      notes.some(
+        (note) => note.id === 'handoff-ship-the-pumping-note' && note.body.includes('exit 0')
+      )
+    ).toBe(true)
+    const sent = await readFile(out, 'utf8')
+    expect(sent).toContain('regular languages')
+    expect(sent).toContain('saved note')
   })
 })

@@ -173,12 +173,18 @@ export function indexKnowledgeTree(ringDirectory: string, rootInput: string): nu
   })
 }
 
-export function searchKnowledge(ringDirectory: string, text: string): KnowledgeHit[] {
+export function searchKnowledge(
+  ringDirectory: string,
+  text: string,
+  mode: 'all' | 'any' = 'all'
+): KnowledgeHit[] {
   const words = tokens(text)
   if (words.length === 0) {
     return []
   }
-  const match = words.map((word) => `"${word.replaceAll('"', '')}"`).join(' AND ')
+  const match = words
+    .map((word) => `"${word.replaceAll('"', '')}"`)
+    .join(mode === 'any' ? ' OR ' : ' AND ')
   return (
     withKnowledge(ringDirectory, (db) => {
       const rows = db

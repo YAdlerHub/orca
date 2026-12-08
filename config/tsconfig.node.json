@@ -42,6 +42,7 @@
     "../src/cli/ring/capability-probe.ts",
     "../src/cli/ring/capability-registry.ts",
     "../src/cli/ring/handoff-store.ts",
+    "../src/cli/ring/handoff-run.ts",
     "../src/cli/ring/memory-store.ts",
     "../src/cli/ring/agent-memory-db.ts",
     "../src/cli/ring/agent-memory-import.ts",
