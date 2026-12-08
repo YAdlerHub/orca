@@ -7,58 +7,78 @@ import type { RingStatusCapability } from '../../../../shared/ring/ring-status-r
 
 const LOCAL: RuntimeClientTarget = { kind: 'local' }
 
+type McpRow = { id: string; name: string; detail: string }
+
+function readFailure(cause: unknown, fallback: string): string {
+  return cause instanceof Error ? cause.message : fallback
+}
+
 export function ConnectionsSurface(): JSX.Element {
   const t = useTranslate()
-  const [servers, setServers] = useState<{ id: string; name: string; detail: string }[]>([])
-  const [integrations, setIntegrations] = useState<RingStatusCapability[]>([])
-  const [error, setError] = useState<string | null>(null)
+  const unread = t('workplace.page.unreadable', 'Could not read this surface.')
+  const [servers, setServers] = useState<McpRow[] | null>(null)
+  const [integrations, setIntegrations] = useState<RingStatusCapability[] | null>(null)
+  const [mcpError, setMcpError] = useState<string | null>(null)
+  const [registryError, setRegistryError] = useState<string | null>(null)
 
   useEffect(() => {
     let live = true
     void readMcpServerList(LOCAL)
       .then((list) => {
-        if (live) {
-          setServers(
-            list.servers.map((server) => ({
-              id: server.id,
-              name: server.name,
-              detail: server.detail
-            }))
-          )
+        if (!live) {
+          return
         }
+        setMcpError(null)
+        setServers(
+          list.servers.map((server) => ({
+            id: server.id,
+            name: server.name,
+            detail: server.detail
+          }))
+        )
       })
       .catch((cause: unknown) => {
-        if (live) {
-          setError(
-            cause instanceof Error
-              ? cause.message
-              : t('workplace.page.unreadable', 'Could not read this surface.')
-          )
+        if (!live) {
+          return
         }
+        setServers(null)
+        setMcpError(readFailure(cause, unread))
       })
     void Promise.resolve(window.api.ring.registry())
       .then((report) => {
-        if (!live || !report || !Array.isArray(report.capabilities)) {
+        if (!live) {
           return
         }
+        if (!report || !Array.isArray(report.capabilities)) {
+          setIntegrations(null)
+          setRegistryError(unread)
+          return
+        }
+        setRegistryError(null)
         setIntegrations(
           report.capabilities.filter(
             (capability) => capability.kind === 'integration' || capability.kind === 'subscription'
           )
         )
       })
-      .catch(() => undefined)
+      .catch((cause: unknown) => {
+        if (!live) {
+          return
+        }
+        setIntegrations(null)
+        setRegistryError(readFailure(cause, unread))
+      })
     return () => {
       live = false
     }
-  }, [t])
+  }, [unread])
 
   return (
     <div className="flex flex-col gap-4">
-      {error ? <p className="text-destructive text-sm">{error}</p> : null}
       <section>
         <h2 className="mb-2 text-xs font-medium">{t('workplace.page.mcp', 'MCP servers')}</h2>
-        {servers.length === 0 ? (
+        {mcpError ? <p className="text-destructive text-sm">{mcpError}</p> : null}
+        {servers === null ? null : servers.length === 0 ? (
           <p className="text-muted-foreground text-sm">
             {t('workplace.page.mcpEmpty', 'No MCP servers on this computer.')}
           </p>
@@ -77,7 +97,8 @@ export function ConnectionsSurface(): JSX.Element {
         <h2 className="mb-2 text-xs font-medium">
           {t('workplace.page.integrations', 'Integrations and subscriptions')}
         </h2>
-        {integrations.length === 0 ? (
+        {registryError ? <p className="text-destructive text-sm">{registryError}</p> : null}
+        {integrations === null ? null : integrations.length === 0 ? (
           <p className="text-muted-foreground text-sm">
             {t('workplace.page.integrationsEmpty', 'None declared.')}
           </p>
