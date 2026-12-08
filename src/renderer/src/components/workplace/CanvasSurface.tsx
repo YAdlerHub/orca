@@ -9,37 +9,38 @@ export function CanvasSurface(): JSX.Element {
   const [hits, setHits] = useState<KnowledgeHit[]>([])
   const [error, setError] = useState<string | null>(null)
 
-  const load = (text: string): void => {
-    const request = text.trim() ? window.api.knowledge.search(text) : window.api.knowledge.list()
+  useEffect(() => {
+    let cancelled = false
+    const text = query.trim()
+    const request = text ? window.api.knowledge.search(text) : window.api.knowledge.list()
     void Promise.resolve(request)
       .then((next) => {
+        if (cancelled) {
+          return
+        }
         setHits(Array.isArray(next) ? next : [])
         setError(null)
       })
       .catch((cause: unknown) => {
+        if (cancelled) {
+          return
+        }
         setError(
           cause instanceof Error
             ? cause.message
             : t('workplace.page.unreadable', 'Could not read this surface.')
         )
       })
-  }
-
-  useEffect(() => {
-    load('')
-    // The canvas is read once when the section opens. Typing searches again.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    return () => {
+      cancelled = true
+    }
+  }, [query, t])
 
   return (
     <div className="flex flex-col gap-3">
       <input
         value={query}
-        onChange={(event) => {
-          const next = event.target.value
-          setQuery(next)
-          load(next)
-        }}
+        onChange={(event) => setQuery(event.target.value)}
         aria-label={t('workplace.page.canvasSearch', 'Search the canvas')}
         placeholder={t('workplace.page.canvasSearch', 'Search the canvas')}
         className="border-input bg-background rounded-md border px-2 py-1.5 text-sm"

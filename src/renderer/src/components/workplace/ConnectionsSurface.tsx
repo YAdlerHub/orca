@@ -51,9 +51,7 @@ export function ConnectionsSurface(): JSX.Element {
     return () => {
       live = false
     }
-    // Servers are read once when the section opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [t])
 
   return (
     <div className="flex flex-col gap-4">
