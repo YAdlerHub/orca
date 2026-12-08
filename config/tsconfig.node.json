@@ -57,6 +57,7 @@
     "../src/cli/ring/workflow-document.ts",
     "../src/cli/ring/workflow-run.ts",
     "../src/cli/ring/workflow-actions.ts",
+    "../src/cli/ring/browser-task.ts",
     "../src/renderer/src/store/slices/worktrees/create/worktree-create-payload.ts",
     "../src/renderer/src/runtime/repo-hooks/orca-hook-trust.ts",
     "../src/renderer/src/runtime/agent-status/renderer-status-sender.ts",

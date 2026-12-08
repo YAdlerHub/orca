@@ -30,5 +30,10 @@ export const RING_FEATURE_HANDLER_GROUPS: readonly HandlerGroup[] = [
     name: 'workflow',
     keys: ['workflow list', 'workflow run', 'workflow cancel'],
     load: async () => (await import('./workflow-commands.js')).WORKFLOW_HANDLERS
+  },
+  {
+    name: 'browser-task',
+    keys: ['browser-task show', 'browser-task run'],
+    load: async () => (await import('./browser-task-commands.js')).BROWSER_TASK_HANDLERS
   }
 ]

@@ -33400,6 +33400,14 @@
         "cancel": "Cancel",
         "empty": "No workflow runs.",
         "unreadable": "Could not read workflow runs."
+      },
+      "browser": {
+        "title": "Browser",
+        "file": "Task file",
+        "confirm": "I confirm this browser task",
+        "run": "Run browser task",
+        "unavailable": "The workspace browser is not available.",
+        "opened": "Opened"
       }
     }
   }
