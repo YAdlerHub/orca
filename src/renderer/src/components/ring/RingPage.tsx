@@ -5,6 +5,7 @@ import { useAppStore } from '@/store/index'
 import type { RingAskResult, RingStatusReport } from '../../../../shared/ring/ring-status-report'
 import { HandoffControls } from './HandoffControls'
 import { RingStatusPanel } from './RingStatusPanel'
+import { RoutePanel } from './RoutePanel'
 
 function withAsk(report: RingStatusReport, ask: RingAskResult): RingStatusReport {
   return {
@@ -93,6 +94,7 @@ export default function RingPage(): JSX.Element {
           onChanged={() => setRevision((current) => current + 1)}
         />
       ) : null}
+      <RoutePanel query={query} />
       <div className="scrollbar-sleek min-h-0 flex-1 overflow-auto">
         {error ? <p className="text-destructive px-4 py-3 text-sm">{error}</p> : null}
         {shown ? (

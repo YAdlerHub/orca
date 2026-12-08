@@ -23,6 +23,11 @@ import type {
 import type { AgentMemoryNote, AgentMemorySave } from '../shared/ring/agent-memory-note'
 import type { KnowledgeHit } from '../shared/ring/knowledge-hit'
 import type {
+  DesktopCostEntry,
+  DesktopRouteChoice,
+  DesktopRouteRule
+} from '../shared/ring/route-desktop'
+import type {
   DesktopScanAllowlist,
   DesktopScanRequest,
   DesktopScanResult
@@ -195,6 +200,14 @@ export type PreloadApi = {
     scanAllowlist: () => Promise<DesktopScanAllowlist>
     scanAllow: (target: string) => Promise<DesktopScanAllowlist>
     scanRun: (input: DesktopScanRequest) => Promise<DesktopScanResult>
+    routeShow: () => Promise<{ rules: DesktopRouteRule[]; costs: DesktopCostEntry[] }>
+    routeSet: (input: { match: string; capabilityId: string }) => Promise<DesktopRouteRule[]>
+    routeChoose: (text: string) => Promise<DesktopRouteChoice>
+    routeCost: (input: {
+      capabilityId: string
+      amount: string
+      unit: string
+    }) => Promise<DesktopCostEntry>
   }
   agentMemory: {
     list: () => Promise<AgentMemoryNote[]>
