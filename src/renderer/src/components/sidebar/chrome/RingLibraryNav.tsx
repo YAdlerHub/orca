@@ -1,4 +1,13 @@
-import { Brain, Library, Orbit, Wrench, type LucideIcon } from 'lucide-react'
+import {
+  Brain,
+  Cable,
+  Library,
+  MessageSquare,
+  Orbit,
+  PenLine,
+  Wrench,
+  type LucideIcon
+} from 'lucide-react'
 import type { JSX } from 'react'
 
 import { useTranslate } from '@/i18n/use-translate'
@@ -6,6 +15,7 @@ import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store/index'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
+import { queueWorkplaceSection, useWorkplaceSection } from '../../workplace/workplace-section'
 
 function LibraryButton(props: {
   label: string
@@ -42,6 +52,8 @@ export function RingLibraryNav(): JSX.Element | null {
   const openMemoryPage = useAppStore((state) => state.openMemoryPage)
   const openIndexingPage = useAppStore((state) => state.openIndexingPage)
   const openCapabilitiesPage = useAppStore((state) => state.openCapabilitiesPage)
+  const openWorkplacePage = useAppStore((state) => state.openWorkplacePage)
+  const workplaceSection = useWorkplaceSection()
   if (isWebClientLocation()) {
     return null
   }
@@ -70,6 +82,33 @@ export function RingLibraryNav(): JSX.Element | null {
         active={activeView === 'capabilities'}
         onClick={openCapabilitiesPage}
         icon={Wrench}
+      />
+      <LibraryButton
+        label={t('workplace.page.chat', 'Chat')}
+        active={activeView === 'workplace' && workplaceSection === 'chat'}
+        onClick={() => {
+          queueWorkplaceSection('chat')
+          openWorkplacePage()
+        }}
+        icon={MessageSquare}
+      />
+      <LibraryButton
+        label={t('workplace.page.canvas', 'Canvas')}
+        active={activeView === 'workplace' && workplaceSection === 'canvas'}
+        onClick={() => {
+          queueWorkplaceSection('canvas')
+          openWorkplacePage()
+        }}
+        icon={PenLine}
+      />
+      <LibraryButton
+        label={t('workplace.page.connections', 'Connections')}
+        active={activeView === 'workplace' && workplaceSection === 'connections'}
+        onClick={() => {
+          queueWorkplaceSection('connections')
+          openWorkplacePage()
+        }}
+        icon={Cable}
       />
     </>
   )

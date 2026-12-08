@@ -15,7 +15,8 @@ const TOP_LEVEL_VIEW_LOOKUP: Record<TopLevelView, true> = {
   ring: true,
   memory: true,
   indexing: true,
-  capabilities: true
+  capabilities: true,
+  workplace: true
 }
 
 export function isTopLevelView(value: unknown): value is TopLevelView {

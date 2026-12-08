@@ -147,7 +147,8 @@ export function sanitizeHydratedActiveView(
       value === 'ring' ||
       value === 'memory' ||
       value === 'indexing' ||
-      value === 'capabilities') &&
+      value === 'capabilities' ||
+      value === 'workplace') &&
     webClient
   ) {
     return 'terminal'

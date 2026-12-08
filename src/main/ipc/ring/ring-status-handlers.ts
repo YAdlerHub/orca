@@ -6,6 +6,7 @@ import { ipcMain } from 'electron'
 
 import { ensureLocalNode, refreshCapabilities } from '../../../cli/ring/capability-registry'
 import { askRing, collectRingStatus } from '../../../cli/ring/ring-status'
+import { agentLaunchBrief } from '../../persistence/agent-memory/agent-memory-session'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import type { RingAskResult, RingStatusReport } from '../../../shared/ring/ring-status-report'
 
@@ -35,6 +36,10 @@ export function registerRingStatusHandlers(): void {
       exists: commandExists
     })
     return collectRingStatus(directory)
+  })
+  ipcMain.handle('ring:brief', async (_event, text: unknown): Promise<{ brief: string }> => {
+    const query = typeof text === 'string' ? text : ''
+    return { brief: agentLaunchBrief(query) }
   })
   ipcMain.handle('ring:ask', async (_event, text: unknown): Promise<RingAskResult> => {
     const query = typeof text === 'string' ? text : ''

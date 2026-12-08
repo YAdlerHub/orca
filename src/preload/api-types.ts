@@ -183,6 +183,7 @@ export type PreloadApi = {
     status: () => Promise<RingStatusReport>
     registry: () => Promise<RingStatusReport>
     ask: (text: string) => Promise<RingAskResult>
+    brief: (text: string) => Promise<{ brief: string }>
     proposeHandoff: (input: { capabilityId: string; task: string }) => Promise<RingStatusHandoff>
     approveHandoff: (id: string) => Promise<RingStatusHandoff>
     rejectHandoff: (id: string) => Promise<RingStatusHandoff>
