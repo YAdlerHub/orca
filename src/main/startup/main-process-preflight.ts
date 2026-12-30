@@ -9,6 +9,7 @@ import { argvRequestsServeMode, normalizeServeModeArgv } from './serve-launch/se
 import {
   configureDevUserDataPath,
   configureElectronNetworkCompatibility,
+  openLocalDebuggingPort,
   configureOrcaUserDataPathEnv,
   disableUnsupportedChromiumFeatures,
   enableMainProcessGpuFeatures,
@@ -317,6 +318,7 @@ function initializeMainProcessPreflight(options: MainProcessPreflightOptions): b
   // Keep unconditional because GPU-fallback launches skip feature setup.
   optOutOfHiddenPageWakeUpThrottling()
   configureElectronNetworkCompatibility()
+  openLocalDebuggingPort()
   configureLinuxDevShmUsage()
   maybeApplyGpuFallbackForThisLaunch()
   if (!state.gpuFallbackActiveThisLaunch) {

@@ -106,8 +106,9 @@ jobs:
           if-no-files-found: error
 
   macos:
-    # macos-latest is Apple Silicon. Those hosted runners were not acquired for v0.1.0-ring.
-    if: github.repository == 'YAdlerHub/orca' && (github.event_name != 'workflow_dispatch' || inputs.platforms == 'all' || inputs.platforms == 'macos')
+    # A tag push does not build the dmg. Hosted Apple Silicon runners were not acquired for v0.1.0-ring,
+    # and a queued macOS job would hold the publish step. Dispatch this workflow with platforms=macos to build it.
+    if: github.repository == 'YAdlerHub/orca' && github.event_name == 'workflow_dispatch' && (inputs.platforms == 'all' || inputs.platforms == 'macos')
     runs-on: macos-14
     timeout-minutes: 180
     steps:
@@ -230,6 +231,58 @@ jobs:
           path: release-assets/*
           if-no-files-found: error
 
+  windows-verify:
+    needs: windows
+    if: github.repository == 'YAdlerHub/orca' && needs.windows.result == 'success'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-installers
+          path: installer
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install the setup and screenshot Ring
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Get-ChildItem installer -Recurse -Filter 'orca-windows-setup.exe' | Select-Object -First 1
+          if (-not $setup) { throw 'orca-windows-setup.exe was not in the Windows artifact' }
+          $installLog = Join-Path $env:RUNNER_TEMP 'orca-setup.log'
+          $proc = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru -RedirectStandardOutput $installLog -RedirectStandardError $installLog
+          if ($proc.ExitCode -ne 0) { Get-Content $installLog; throw "setup exited $($proc.ExitCode)" }
+          $exe = @(
+            "$env:LOCALAPPDATA\Programs\Ring\Orca.exe",
+            "$env:LOCALAPPDATA\Programs\Orca\Orca.exe",
+            "$env:ProgramFiles\Ring\Orca.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $exe) {
+            Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:ProgramFiles" -Recurse -Filter Orca.exe -ErrorAction SilentlyContinue |
+              Select-Object -ExpandProperty FullName
+            throw 'Installed Orca.exe was not found'
+          }
+          Write-Output "Launching $exe"
+          $env:ORCA_CDP_PORT = '9222'
+          Start-Process -FilePath $exe
+          npm install --prefix $env:RUNNER_TEMP\ring-shot playwright-core@1.49.1
+          $env:NODE_PATH = "$env:RUNNER_TEMP\ring-shot\node_modules"
+          node .github/scripts/windows-ring-screenshots.mjs shots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-ring-screens
+          path: shots/*
+          if-no-files-found: error
+
   android:
     if: github.repository == 'YAdlerHub/orca' && (github.event_name != 'workflow_dispatch' || inputs.platforms == 'all' || inputs.platforms == 'android')
     runs-on: ubuntu-latest
@@ -311,7 +364,7 @@ jobs:
             exit 1
           fi
           printf 'Publishing %s\n' "${files[@]}"
-          notes='Unsigned Orca fork build for YAdlerHub/orca. Includes the Windows setup exe, macOS dmg, Linux AppImage and deb, and an Android APK signed with the debug key so a phone can install it. App updates read YAdlerHub/orca releases, not stablyai/orca.'
+          notes='Unsigned Ring fork build for YAdlerHub/orca. Includes the Windows setup exe, Linux AppImage and deb, and an Android APK signed with the debug key so a phone can install it. The macOS dmg is not in this tag. App updates read YAdlerHub/orca releases, not stablyai/orca.'
           if gh release view "$tag" --repo YAdlerHub/orca >/dev/null 2>&1; then
             gh release upload "$tag" "${files[@]}" --repo YAdlerHub/orca --clobber
           else
